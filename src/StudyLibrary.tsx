@@ -1,0 +1,327 @@
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen, Check, FileText, Layers3, Network, NotebookPen, Route } from 'lucide-react';
+import { areas, chapterPath, chapterSections, type Chapter } from './lib/catalog';
+import { type StudyState } from './lib/projects';
+import { version } from '../package.json';
+
+const EditorialSources = lazy(() => import('./EditorialSources'));
+
+const paths = [
+  {
+    name: 'Fondamenti',
+    icon: BookOpen,
+    goal: 'Dai numeri al primo studio di funzione',
+    ids: [
+      'numeri-proporzioni',
+      'equazioni-disequazioni',
+      'funzioni-parabola',
+      'rette-luoghi-piano',
+      'successioni-limiti',
+      'derivate-taylor',
+      'integrali-serie',
+    ],
+  },
+  {
+    name: 'Informatica',
+    icon: Network,
+    goal: 'Dalla logica alla CPU',
+    ids: [
+      'logica-dimostrazioni',
+      'induzione-combinatoria',
+      'grafi-algoritmi',
+      'binario-booleano',
+      'stato-clock',
+      'architettura-calcolatori',
+      'indirizzi-stack-io',
+    ],
+  },
+  {
+    name: 'AI',
+    icon: Layers3,
+    goal: 'Dalle matrici alla classificazione',
+    ids: [
+      'matrici-gauss',
+      'spazi-map-proiezioni',
+      'eventi-bayes',
+      'superfici-gradiente',
+      'ottimizzazione-regressione',
+      'pca-dimensioni',
+      'classificazione-backprop',
+    ],
+  },
+  {
+    name: 'Robotica',
+    icon: Route,
+    goal: 'Dalle coordinate al controllo',
+    ids: [
+      'rette-luoghi-piano',
+      'vettori-rette-piani',
+      'matrici-gauss',
+      'equazioni-dinamica',
+      'riferimenti-rigidi',
+      'cinematica-jacobiano',
+      'traiettorie-controllo-stima',
+    ],
+  },
+];
+
+export function StudyPaths({ chapters, study }: { chapters: Chapter[]; study: StudyState }) {
+  const [choice, choose] = useState(0);
+  const path = paths[choice];
+  const lessons = path.ids.map((id) => chapters.find((chapter) => chapter.id === id)!);
+  const count = lessons.filter((chapter) => study.completed.includes(chapter.id)).length;
+  return (
+    <section className="path-panel" aria-label="Percorsi di studio">
+      <div className="path-select" role="group" aria-label="Scegli il percorso">
+        {paths.map((item, i) => (
+          <button key={item.name} aria-pressed={i === choice} onClick={() => choose(i)}>
+            <item.icon size={16} />
+            {item.name}
+          </button>
+        ))}
+      </div>
+      <div className="path-body">
+        <div>
+          <h3>{path.goal}</h3>
+          <p>
+            {count} di {lessons.length} capitoli completati
+          </p>
+          <progress value={count} max={lessons.length} aria-label="Avanzamento nel percorso" />
+        </div>
+        <ol>
+          {lessons.map((chapter, i) => (
+            <li key={chapter.id}>
+              <a href={chapterPath(chapter.id)}>
+                <span>
+                  {study.completed.includes(chapter.id) ? (
+                    <Check size={15} aria-label="Completato" />
+                  ) : (
+                    i + 1
+                  )}
+                </span>
+                {chapter.title}
+                <ArrowRight size={14} />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function Workbook({ chapters, study }: { chapters: Chapter[]; study: StudyState }) {
+  const [area, setArea] = useState('');
+  const [query, setQuery] = useState('');
+  const [review, setReview] = useState('tutti');
+  const [illustrated, setIllustrated] = useState(false);
+  const [page, setPage] = useState(0);
+  const all = useMemo(
+    () =>
+      chapters.flatMap((chapter) =>
+        chapterSections(chapter.markdown).flatMap((section) =>
+          (section.exercises ?? []).map((ex) => ({
+            title: ex.title.replace(/^Esercizio\s+\d+\s*[.·:—–-]?\s*/i, ''),
+            anchor: ex.id,
+            chapter,
+            key: chapter.id + '/' + ex.id,
+            visual: /!\[[^\]]+\]\(/.test(ex.solution + ' ' + (ex.verification ?? '')),
+          })),
+        ),
+      ),
+    [chapters],
+  );
+  const normalize = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLocaleLowerCase('it');
+  const reviewed = new Set(study.reviewed);
+  const words = normalize(query.trim()).split(/\s+/);
+  const found = all.filter(
+    (e) =>
+      (!area || e.chapter.area === area) &&
+      (!illustrated || e.visual) &&
+      (review === 'tutti' || reviewed.has(e.key) === (review === 'ripassati')) &&
+      words.every((w) =>
+        normalize(e.title + ' ' + e.chapter.title + ' ' + e.chapter.aliases.join(' ')).includes(w),
+      ),
+  );
+  const last = Math.max(0, Math.ceil(found.length / 20) - 1),
+    current = Math.min(page, last);
+  return (
+    <div className="content-wrap catalog workbook">
+      <header className="page-title">
+        <h1>Eserciziario</h1>
+        <p>
+          Scegli un problema. Puoi tentare la soluzione nel capitolo, aprire lo svolgimento e segnare ciò
+          che hai ripassato.
+        </p>
+      </header>
+      <div className="work-filters">
+        <label>
+          Cerca un esercizio
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(0);
+            }}
+            placeholder="Titolo o argomento"
+          />
+        </label>
+        <label>
+          Materia
+          <select
+            value={area}
+            onChange={(e) => {
+              setArea(e.target.value);
+              setPage(0);
+            }}
+          >
+            <option value="">Tutte le materie</option>
+            {areas.map((a) => (
+              <option value={a.id} key={a.id}>
+                {a.short}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Avanzamento
+          <select
+            value={review}
+            onChange={(e) => {
+              setReview(e.target.value);
+              setPage(0);
+            }}
+          >
+            <option value="tutti">Tutti</option>
+            <option value="aperti">Da ripassare</option>
+            <option value="ripassati">Ripassati</option>
+          </select>
+        </label>
+        <label className="work-check">
+          <input
+            type="checkbox"
+            checked={illustrated}
+            onChange={(e) => {
+              setIllustrated(e.target.checked);
+              setPage(0);
+            }}
+          />
+          Soluzione illustrata
+        </label>
+      </div>
+      <p className="result-count" role="status">
+        {found.length} {found.length === 1 ? 'esercizio' : 'esercizi'}
+        {found.length > 20 && ' · Pagina ' + (current + 1) + ' di ' + (last + 1)}
+      </p>
+      <div className="work-results">
+        {found.slice(current * 20, current * 20 + 20).map((e) => (
+          <a href={chapterPath(e.chapter.id, e.anchor)} key={e.key}>
+            {reviewed.has(e.key) ? <Check size={20} /> : <NotebookPen size={20} />}
+            <span>
+              <strong>{e.title}</strong>
+              <small>{e.chapter.title}</small>
+            </span>
+            {e.visual && <span className="figure-tag">Illustrato</span>}
+            <ArrowRight size={16} />
+          </a>
+        ))}
+      </div>
+      {!found.length && <p>Nessun esercizio corrisponde ai filtri selezionati.</p>}
+      {last > 0 && (
+        <div className="work-pages">
+          <button disabled={current === 0} onClick={() => setPage(current - 1)}>
+            Precedente
+          </button>
+          <button disabled={current === last} onClick={() => setPage(current + 1)}>
+            Successiva
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const documents = [
+  ['Software · MIT', 'licenze/LICENSE.txt'],
+  ['Testi e figure · CC BY 4.0', 'licenze/LICENSE-CONTENUTI.txt'],
+  ['Licenze delle dipendenze', 'third-party-notices.txt'],
+] as const;
+export function About() {
+  const [file, setFile] = useState('');
+  const currentRequest = useRef(0);
+  const [body, setBody] = useState('');
+  const [error, setError] = useState('');
+  async function openFile(url: string) {
+    const request = ++currentRequest.current;
+    setFile(url);
+    setBody('');
+    setError('');
+    try {
+      const response = await fetch('./' + url);
+      if (!response.ok) throw Error();
+      const content = await response.text();
+      if (request === currentRequest.current) setBody(content);
+    } catch {
+      if (request === currentRequest.current) setError('Impossibile aprire il testo della licenza.');
+    }
+  }
+  return (
+    <div className="content-wrap catalog about">
+      <header className="page-title">
+        <h1>Informazioni e licenze</h1>
+        <p>Matematica Applicata · Edizione {version}</p>
+      </header>
+      <article>
+        <h2>L’opera</h2>
+        <p>
+          Manuale e laboratori di <strong>Daniele Gabrvoec</strong>. Gli indici editoriali e i programmi
+          universitari citati nei capitoli hanno guidato la scelta degli argomenti. Le spiegazioni, le
+          figure didattiche e gli esercizi sono originali.
+        </p>
+        <h2>Il tuo spazio di studio</h2>
+        <p>
+          Preferiti, ripasso e progetti sono salvati in questo profilo sul dispositivo. Puoi esportare i
+          progetti dal laboratorio. I collegamenti alle fonti esterne richiedono Internet.
+        </p>
+        <h2>Condizioni di riuso</h2>
+        <p>
+          Il codice originale è distribuito con licenza MIT. La licenza CC BY 4.0 si applica ai testi
+          didattici e alle figure originali. Per riutilizzarli cita l’opera e l’autore, indica la licenza e
+          segnala eventuali modifiche.
+        </p>
+        <div className="legal-buttons">
+          {documents.map(([title, url]) => (
+            <button key={url} className="button secondary" onClick={() => void openFile(url)}>
+              <FileText size={15} />
+              {title}
+            </button>
+          ))}
+        </div>
+        {file && (
+          <div className="legal-text">
+            <h3>{documents.find((d) => d[1] === file)?.[0]}</h3>
+            {error ? <p role="alert">{error}</p> : <pre tabIndex={0}>{body || 'Apertura…'}</pre>}
+          </div>
+        )}
+        <Suspense fallback={<p>Caricamento degli indici…</p>}>
+          <EditorialSources />
+        </Suspense>
+        <p>
+          <a
+            className="text-link"
+            href="https://github.com/danielegabrovec/matematica-applicata"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Repository e segnalazioni <ArrowRight size={15} />
+          </a>
+        </p>
+      </article>
+    </div>
+  );
+}

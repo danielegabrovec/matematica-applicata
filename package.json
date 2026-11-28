@@ -1,0 +1,94 @@
+{
+  "name": "matematica-applicata",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "description": "Manuale e laboratorio di matematica per informatica, AI e robotica",
+  "author": "Daniele Gabrvoec",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "preview": "vite preview --host 0.0.0.0",
+    "content": "tsx scripts/content.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run content && node scripts/notices.mjs && tsc --noEmit && vite build",
+    "desktop": "electron .",
+    "dist:win": "npm run build && electron-builder --win nsis portable --x64 --publish never",
+    "test:e2e": "node scripts/smoke.mjs",
+    "dist:portable": "npm run build && electron-builder --win portable --x64 --publish never",
+    "predev": "npm run content && node scripts/notices.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "^5.2.0",
+    "@fontsource/stix-two-text": "^5.2.0",
+    "idb": "^8.0.0",
+    "katex": "^0.16.0",
+    "lucide-react": "^0.577.0",
+    "mathjs": "^15.0.0",
+    "minisearch": "^7.2.0",
+    "ml-matrix": "^6.12.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.0.0",
+    "rehype-katex": "^7.0.0",
+    "remark-gfm": "^4.0.0",
+    "remark-math": "^6.0.0",
+    "three": "^0.181.0",
+    "yaml": "^2.8.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/katex": "^0.16.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "45.5.0",
+    "electron-builder": "^26.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vitest": "^4.0.0"
+  },
+  "build": {
+    "appId": "it.matematica.applicata",
+    "productName": "Matematica Applicata",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "desktop/icon.ico",
+      "artifactName": "Matematica-Applicata-${version}-Windows-x64.${ext}",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Matematica-Applicata-Portatile.exe"
+    },
+    "copyright": "Copyright © 2026 Daniele Gabrvoec"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielegabrovec/matematica-applicata.git"
+  }
+}

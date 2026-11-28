@@ -1,0 +1,67 @@
+.geo-lab { --geo-ink: #10244d; --geo-border: #d9e5f5; --geo-tint: #edf3fb; min-width: 0; }
+.geo-mode-tabs, .geo-view-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem; }
+.geo-mode-tabs { margin: 0 0 1.1rem; }
+.geo-mode-tabs .button[aria-pressed="true"], .geo-view-buttons .button[aria-pressed="true"] { color: #1544b6; background: #eaf1ff; border-color: #b7cef7; }
+.geo-layout { display: grid; grid-template-columns: minmax(230px, .68fr) minmax(0, 1.7fr); align-items: start; gap: 1rem; }
+.geo-layout > .lab-panel { padding: clamp(.82rem, 2vw, 1.25rem); min-width: 0; border: 1px solid var(--geo-border); border-radius: .9rem; background: #fff; }
+.geo-editor h3, .geo-display h3 { margin: 0 0 .88rem; color: var(--geo-ink); font-size: 1.18rem; }
+.geo-add-group, .geo-object-settings { display: grid; gap: .55rem; }
+.geo-add-group .button { width: fit-content; }
+.geo-input, .geo-coordinate-field { display: grid; gap: .3rem; min-width: 0; }
+.geo-input > span, .geo-coordinate-group legend { font-size: .88rem; font-weight: 650; color: var(--geo-ink); }
+.geo-input .field, .geo-coordinate-field .field { min-width: 0; width: 100%; box-sizing: border-box; }
+.geo-list-head { display: flex; align-items: center; justify-content: space-between; margin: 1rem 0 .42rem; }
+.geo-list-head h4, .geo-measure-heading h4 { margin: 0; color: var(--geo-ink); font-size: .94rem; }
+.geo-list-head > span { font-size: .82rem; }
+.geo-object-list { display: grid; gap: .2rem; max-height: 12rem; overflow: auto; min-width: 0; }
+.geo-object-list > button { display: grid; grid-template-columns: .47rem minmax(0, 1fr) auto; align-items: center; gap: .46rem; padding: .37rem .45rem; width: 100%; min-width: 0; text-align: left; border: 1px solid transparent; border-radius: .4rem; background: #f7faff; color: var(--geo-ink); font: inherit; font-size: .88rem; cursor: pointer; }
+.geo-object-list > button[aria-pressed="true"] { background: #eaf1ff; border-color: #c1d4f5; font-weight: 680; }
+.geo-object-list > button:hover { border-color: #cbd9ee; }
+.geo-object-list > button:focus-visible { outline: 2px solid #194fd7; outline-offset: -2px; }
+.geo-object-list > button > i { width: .47rem; height: .47rem; border-radius: 50%; }
+.geo-object-list > button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.geo-object-list > button > small { color: #547097; font-size: .76rem; }
+.geo-object-list > p { margin: .2rem 0; font-size: .86rem; }
+.geo-object-settings { padding-top: .75rem; margin-top: .75rem; border-top: 1px solid #e2eafa; }
+.geo-coordinate-group { min-width: 0; padding: 0; margin: .18rem 0; border: 0; }
+.geo-coordinate-group legend { margin-bottom: .35rem; }
+.geo-coordinate-inputs { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: .4rem; }
+.geo-coordinate-field { align-content: start; color: #45618a; font-size: .82rem; }
+.geo-coordinate-field .field { padding-inline: .35rem; font-variant-numeric: tabular-nums; }
+.geo-coordinate-field > small { color: #a42830; font-size: .72rem; }
+.geo-selection-info { display: grid; gap: .22rem; margin: .15rem 0; padding: .56rem .62rem; border-radius: .45rem; color: #385681; background: #f1f6ff; font-size: .84rem; }
+.geo-selection-info strong { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.geo-remove { width: fit-content; align-self: start; min-height: 1.85rem; font-size: .82rem; }
+.geo-notice { color: #a32b3b; margin: .62rem 0 0; font-size: .85rem; }
+.geo-display-header, .geo-measure-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.geo-display-header > svg { margin-bottom: .8rem; color: #7592bf; }
+.geo-view-buttons { margin-bottom: .52rem; }
+.geo-view-buttons .button, .geo-measure-heading .button { padding: .32rem .55rem; min-height: 1.94rem; font-size: .82rem; }
+.geo-plane, .geo-viewport-3d { display: block; width: 100%; overflow: hidden; border: 1px solid #dfebfa; border-radius: .6rem; }
+.geo-plane { height: auto; touch-action: none; }
+.geo-viewport-3d { position: relative; min-height: 245px; aspect-ratio: 720 / 442; background: #f2f8ff; }
+.geo-viewport-3d canvas { display: block; cursor: grab; }
+.geo-viewport-3d canvas:active, .geo-free-point:active { cursor: grabbing; }
+.geo-free-point { cursor: grab; }
+.geo-derived-point { cursor: pointer; }
+.geo-free-point:focus-visible, .geo-derived-point:focus-visible { outline: none; }
+.geo-free-point:focus-visible .geo-point-outline, .geo-derived-point:focus-visible .geo-point-outline { stroke: #10244d; stroke-width: 3; }
+.geo-view-hint, .geo-axis-legend { min-height: 1rem; margin: .36rem 0 .9rem; font-size: .82rem; }
+.geo-axis-legend { display: flex; align-items: center; gap: .42rem; flex-wrap: wrap; color: #526d94; }
+.geo-axis-legend span:not(.muted) { display: inline-block; font-weight: 750; padding: .15rem .38rem; border-radius: .3rem; background: #edf3fb; }
+.geo-x { color: #194fd7; }
+.geo-y { color: #07836e; }
+.geo-z { color: #a6471b; }
+.geo-fallback { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 1rem; z-index: 1; text-align: center; color: #45618a; background: #f2f8ff; }
+.geo-fallback p { max-width: 28rem; }
+.geo-measure-heading { margin: .78rem 0 .46rem; }
+.geo-measurements { max-height: 17rem; overflow: auto; }
+.geo-measurements table { border-collapse: collapse; width: 100%; text-align: left; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.geo-measurements :is(th, td) { padding: .38rem .46rem; border-bottom: 1px solid #e2eaf7; }
+.geo-measurements thead > tr { color: #385681; background: #edf3fb; }
+.geo-measurements tbody > .selected { background: #f1f6ff; }
+.geo-measurements tbody th { color: var(--geo-ink); }
+.geo-measurements tbody small { margin-left: .2rem; color: #587097; font-size: .73rem; font-weight: 500; }
+.geo-measurements td:last-child { min-width: 4.4rem; }
+@media (max-width: 940px) { .geo-layout { grid-template-columns: minmax(0, 1fr); } .geo-display { grid-row: 1; } }
+@media (max-width: 430px) { .geo-display-header h3 { font-size: 1.03rem; } .geo-view-buttons .button { padding-inline: .4rem; } .geo-viewport-3d { min-height: 200px; } }
