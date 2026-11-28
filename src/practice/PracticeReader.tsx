@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Shuffle } from 'lucide-react';
 import { Markdown } from '../Reader';
 import ExerciseNotebook from '../ExerciseNotebook';
 import { chapterPath, type Chapter } from '../lib/catalog';
@@ -56,6 +56,7 @@ export default function PracticeReader({
       <div className="variant-nav">
         <a
           aria-label="Variante precedente"
+          aria-disabled={n === 1 ? 'true' : undefined}
           className={'button secondary' + (n === 1 ? ' muted-link' : '')}
           href={n > 1 ? practicePath(family.id, n - 1) : undefined}
         >
@@ -77,11 +78,25 @@ export default function PracticeReader({
         </label>
         <a
           aria-label="Variante successiva"
+          aria-disabled={n === family.size ? 'true' : undefined}
           className={'button secondary' + (n === family.size ? ' muted-link' : '')}
           href={n < family.size ? practicePath(family.id, n + 1) : undefined}
         >
           <ArrowRight size={16} />
         </a>
+        {family.size > 1 && (
+          <button
+            type="button"
+            className="button secondary"
+            onClick={() => {
+              let next = 1 + (crypto.getRandomValues(new Uint32Array(1))[0] % family.size);
+              if (next === n) next = (n % family.size) + 1;
+              location.hash = practicePath(family.id, next);
+            }}
+          >
+            <Shuffle size={15} /> Casuale
+          </button>
+        )}
       </div>
       {issue && <p role="alert">{issue}</p>}
       {block && p ? (

@@ -55,6 +55,28 @@ export const unitGroups: UnitGroup[] = [
     { id: 'ohm', name: 'Ω', scale: 1 }, { id: 'kohm', name: 'kΩ', scale: 1000 },
     { id: 'Mohm', name: 'MΩ', scale: 1e6 },
   ] },
+  { id: 'power', title: 'Potenza', units: [
+    { id: 'W', name: 'W', scale: 1 }, { id: 'mW', name: 'mW', scale: 0.001 },
+    { id: 'kW', name: 'kW', scale: 1000 }, { id: 'MW', name: 'MW', scale: 1e6 },
+  ] },
+  { id: 'force', title: 'Forza', units: [
+    { id: 'N', name: 'N', scale: 1 }, { id: 'kN', name: 'kN', scale: 1000 },
+    { id: 'lbf', name: 'lbf', scale: 4.4482216152605 },
+  ] },
+  { id: 'pressure', title: 'Pressione', units: [
+    { id: 'Pa', name: 'Pa', scale: 1 }, { id: 'kPa', name: 'kPa', scale: 1000 },
+    { id: 'bar', name: 'bar', scale: 100_000 }, { id: 'atm', name: 'atm', scale: 101_325 },
+  ] },
+  { id: 'angularVelocity', title: 'Velocità angolare', units: [
+    { id: 'rad/s', name: 'rad/s', scale: 1 }, { id: 'deg/s', name: '°/s', scale: Math.PI / 180 },
+    { id: 'rpm', name: 'rpm', scale: (2 * Math.PI) / 60 },
+  ] },
+  { id: 'data', title: 'Dati digitali', units: [
+    { id: 'B', name: 'B', scale: 1 }, { id: 'bit', name: 'bit', scale: 0.125 },
+    { id: 'kB', name: 'kB', scale: 1000 }, { id: 'MB', name: 'MB', scale: 1e6 },
+    { id: 'GB', name: 'GB', scale: 1e9 }, { id: 'KiB', name: 'KiB', scale: 1024 },
+    { id: 'MiB', name: 'MiB', scale: 1024 ** 2 }, { id: 'GiB', name: 'GiB', scale: 1024 ** 3 },
+  ] },
 ]
 
 export function convertUnits(value: number, groupId: string, sourceId: string, targetId: string) {

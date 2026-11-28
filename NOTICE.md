@@ -1,6 +1,6 @@
 # Attribuzioni e dati locali
 
-**Matematica Applicata** è un manuale interattivo in italiano di **Daniele Gabrvoec**, edizione 2026.
+**Matematica Applicata** è un manuale interattivo in italiano di **Daniele Gabrovec**, edizione 2026.
 
 | Materiale | Condizioni di riuso |
 |---|---|
@@ -10,7 +10,7 @@
 
 La distinzione vale anche nei file che contengono sia codice eseguibile sia materiale didattico. La logica originale dei generatori è disponibile sotto MIT. Le espressioni editoriali originali e le figure che produce sono disponibili sotto CC BY 4.0. Le dipendenze usate per generare i PDF conservano le rispettive licenze.
 
-Per riutilizzare i materiali didattici, cita «Daniele Gabrvoec, *Matematica Applicata*», indica la fonte e la licenza CC BY 4.0 e segnala le modifiche effettuate. I riferimenti agli editori identificano le opere consultate per il programma. I diritti sui libri citati restano ai rispettivi titolari.
+Per riutilizzare i materiali didattici, cita «Daniele Gabrovec, *Matematica Applicata*», indica la fonte e la licenza CC BY 4.0 e segnala le modifiche effettuate. I riferimenti agli editori identificano le opere consultate per il programma. I diritti sui libri citati restano ai rispettivi titolari.
 
 L’app conserva preferiti, avanzamento, esercizi ripassati, appunti, tentativi numerici e progetti sul dispositivo tramite IndexedDB nel profilo Chromium. I comandi di esportazione scrivono nel file scelto dall’utente. Consultando un riferimento esterno si apre il sito dell’editore nel browser di sistema. L’app non richiede un account e non invia dati di studio a un server.
 

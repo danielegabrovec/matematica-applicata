@@ -47,7 +47,7 @@ export function decimal(x: number, digits = 3): string {
   return x.toLocaleString('it-IT', { maximumFractionDigits: digits, useGrouping: false });
 }
 
-export function numeric(value: number, retry: string, prompt = 'Inserisci il risultato numerico.', tolerance?: number): Pick<Problem, 'answer'> {
+export function numeric(value: number | string, retry: string, prompt = 'Inserisci il risultato numerico.', tolerance?: number): Pick<Problem, 'answer'> {
   return { answer: { prompt, value: String(value), retry, ...(tolerance === undefined ? {} : { tolerance }) } };
 }
 

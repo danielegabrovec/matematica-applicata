@@ -226,7 +226,10 @@ export function inversePosition(robot: RobotProject): InverseResult {
         columns.reduce((sum, column) => sum + column[i] * column[j], unit * 0.0025))) as Mat3;
       const step = solve(normal, offset);
       if (!step) break;
-      const change = columns.map(column => Math.max(-0.35, Math.min(0.35, dot(column, step))));
+      const rawChange = columns.map(column => dot(column, step));
+      const maxChange = Math.max(...rawChange.map(Math.abs), 0);
+      const scaleFactor = maxChange > 0.35 ? 0.35 / maxChange : 1;
+      const change = rawChange.map(value => value * scaleFactor);
       let improved = false;
       for (const fraction of [1, 0.5, 0.25, 0.125]) {
         const next = q.map((value, i) => clampJoint(joints[i], value + change[i] * fraction));

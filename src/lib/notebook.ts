@@ -23,6 +23,16 @@ export async function setAttempt(key: string, change: Partial<Attempt>) {
   else await tx.store.delete(key);
   await tx.done;
 }
+export async function deleteAttempt(key: string) {
+  await (await database()).delete('work', key);
+}
+export async function importAttempts(entries: Record<string, Attempt>) {
+  const tx = (await database()).transaction('work', 'readwrite');
+  for (const [key, value] of Object.entries(entries)) {
+    if (value.notes.trim() || value.answer.trim()) await tx.store.put(value, key);
+  }
+  await tx.done;
+}
 export async function notebookEntries(): Promise<Map<string, Attempt>> {
   const tx = (await database()).transaction('work');
   const [keys, values] = await Promise.all([tx.store.getAllKeys(), tx.store.getAll()]);

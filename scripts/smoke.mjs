@@ -247,7 +247,7 @@ try {
   await expect(page.locator('.secant-reading')).toContainText('pendenza media');
   await route('#/informazioni');
   await page.getByRole('button',{name:'Software · MIT'}).click();
-  await expect(page.locator('.legal-text pre')).toContainText('2026 Daniele Gabrvoec');
+  await expect(page.locator('.legal-text pre')).toContainText('2026 Daniele Gabrovec');
   await route('#/glossario?q=osservabilità');
   await expect(page.getByRole('heading',{name:'Osservabilità',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Indice per termine'}).click();

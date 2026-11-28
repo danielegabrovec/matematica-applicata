@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react';
+import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Pause, Play, Plus, Trash2 } from 'lucide-react';
 import type { LabProps } from '../../lib/projects';
 import GraphDiagram from './GraphDiagram';
 import {
@@ -10,7 +10,7 @@ import './algorithms.css';
 
 const presets = [
   ['cammini', 'Pochi archi o poco peso'], ['visite', 'Visita e vertice isolato'],
-  ['pesi-zero', 'Pesi zero e parità di costo'], ['vuoto', 'Grafo vuoto'],
+  ['pesi-zero', 'Pesi zero e parità di costo'], ['pesi-negativi', 'Pesi negativi (Bellman–Ford)'], ['vuoto', 'Grafo vuoto'],
 ] as const;
 type NameOf = (id: string) => string;
 const defaultLayout = [93, 228, 362, 495, 628].flatMap(x => [90, 202, 320].map(y => ({ x, y })));
@@ -25,8 +25,14 @@ function canImport(data: unknown) {
 }
 
 function explain(event: GraphEvent, method: Algorithm, label: NameOf) {
-  if (event.kind === 'start') return 'La frontiera contiene la partenza. La sua distanza iniziale è zero.';
-  if (event.kind === 'end') return 'La frontiera è vuota. La tabella descrive tutti i vertici raggiungibili dalla partenza.';
+  if (event.kind === 'start') return method === 'bellman-ford'
+    ? 'Bellman–Ford inizializza la partenza a 0 e rilassa tutti gli archi fino a |V|−1 volte.'
+    : 'La frontiera contiene la partenza. La sua distanza iniziale è zero.';
+  if (event.kind === 'end') return event.negativeCycle
+    ? 'Ciclo negativo raggiungibile rilevato: le distanze minime non sono finite.'
+    : method === 'bellman-ford'
+      ? 'Nessun altro arco migliora le stime. Le distanze raggiunte sono minime.'
+      : 'La frontiera è vuota. La tabella descrive tutti i vertici raggiungibili dalla partenza.';
   if (event.kind === 'visit') return method === 'dfs' ? 'Scendiamo su ' + label(event.node) + ' e apriamo la sua lista di vicini.'
     : method === 'bfs' ? 'Estraiamo ' + label(event.node) + ' dalla testa della coda.'
       : 'Estraiamo ' + label(event.node) + ' con priorità minima. La sua distanza è definitiva.';
@@ -36,10 +42,11 @@ function explain(event: GraphEvent, method: Algorithm, label: NameOf) {
   const from = label(event.edge.from);
   const to = label(event.edge.to);
   const connection = from + ' → ' + to;
-  if (event.kind === 'edge') return 'Esaminiamo ' + connection + (method === 'dijkstra' ? ', peso ' + event.edge.weight + '.' : '.');
+  if (event.kind === 'cycle') return 'Dopo |V|−1 passate, ' + connection + ' riduce ancora ' + to + ' da ' + event.previous + ' a ' + event.candidate + ': esiste un ciclo negativo raggiungibile.';
+  if (event.kind === 'edge') return 'Esaminiamo ' + connection + (method === 'dijkstra' || method === 'bellman-ford' ? ', peso ' + event.edge.weight + '.' : '.');
   if (event.kind === 'discover') return 'Scopriamo ' + to + ' con valore ' + event.candidate + ' e predecessore ' + from + '.';
   if (event.kind === 'improve') return 'Aggiorniamo ' + to + ' da ' + event.previous + ' a ' + event.candidate + ' e sostituiamo il predecessore con ' + from + '.';
-  return method === 'dijkstra'
+  return method === 'dijkstra' || method === 'bellman-ford'
     ? 'Il candidato ' + event.candidate + ' attraverso ' + connection + ' non migliora il valore ' + event.previous + '.'
     : to + ' è già stato scoperto. Il suo predecessore resta invariato.';
 }
@@ -51,6 +58,7 @@ function vertexLabel(id: string, names: Map<string, string>) {
 export default function AlgorithmsLab({ project: data, preset, onProjectChange, onValidate }: LabProps) {
   const [project, setProject] = useState(() => initialProject(data, preset));
   const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState(() => project.start ?? project.nodes[0]?.id ?? '');
   const [draftName, setDraftName] = useState(() => project.nodes.find(node => node.id === selected)?.label ?? '');
   const [from, setFrom] = useState(() => project.nodes[0]?.id ?? '');
@@ -63,20 +71,26 @@ export default function AlgorithmsLab({ project: data, preset, onProjectChange, 
 
   const traversal = useMemo(() => traceGraph(project), [project]);
   const frame = traversal.frames[step];
-  const last = traversal.frames.length - 1;
+  const last = Math.max(0, traversal.frames.length - 1);
   const currentPath = frame ? pathToTarget(project, frame) : null;
   const names = new Map(project.nodes.map(node => [node.id, node.label]));
   const label = (id: string) => vertexLabel(id, names);
   const vertex = project.nodes.find(node => node.id === selected);
   const existingEdge = project.edges.find(edge => edgeKey(project.directed, edge.from, edge.to) === edgeKey(project.directed, from, to));
-  const frontierName = ({ bfs: 'Coda FIFO', dfs: 'Pila DFS', dijkstra: 'Coda di priorità' })[project.algorithm];
+  const frontierName = ({ bfs: 'Coda FIFO', dfs: 'Pila DFS', dijkstra: 'Coda di priorità', 'bellman-ford': 'Vertici raggiunti' })[project.algorithm];
 
   useEffect(() => setWeight(String(existingEdge?.weight ?? 1)), [existingEdge?.weight, from, to]);
+  useEffect(() => {
+    if (!playing) return;
+    if (step >= last) { setPlaying(false); return; }
+    const timer = window.setTimeout(() => setStep(s => Math.min(last, s + 1)), 550);
+    return () => window.clearTimeout(timer);
+  }, [playing, step, last]);
 
   function save(next: GraphProject, layoutOnly = false) {
     try {
       setProject(decodeGraph(next));
-      if (!layoutOnly) setStep(0);
+      if (!layoutOnly) { setStep(0); setPlaying(false); }
       setNotice('');
       return true;
     } catch (error) {
@@ -165,6 +179,7 @@ export default function AlgorithmsLab({ project: data, preset, onProjectChange, 
               <option value="bfs">BFS · ampiezza</option>
               <option value="dfs">DFS · profondità</option>
               <option value="dijkstra">Dijkstra · costo minimo</option>
+              <option value="bellman-ford">Bellman–Ford · pesi negativi</option>
             </select></label>
             <label>Partenza <select className="field" value={project.start ?? ''} onChange={event => save({ ...project, start: event.target.value || null })}>
               <option value="">Scegli un vertice</option>
@@ -179,21 +194,25 @@ export default function AlgorithmsLab({ project: data, preset, onProjectChange, 
             onSelect={selectVertex} onMove={(id, x, y) => save({ ...project, nodes: project.nodes.map(node => node.id === id ? { ...node, x, y } : node) }, true)} />
           <div className="alg-step-controls" aria-label="Controlli della traccia">
             <button className="button secondary" type="button" title="Torna all’inizio" aria-label="Torna all’inizio" disabled={step === 0}
-              onClick={() => setStep(0)}><ChevronFirst size={17} /></button>
+              onClick={() => { setPlaying(false); setStep(0); }}><ChevronFirst size={17} /></button>
             <button className="button secondary" type="button" title="Passo precedente" aria-label="Passo precedente" disabled={step === 0}
-              onClick={() => setStep(step - 1)}><ChevronLeft size={17} /></button>
-            <button className="button primary" type="button" disabled={step >= last} onClick={() => setStep(step + 1)}>Passo successivo <ChevronRight size={17} /></button>
+              onClick={() => { setPlaying(false); setStep(step - 1); }}><ChevronLeft size={17} /></button>
+            <button className="button secondary" type="button" disabled={last === 0}
+              onClick={() => { if (!playing && step >= last) setStep(0); setPlaying(v => !v); }}>
+              {playing ? <><Pause size={15} /> Pausa</> : <><Play size={15} /> Anima</>}
+            </button>
+            <button className="button primary" type="button" disabled={step >= last} onClick={() => { setPlaying(false); setStep(step + 1); }}>Passo successivo <ChevronRight size={17} /></button>
             <button className="button secondary" type="button" aria-label="Vai al risultato" disabled={step >= last}
-              onClick={() => setStep(last)}><ChevronLast size={17} /> Risultato</button>
+              onClick={() => { setPlaying(false); setStep(last); }}><ChevronLast size={17} /> Risultato</button>
           </div>
           {frame && <label className="alg-scrub"><span>Passo {step} / {last}</span>
-            <input aria-label="Posizione nella traccia" type="range" min="0" max={last} value={step} onChange={event => setStep(Number(event.target.value))} />
+            <input aria-label="Posizione nella traccia" type="range" min="0" max={last} value={step} onChange={event => { setPlaying(false); setStep(Number(event.target.value)); }} />
           </label>}
           <p className="alg-event" role="status" data-testid="algorithms-event">{frame ? explain(frame.event, project.algorithm, label) : traversal.issue}</p>
           {frame && <div className="alg-state-lists">
             <div><strong>{frontierName}</strong>
               <div className="alg-chips" data-testid="algorithms-frontier">
-                {frame.frontier.length ? frame.frontier.map(id => <span key={id}>{label(id)}{project.algorithm === 'dijkstra' && <small>{frame.distances[id]}</small>}</span>)
+                {frame.frontier.length ? frame.frontier.map(id => <span key={id}>{label(id)}{(project.algorithm === 'dijkstra' || project.algorithm === 'bellman-ford') && <small>{frame.distances[id]}</small>}</span>)
                   : <em>Vuota</em>}
               </div>
             </div>
@@ -205,7 +224,7 @@ export default function AlgorithmsLab({ project: data, preset, onProjectChange, 
           {frame && project.target && <div className="alg-result">
             <div><strong>{currentPath?.status === 'candidate' ? 'Cammino provvisorio' : currentPath?.status === 'tree' ? 'Cammino nell’albero DFS' : 'Cammino verso ' + label(project.target)}</strong>
               <p data-testid="algorithms-path">{currentPath ? currentPath.nodes.map(label).join(' → ')
-                : frame.event.kind === 'end' ? 'Destinazione irraggiungibile.' : 'Destinazione da raggiungere.'}</p>
+                : frame.negativeCycle ? 'Ciclo negativo: costo non limitato inferiormente.' : frame.event.kind === 'end' ? 'Destinazione irraggiungibile.' : 'Destinazione da raggiungere.'}</p>
             </div>
             {currentPath && <span>{currentPath.nodes.length - 1} {currentPath.nodes.length === 2 ? 'arco' : 'archi'} · peso {currentPath.weight}</span>}
           </div>}
@@ -215,6 +234,7 @@ export default function AlgorithmsLab({ project: data, preset, onProjectChange, 
           {project.algorithm === 'dfs' && <p className="muted">L’elemento in cima alla pila è l’ultimo della lista. La profondità misura il cammino nell’albero DFS.</p>}
           {project.algorithm === 'bfs' && <p className="muted">La coda estrae il primo della lista. La distanza conta gli archi.</p>}
           {project.algorithm === 'dijkstra' && <p className="muted">La priorità è la distanza provvisoria più bassa. L’estrazione rende quel valore definitivo.</p>}
+          {project.algorithm === 'bellman-ford' && <p className="muted">Rilassa tutti gli archi fino a |V|−1 passate e verifica eventuali cicli di peso negativo.</p>}
           <div className="table-scroll">
             <table>
               <thead><tr><th>Vertice</th><th>{project.algorithm === 'dfs' ? 'Profondità' : project.algorithm === 'bfs' ? 'Distanza in archi' : 'Costo'}</th>

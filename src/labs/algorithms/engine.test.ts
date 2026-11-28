@@ -80,4 +80,20 @@ describe('Visite e cammini su grafi', () => {
     const without = removeVertex(graph, 'A');
     expect(decodeGraph(without)).toMatchObject({ start: 'B', target: 'B', edges: [{ from: 'C', to: 'B', weight: 3 }] });
   });
+
+  it('calcola cammini minimi con pesi negativi e rileva cicli negativi con Bellman–Ford', () => {
+    const neg = algorithmPresets['pesi-negativi']();
+    const trace = traceGraph(neg);
+    const end = trace.frames.at(-1)!;
+    expect(end.negativeCycle).toBeUndefined();
+    expect(end.distances).toEqual({ A: 0, B: 2, C: 5, D: 4 });
+    expect(pathToTarget(neg, end)).toMatchObject({ nodes: ['A', 'C', 'B', 'D'], weight: 4, status: 'optimal' });
+
+    const cyclic = { ...neg, edges: [...neg.edges, { from: 'B', to: 'C', weight: -2 }] };
+    const cyclicTrace = traceGraph(cyclic);
+    const cyclicEnd = cyclicTrace.frames.at(-1)!;
+    expect(cyclicEnd.negativeCycle).toBe(true);
+    expect(cyclicTrace.frames.some(f => f.event.kind === 'cycle')).toBe(true);
+    expect(pathToTarget(cyclic, cyclicEnd)).toBeNull();
+  });
 });

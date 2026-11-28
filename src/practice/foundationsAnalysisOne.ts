@@ -30,7 +30,7 @@ export const foundationsAnalysisOne: Family[] = [
         'Sottrai il valore nel punto e raccogli il coefficiente angolare dal valore assoluto.',
         t`Il candidato è $L=${L}$. Vale $|f(x)-${L}|=${m}|x-${a}|$. Basta scegliere $\delta=\varepsilon/${m}$. Per la tolleranza richiesta, $\delta=1/${a*m}$. La stessa formula con $\varepsilon$ arbitrario prova il limite.`,
         t`Se $\delta'>1/${a*m}$, allora $x=${a}+1/${a*m}$ rientra in $0<|x-a|<\delta'$, ma lo scarto in uscita è esattamente $1/${a}$. La disuguaglianza stretta fallisce.`,
-        {...numeric(1/(a*m), 'Ricontrolla i passaggi e le quantità del testo.', 'Valore di δ')});
+        {...numeric('1/' + (a * m), 'Ricontrolla i passaggi e le quantità del testo.', 'Valore di δ')});
     }),
   family('successioni-limiti', 'rimozione-buco-continuita', 'Definire il valore mancante', 'Base',
     'Una discontinuità eliminabile si corregge sostituendo il valore nel punto con il limite finito dei valori vicini.',
@@ -67,7 +67,7 @@ export const foundationsAnalysisOne: Family[] = [
       const [a,b]=pair(i), right=b+1, neg=a*b*b, pos=a*right*right;
       return task(t`Su $[${-b},${right}]$ calcola l’integrale di $f(x)=${a}x$ e l’area tra retta e asse orizzontale.`,
         'Il segno cambia in zero. Se calcoli l’area, tratta separatamente i due triangoli.',
-        t`Una primitiva è $F(x)=${fraction(a,2)}x^2$. Quindi l’integrale è $\frac{${pos}-${neg}}2=${fraction(pos-neg,2)}$. L’area somma i moduli ed è $\frac{${pos}+${neg}}2=${fraction(pos+neg,2)}$.`,
+        t`Una primitiva è $F(x)=${a === 2 ? '' : fraction(a, 2)}x^2$. Quindi l’integrale è $\frac{${pos}-${neg}}2=${fraction(pos-neg,2)}$. L’area somma i moduli ed è $\frac{${pos}+${neg}}2=${fraction(pos+neg,2)}$.`,
         t`Il triangolo di sinistra ha base $${b}$ e altezza $${a*b}$. Quello di destra ha base $${right}$ e altezza $${a*right}$. Dalle aree $\frac12bh$ si ottengono gli stessi contributi.`,
         {...numeric((pos+neg)/2,'Somma le aree dei due triangoli.','Area geometrica'), plot:{title:'I due contributi separati dallo zero',xLabel:'x',yLabel:'f(x)',series:[{label:'Sotto l’asse',points:[[-b,-a*b],[0,0]]},{label:'Sopra l’asse',points:[[0,0],[right,a*right]]}]}});
     }),
@@ -88,7 +88,7 @@ export const foundationsAnalysisOne: Family[] = [
         'Moltiplica numeratore e denominatore per la somma delle due quantità al numeratore.',
         t`Vicino a zero il radicando è positivo. Per $x\ne0$ la frazione diventa $\frac{${b}x}{x(\sqrt{${a*a}+${b}x}+${a})}$. Dopo la cancellazione resta un denominatore che tende a $${2*a}$. Il limite è $${fraction(b,2*a)}$.`,
         t`La frazione iniziale è il rapporto incrementale di $g(x)=\sqrt{${a*a}+${b}x}$ in zero. Per la catena $g'(0)=${b}/(2\sqrt{${a*a}})$ conferma il limite.`,
-        {...numeric(b/(2*a), 'Ricontrolla i passaggi e le quantità del testo.', 'Valore del limite')});
+        {...numeric(b + '/' + (2 * a), 'Ricontrolla i passaggi e le quantità del testo.', 'Valore del limite')});
     }),
   family('limiti-metodi', 'razionale-asintoti-obliquo-verticale', 'Individuare i due asintoti', 'Intermedio',
     'Una retta inclinata è un asintoto all’infinito se la differenza fra la funzione e la retta tende a zero. Un polo va studiato dai singoli lati.',
@@ -152,7 +152,7 @@ export const foundationsAnalysisOne: Family[] = [
       return task(t`Ruota attorno all’asse x la regione $0\le x\le${b}$ e $0\le y\le\sqrt{${a}x}$. Calcola il volume.`,
         'L’area della sezione è π volte il quadrato dell’altezza del grafico in x.',
         t`In ascissa $x$ il disco ha area $\pi(\sqrt{${a}x})^2=${a}\pi x$. Il volume è $\int_0^{${b}}${a}\pi x\,dx=${fraction(a*b*b,2)}\pi$.`,
-        t`I gusci in $y$ hanno lunghezza $${b}-y^2/${a}$ e raggio $y$. Da $0$ a $\sqrt{${w}}$ il contributo integrato è $2\pi[${fraction(b,2)}y^2-\frac{y^4}{${4*a}}]_0^{\sqrt{${w}}}=${fraction(a*b*b,2)}\pi$.`);
+        t`I gusci in $y$ hanno lunghezza $${b}-y^2/${a}$ e raggio $y$. Da $0$ a $\sqrt{${w}}$ il contributo integrato è $2\pi[${b === 2 ? '' : fraction(b, 2)}y^2-\frac{y^4}{${4*a}}]_0^{\sqrt{${w}}}=${fraction(a*b*b,2)}\pi$.`);
     }),
   family('sostituzioni-integrali', 'sostituzione-orientamento-esponenziale', 'Sostituzione con estremi invertiti', 'Intermedio',
     'Quando la nuova variabile decresce, gli estremi trasformati sono in ordine inverso. Il segno del differenziale va conservato.',

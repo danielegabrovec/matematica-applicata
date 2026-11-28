@@ -265,7 +265,7 @@ export const extensions: Family[] = [
         p = c * h ** 5;
       return result(
         'Per f(x)=' +
-          c +
+          (c === 1 ? '' : c) +
           'x⁴ su [−' +
           h +
           ',' +

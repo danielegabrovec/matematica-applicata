@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, lazy, Suspense, type ComponentType } from 'react';
-import { Download, FilePlus2, FolderOpen } from 'lucide-react';
+import { Download, FilePlus2, FolderOpen, Trash2 } from 'lucide-react';
 import { labs, labPath, slug, type LabId } from './lib/catalog';
-import { downloadFile, parseProject, projectEnvelope, readProject, storeProject, type LabProps } from './lib/projects';
+import { deleteProject, downloadFile, parseProject, projectEnvelope, readProject, storeProject, type LabProps } from './lib/projects';
 import { IconTile } from './ui';
 
 const files = import.meta.glob<{ default: ComponentType<LabProps> }>('./labs/*/*Lab.tsx');
@@ -23,6 +23,7 @@ export default function LabHost({ kind, preset, id, fresh, navigate }: { kind: L
   const [hasModel, setHasModel] = useState(false);
   const [saveState, setSaveState] = useState('');
   const [notice, setNotice] = useState('');
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const current = useRef<unknown>(null);
   const validator = useRef<(value: unknown) => boolean>(() => false);
   const input = useRef<HTMLInputElement>(null);
@@ -79,7 +80,12 @@ export default function LabHost({ kind, preset, id, fresh, navigate }: { kind: L
       nameRef.current = event.target.value;
       setName(event.target.value);
       if (hasModel) publish(current.current);
-    }}/></label><span role="status">{saveState}</span></div>
+    }}/></label><div className="studio-file-meta"><span role="status">{saveState}</span>{id && (confirmDelete ? <span className="project-confirm">
+      <button type="button" className="button primary" onClick={() => {
+        void deleteProject(key).then(() => navigate('#/progetti')).catch(() => setNotice('Impossibile eliminare il progetto.'));
+      }}>Conferma eliminazione</button>
+      <button type="button" className="button secondary" onClick={() => setConfirmDelete(false)}>Annulla</button>
+    </span> : <button type="button" className="icon-button" aria-label="Elimina progetto" title="Elimina progetto" onClick={() => setConfirmDelete(true)}><Trash2 size={16}/></button>)}</div></div>
     {notice && <p className="notice" role="status">{notice} <button className="text-link" onClick={() => setNotice('')}>Chiudi</button></p>}
     {ready && Component ? <Suspense fallback={<p className="muted">Apertura del laboratorio…</p>}>
       <Component preset={preset} project={initial} onProjectChange={publish} onValidate={register}/>

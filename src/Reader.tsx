@@ -104,14 +104,14 @@ export default function Reader({ chapter, chapters, study, update, anchor, openS
   function toggle(field: 'completed' | 'bookmarks') {
     update((state) => ({ ...state, [field]: state[field].includes(chapter.id) ? state[field].filter((id) => id !== chapter.id) : [...state[field], chapter.id] }));
   }
-  return <div ref={printRoot} className={'content-wrap reader-layout' + (!outline ? ' reader-single' : '')}>
+  return <div ref={printRoot} data-theme={study.theme ?? 'chiaro'} className={'content-wrap reader-layout' + (!outline ? ' reader-single' : '')}>
     <div className="reader-main">
       <header className="reader-head">
         <div className="reader-tools"><a className="text-link" href={areaPath(chapter.area)}><Icon name="left" size={16}/>{area.short}</a>
-          <div><select className="reading-size" value={study.textSize ?? 'normale'} aria-label="Dimensione del testo" onChange={e=>{const textSize=e.target.value as StudyState['textSize']; update(saved=>({...saved,textSize}));}}><option value="normale">Testo normale</option><option value="grande">Testo grande</option><option value="ampio">Testo molto grande</option></select><button className="icon-button" type="button" aria-pressed={bookmarked} aria-label={bookmarked ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'} onClick={() => toggle('bookmarks')}><Bookmark size={19} fill={bookmarked ? 'currentColor' : 'none'}/></button>
+          <div><select className="reading-size" value={study.theme ?? 'chiaro'} aria-label="Sfondo di lettura" onChange={e=>{const theme=e.target.value as StudyState['theme']; update(saved=>({...saved,theme}));}}><option value="chiaro">Carta chiara</option><option value="seppia">Carta calda</option></select><select className="reading-size" value={study.textSize ?? 'normale'} aria-label="Dimensione del testo" onChange={e=>{const textSize=e.target.value as StudyState['textSize']; update(saved=>({...saved,textSize}));}}><option value="normale">Testo normale</option><option value="grande">Testo grande</option><option value="ampio">Testo molto grande</option></select><button className="icon-button" type="button" aria-pressed={bookmarked} aria-label={bookmarked ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'} onClick={() => toggle('bookmarks')}><Bookmark size={19} fill={bookmarked ? 'currentColor' : 'none'}/></button>
             <button className="icon-button outline-toggle" type="button" aria-label={outline ? 'Nascondi indice del capitolo' : 'Mostra indice del capitolo'} onClick={() => setOutline(!outline)}>{outline ? <PanelRightClose size={19}/> : <PanelRightOpen size={19}/>}</button></div>
         </div>
-        <p className="print-only">Matematica Applicata · Daniele Gabrvoec · CC BY 4.0</p><h1>{chapter.title}</h1>
+        <p className="print-only">Matematica Applicata · Daniele Gabrovec · CC BY 4.0</p><h1>{chapter.title}</h1>
         <p>{chapter.summary}</p>
         <div className="reader-meta"><span>Capitolo {position + 1} di {sameArea.length}</span>{exerciseSection && <a className="text-link" href={chapterPath(chapter.id,exerciseSection.id)}><NotebookPen size={15}/>{exercises.length} esercizi</a>}{completed && <span><Check size={16}/> Completato</span>}</div>
       </header>

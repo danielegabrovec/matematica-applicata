@@ -1,5 +1,5 @@
 import type { Family } from './types';
-import { family, task, pair, fraction, numeric, polynomial, t } from './foundationsCommon';
+import { family, task, pair, fraction, numeric, polynomial, signed, t } from './foundationsCommon';
 
 export const foundationsLinear: Family[] = [
   family('matrici-gauss', 'gauss-eliminazione-due-righe', 'Eliminare con il primo pivot', 'Base',
@@ -29,7 +29,7 @@ export const foundationsLinear: Family[] = [
         'Per annullare il prodotto scalare del residuo con v, poni prima il candidato uguale a t volte v.',
         t`Imponendo $(w-tv)\cdot v=0$ ottengo $1-${d}t=0$. La proiezione è $(1,${a},${b})/${d}$ e il residuo è $(${d-1},${-a},${-b})/${d}$.`,
         t`Il loro prodotto scalare ha numeratore $${d-1}-${a*a}-${b*b}=0$. Le norme al quadrato sono $1/${d}$ e $${d-1}/${d}$, che sommate danno $\|w\|^2=1$.`,
-        numeric(1/d,'Dividi il prodotto w·v per v·v.','Coefficiente del generatore'));
+        numeric('1/' + d,'Dividi il prodotto w·v per v·v.','Coefficiente del generatore'));
     }),
   family('spazi-map-proiezioni', 'nucleo-immagine-base-pivot', 'Base del nucleo e dimensione dell’immagine', 'Intermedio',
     'Il rango è il numero di pivot. Rango più dimensione del nucleo restituisce il numero di colonne.',
@@ -83,7 +83,7 @@ export const foundationsLinear: Family[] = [
       return task(t`Calcola $\det A$ per $A=\begin{pmatrix}1&1&2\\${a}&${a+b}&${2*a}\\0&1&${m}\end{pmatrix}$.`,
         'Usa la prima riga come pivot e poi osserva il blocco in basso a destra.',
         t`$R_2\gets R_2-${a}R_1$ dà $R_2=(0,${b},0)$. Sviluppando lungo la prima colonna rimane il determinante del blocco $\begin{pmatrix}${b}&0\\1&${m}\end{pmatrix}$, quindi $\det A=${b}(${m})=${b*m}$.`,
-        t`Sviluppando direttamente lungo la terza riga risultano $-[(1)(${2*a})-2(${a})]+${m}[${a+b}-${a}]=${b*m}$.`,
+        t`Sviluppando direttamente lungo la terza riga risultano $-[(1)(${2*a})-2(${a})]${signed(m)}[${a+b}-${a}]=${b*m}$.`,
         numeric(b*m,'Controlla il segno del minore della voce in terza riga e seconda colonna.','Determinante'));
     }),
   family('determinanti-inverse', 'inversa-due-per-due-verifica', 'Inversione e controllo per prodotto', 'Base',

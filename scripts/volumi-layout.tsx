@@ -11,7 +11,7 @@ import type { ChapterBank, FamilyInfo } from '../src/practice/types'
 export const assetOrigin = 'https://collana.invalid'
 export const chapterLinkOrigin = 'https://indice-collana.invalid'
 export const license = 'https://creativecommons.org/licenses/by/4.0/'
-export const author = 'Daniele Gabrvoec'
+export const author = 'Daniele Gabrovec'
 const palette = { blue: '#19489f', teal: '#146757', violet: '#514298' }
 
 export type Area = typeof areas[number]

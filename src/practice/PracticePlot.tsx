@@ -2,8 +2,10 @@ import { useId } from 'react';
 import type { PracticePlot as Diagram } from './types';
 const colors = ['#0b6958', '#bc5533', '#3558a1', '#8a4f90', '#4a5c27'];
 const dashes = ['', '7 3', '3 2', '9 2 2 2', '4 5'];
-const format = (value: number) =>
-  Number(value.toPrecision(4)).toLocaleString('it-IT', { maximumSignificantDigits: 4 });
+const format = (value: number) => {
+  const clean = Math.abs(value) < 1e-12 ? 0 : value;
+  return Number(clean.toPrecision(4)).toLocaleString('it-IT', { maximumSignificantDigits: 4 });
+};
 export default function PracticePlot({ plot }: { plot: Diagram }) {
   const id = useId();
   const points = plot.series.flatMap((s) => s.points);
@@ -56,6 +58,12 @@ export default function PracticePlot({ plot }: { plot: Diagram }) {
             </g>
           );
         })}
+        {x.min < 0 && x.max > 0 && (
+          <line x1={x.pixel(0)} y1="30" x2={x.pixel(0)} y2="213" stroke="#98b4a6" strokeWidth="1.3" />
+        )}
+        {y.min < 0 && y.max > 0 && (
+          <line x1="67" y1={y.pixel(0)} x2="537" y2={y.pixel(0)} stroke="#98b4a6" strokeWidth="1.3" />
+        )}
         <text x="66" y="18">
           {plot.yLabel}
         </text>

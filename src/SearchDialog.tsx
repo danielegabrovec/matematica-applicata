@@ -49,8 +49,8 @@ export default function SearchDialog({ close, go, open }: { close: () => void; g
     return () => window.clearTimeout(timeout);
   }, [query, area, type, open]);
   useEffect(() => {
-    if (active > 0) document.getElementById('search-hit-' + active)?.scrollIntoView({ block: 'nearest' });
-  }, [active]);
+    if (hits.length > 0 && active >= 0) document.getElementById('search-hit-' + active)?.scrollIntoView({ block: 'nearest' });
+  }, [active, hits.length]);
   function select(href: string) { close(); go(href); }
   return <dialog ref={dialog} className="search-dialog" aria-label="Cerca nel manuale" onCancel={(event) => { event.preventDefault(); close(); }}
     onClick={(event) => { if (event.target === dialog.current) close(); }}>

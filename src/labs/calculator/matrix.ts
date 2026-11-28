@@ -2,7 +2,8 @@ export type Matrix = number[][]
 
 export function readMatrix(source: string): Matrix {
   const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/iu
-  const rows = source.trim().split(/[\n;]+/).filter(row => row.trim()).map(
+  const normalized = source.replace(/−/gu, '-')
+  const rows = normalized.trim().split(/[\n;]+/).filter(row => row.trim()).map(
     row => row.trim().split(/[\s,]+/).map(value => decimal.test(value) ? Number(value) : NaN),
   )
   const columns = rows[0]?.length ?? 0

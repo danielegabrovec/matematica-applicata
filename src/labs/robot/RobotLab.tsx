@@ -21,16 +21,20 @@ function initial(project: unknown, preset?: string) {
   return preset === 'planare' ? robotPresets.planar() : robotPresets.spatial();
 }
 
-function Numeric({ label, value, onValue, step = 0.1 }: {
+function Numeric({ label, value, onValue }: {
   label: string; value: number; onValue: (revision: number) => void; step?: number;
 }) {
   const [draft, setDraft] = useState(() => Number(value.toFixed(6)).toString());
   useEffect(() => { setDraft(Number(value.toFixed(6)).toString()); }, [value]);
-  return <input className="field robot-number" aria-label={label} type="number" step={step} value={draft}
+  return <input className="field robot-number" aria-label={label} type="text" inputMode="decimal" value={draft}
     onChange={event => setDraft(event.target.value)}
-    onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
+    onKeyDown={event => {
+      if (event.key === 'Enter') event.currentTarget.blur();
+      if (event.key === 'Escape') setDraft(Number(value.toFixed(6)).toString());
+    }}
     onBlur={() => {
-      const next = draft.trim() ? Number(draft) : NaN;
+      const cleaned = draft.trim().replace(',', '.').replace(/−/g, '-');
+      const next = cleaned ? Number(cleaned) : NaN;
       if (Number.isFinite(next) && Math.abs(next - value) > 0.0000005) onValue(next);
       setDraft(Number(value.toFixed(6)).toString());
     }} />;
@@ -172,7 +176,7 @@ export default function RobotLab({ preset, project, onProjectChange, onValidate 
         const { tip } = forwardKinematics(robot.joints, sample.q);
         return [sample.time, ...sample.q, ...tip.position, ...quat(tip.rotation)].map(value => Number(value.toFixed(10))).join(',');
       });
-      downloadFile('cinematica-robot.csv', [header.join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
+      downloadFile('cinematica-robot.csv', '\uFEFF' + [header.join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
       return;
     }
     if (format === 'png' && view.current && !fallback) {
@@ -183,10 +187,11 @@ export default function RobotLab({ preset, project, onProjectChange, onValidate 
     }
     if (!diagram.current) return;
     const copy = diagram.current.cloneNode(true) as SVGSVGElement;
+    copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     copy.setAttribute('width', '620');
     copy.setAttribute('height', '366');
     const markup = new XMLSerializer().serializeToString(copy);
-    if (format === 'svg') { downloadFile('robot.svg', markup, 'image/svg+xml'); return; }
+    if (format === 'svg') { downloadFile('robot.svg', markup, 'image/svg+xml;charset=utf-8'); return; }
     const url = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml' }));
     const image = new Image();
     image.onload = () => {
@@ -252,7 +257,11 @@ export default function RobotLab({ preset, project, onProjectChange, onValidate 
           <div hidden><Scene2d svgRef={diagram} pose={pose} target={robot.target} path={path} /></div>
           <div className="robot-metrics">
             {pose.tip.position.map((value, i) => <div key={i}><span>Utensile · {axes[i]}</span><strong>{short(value)} <small>m</small></strong></div>)}
-            <div><span>Rango Jacobiano</span><strong>{rank}{planar && rank < 2 && <small> · singolare</small>}</strong></div>
+            <div><span>Rango Jacobiano</span><strong>{rank}{(() => {
+              const movable = robot.joints.filter(joint => joint.type !== 'fixed').length;
+              const maxRank = planar ? 2 : Math.min(3, movable);
+              return maxRank > 0 && rank < maxRank ? <small> · singolare</small> : null;
+            })()}</strong></div>
           </div>
           <p className="muted robot-help">{fallback ? 'Vista in proiezione. La cinematica e la traiettoria restano disponibili.' : 'Trascina per ruotare, scorri per ingrandire. Gli assi colorati indicano l’orientamento locale dell’utensile.'}</p>
         </section>

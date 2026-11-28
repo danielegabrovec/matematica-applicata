@@ -1,4 +1,4 @@
-export type Algorithm = 'bfs' | 'dfs' | 'dijkstra';
+export type Algorithm = 'bfs' | 'dfs' | 'dijkstra' | 'bellman-ford';
 export type GraphNode = { id: string; label: string; x: number; y: number };
 export type GraphEdge = { from: string; to: string; weight: number };
 export type GraphProject = {
@@ -14,8 +14,8 @@ export type GraphEvent =
   | { kind: 'start' }
   | { kind: 'visit' | 'finish'; node: string }
   | { kind: 'edge'; edge: GraphEdge }
-  | { kind: 'discover' | 'improve' | 'skip'; edge: GraphEdge; candidate: number; previous: number | null }
-  | { kind: 'end' };
+  | { kind: 'discover' | 'improve' | 'skip' | 'cycle'; edge: GraphEdge; candidate: number; previous: number | null }
+  | { kind: 'end'; negativeCycle?: boolean };
 export interface GraphFrame {
   event: GraphEvent;
   current: string | null;
@@ -23,10 +23,11 @@ export interface GraphFrame {
   visited: string[];
   parents: Record<string, string | null>;
   distances: Record<string, number | null>;
+  negativeCycle?: boolean;
 }
 export const graphLimits = { nodes: 18, edges: 60, weight: 9999, width: 720, height: 410 };
 export const algorithmNames: Record<Algorithm, string> = {
-  bfs: 'BFS', dfs: 'DFS', dijkstra: 'Dijkstra',
+  bfs: 'BFS', dfs: 'DFS', dijkstra: 'Dijkstra', 'bellman-ford': 'Bellman–Ford',
 };
 
 const referenceKey = /^[a-zA-Z0-9_-]{1,48}$/;
@@ -111,7 +112,7 @@ export function traceGraph(project: GraphProject): { frames: GraphFrame[]; issue
   const { algorithm, start } = project;
   if (start === null) return { frames: [], issue: 'Scegli un vertice di partenza.' };
   if (algorithm === 'dijkstra' && project.edges.some(edge => edge.weight < 0)) {
-    return { frames: [], issue: 'Dijkstra richiede pesi non negativi. Correggi i pesi oppure scegli BFS o DFS per la visita.' };
+    return { frames: [], issue: 'Dijkstra richiede pesi non negativi. Usa Bellman–Ford per i pesi negativi oppure BFS/DFS per la visita.' };
   }
 
   const { lists, ranks } = adjacency(project);
@@ -123,9 +124,13 @@ export function traceGraph(project: GraphProject): { frames: GraphFrame[]; issue
   const frames: GraphFrame[] = [];
   const frontier = [start];
   let current: string | null = null;
+  let negativeCycle = false;
 
   function record(event: GraphEvent) {
-    frames.push({ event, current, frontier: [...frontier], visited: [...visited], parents: { ...parents }, distances: { ...distances } });
+    frames.push({
+      event, current, frontier: [...frontier], visited: [...visited], parents: { ...parents }, distances: { ...distances },
+      ...(negativeCycle ? { negativeCycle: true } : {}),
+    });
   }
 
   function visit(node: string) {
@@ -136,7 +141,55 @@ export function traceGraph(project: GraphProject): { frames: GraphFrame[]; issue
   }
 
   record({ kind: 'start' });
-  if (algorithm === 'dfs') {
+  if (algorithm === 'bellman-ford') {
+    const directedEdges: GraphEdge[] = project.nodes.flatMap(node => lists.get(node.id)!);
+    const maxPasses = Math.max(0, project.nodes.length - 1);
+    let changed = false;
+    for (let pass = 1; pass <= maxPasses; pass++) {
+      changed = false;
+      for (const edge of directedEdges) {
+        const base = distances[edge.from];
+        if (base === null) continue;
+        current = edge.from;
+        record({ kind: 'edge', edge });
+        const candidate = base + edge.weight;
+        const previous = distances[edge.to];
+        if (previous === null || candidate < previous) {
+          parents[edge.to] = edge.from;
+          distances[edge.to] = candidate;
+          if (!frontier.includes(edge.to)) frontier.push(edge.to);
+          changed = true;
+          record({ kind: previous === null ? 'discover' : 'improve', edge, candidate, previous });
+        } else {
+          record({ kind: 'skip', edge, candidate, previous });
+        }
+      }
+      if (!changed) break;
+    }
+    if (changed) {
+      for (const edge of directedEdges) {
+        const base = distances[edge.from];
+        if (base === null) continue;
+        const candidate = base + edge.weight;
+        const previous = distances[edge.to];
+        if (previous !== null && candidate < previous) {
+          negativeCycle = true;
+          current = edge.from;
+          record({ kind: 'cycle', edge, candidate, previous });
+          break;
+        }
+      }
+    }
+    if (!negativeCycle) {
+      for (const node of project.nodes) {
+        if (distances[node.id] !== null && !settled.has(node.id)) {
+          visited.push(node.id);
+          settled.add(node.id);
+        }
+      }
+    }
+    frontier.length = 0;
+  } else if (algorithm === 'dfs') {
     function descend(node: string) {
       visit(node);
       for (const edge of lists.get(node)!) {
@@ -184,12 +237,12 @@ export function traceGraph(project: GraphProject): { frames: GraphFrame[]; issue
     }
   }
   current = null;
-  record({ kind: 'end' });
+  record({ kind: 'end', ...(negativeCycle ? { negativeCycle: true } : {}) });
   return { frames };
 }
 
 export function pathToTarget(project: GraphProject, frame: GraphFrame) {
-  if (project.start === null || project.target === null || frame.distances[project.target] === null) return null;
+  if (frame.negativeCycle || project.start === null || project.target === null || frame.distances[project.target] === null) return null;
   const nodes = [project.target];
   while (nodes[0] !== project.start) {
     const predecessor = frame.parents[nodes[0]];
@@ -205,7 +258,8 @@ export function pathToTarget(project: GraphProject, frame: GraphFrame) {
     weight += edge.weight;
   }
   const status = project.algorithm === 'dfs' ? 'tree'
-    : project.algorithm === 'dijkstra' && !frame.visited.includes(project.target) ? 'candidate' : 'optimal';
+    : (project.algorithm === 'dijkstra' && !frame.visited.includes(project.target))
+      || (project.algorithm === 'bellman-ford' && frame.event.kind !== 'end') ? 'candidate' : 'optimal';
   return { nodes, keys, weight, status };
 }
 
@@ -235,6 +289,12 @@ export const algorithmPresets = {
     nodes: [vertex('S', 96, 205), vertex('P', 317, 96), vertex('Q', 317, 309), vertex('T', 603, 205)],
     edges: [link('S', 'P', 2), link('S', 'Q', 2), link('P', 'Q', 0), link('Q', 'P', 0), link('P', 'T', 4), link('Q', 'T', 1)],
     start: 'S', target: 'T', algorithm: 'dijkstra',
+  }),
+  'pesi-negativi': (): GraphProject => ({
+    version: 1, directed: true,
+    nodes: [vertex('A', 100, 210), vertex('B', 350, 95), vertex('C', 350, 320), vertex('D', 600, 210)],
+    edges: [link('A', 'B', 4), link('A', 'C', 5), link('C', 'B', -3), link('B', 'D', 2), link('C', 'D', 4)],
+    start: 'A', target: 'D', algorithm: 'bellman-ford',
   }),
   vuoto: (): GraphProject => ({ version: 1, directed: false, nodes: [], edges: [], start: null, target: null, algorithm: 'bfs' }),
 };

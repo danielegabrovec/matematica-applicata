@@ -101,50 +101,96 @@ export default function Glossary({ chapters, initial }: { chapters: Chapter[]; i
           </button>
         ))}
       </nav>
-      {mode === 'definizioni' ? (
-        <>
-          <p role="status">{defs.filter((t) => shown(t.term)).length} definizioni</p>
-          <div className="formula-grid">
-            {defs
-              .filter((t) => shown(t.term))
-              .map((t) => (
-                <article className="reference-card" key={t.term}>
-                  <h2>{t.term}</h2>
-                  <p>{t.definition}</p>
-                  <dl>
-                    <dt>Esempio</dt>
-                    <dd>{t.example}</dd>
-                  </dl>
-                  <a className="text-link" href={chapterPath(t.chapter)}>
-                    {byId.get(t.chapter)?.title} →
-                  </a>
-                </article>
-              ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <p role="status">{keys.filter((k) => shown(k.name)).length} voci d’indice</p>
-          <dl className="keyword-index">
-            {keys
-              .filter((k) => shown(k.name))
-              .map((k) => (
-                <div key={k.name}>
-                  <dt>{k.name}</dt>
-                  <dd>
-                    {[...k.chapters]
-                      .filter((id) => !area || byId.get(id)?.area === area)
-                      .map((id) => (
-                        <a href={chapterPath(id)} key={id}>
-                          {byId.get(id)?.title}
-                        </a>
-                      ))}
-                  </dd>
-                </div>
-              ))}
-          </dl>
-        </>
-      )}
+      {mode === 'definizioni' ? (() => {
+        const visibleDefs = defs.filter((t) => shown(t.term));
+        return (
+          <>
+            <p role="status">
+              {visibleDefs.length === 1 ? '1 definizione' : visibleDefs.length + ' definizioni'}
+              {(query || area || letter) && (
+                <>
+                  {' · '}
+                  <button
+                    type="button"
+                    className="text-link"
+                    onClick={() => {
+                      setQuery('');
+                      setArea('');
+                      setLetter('');
+                    }}
+                  >
+                    Azzera filtri
+                  </button>
+                </>
+              )}
+            </p>
+            {visibleDefs.length ? (
+              <div className="formula-grid">
+                {visibleDefs.map((t) => (
+                  <article className="reference-card" key={t.term}>
+                    <h2>{t.term}</h2>
+                    <p>{t.definition}</p>
+                    <dl>
+                      <dt>Esempio</dt>
+                      <dd>{t.example}</dd>
+                    </dl>
+                    <a className="text-link" href={chapterPath(t.chapter)}>
+                      {byId.get(t.chapter)?.title} →
+                    </a>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="empty-state">Nessuna definizione corrisponde ai filtri selezionati.</p>
+            )}
+          </>
+        );
+      })() : (() => {
+        const visibleKeys = keys.filter((k) => shown(k.name));
+        return (
+          <>
+            <p role="status">
+              {visibleKeys.length === 1 ? '1 voce d’indice' : visibleKeys.length + ' voci d’indice'}
+              {(query || area || letter) && (
+                <>
+                  {' · '}
+                  <button
+                    type="button"
+                    className="text-link"
+                    onClick={() => {
+                      setQuery('');
+                      setArea('');
+                      setLetter('');
+                    }}
+                  >
+                    Azzera filtri
+                  </button>
+                </>
+              )}
+            </p>
+            {visibleKeys.length ? (
+              <dl className="keyword-index">
+                {visibleKeys.map((k) => (
+                  <div key={k.name}>
+                    <dt>{k.name}</dt>
+                    <dd>
+                      {[...k.chapters]
+                        .filter((id) => !area || byId.get(id)?.area === area)
+                        .map((id) => (
+                          <a href={chapterPath(id)} key={id}>
+                            {byId.get(id)?.title}
+                          </a>
+                        ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="empty-state">Nessuna voce d’indice corrisponde ai filtri selezionati.</p>
+            )}
+          </>
+        );
+      })()}
     </div>
   );
 }

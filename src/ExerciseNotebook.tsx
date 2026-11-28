@@ -93,7 +93,31 @@ function AttemptEditor({ entry, check }: Props) {
           )}
         </form>
       )}
-      <small className="note-status">{save}</small>
+      <div className="notebook-footer">
+        <small className="note-status">{save}</small>
+        {(attempt.notes.trim() || attempt.answer.trim()) && (
+          <button
+            type="button"
+            className="text-link"
+            disabled={!ready}
+            onClick={() => {
+              const serial = ++revision.current;
+              setLocal(blank);
+              setFeedback(undefined);
+              setSave('Rimozione…');
+              void setAttempt(entry, blank)
+                .then(() => {
+                  if (serial === revision.current) setSave('Tentativo cancellato');
+                })
+                .catch(() => {
+                  if (serial === revision.current) setSave('Impossibile aggiornare il quaderno locale.');
+                });
+            }}
+          >
+            Cancella tentativo
+          </button>
+        )}
+      </div>
     </div>
   );
 }

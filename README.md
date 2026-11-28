@@ -1,6 +1,6 @@
 # Matematica Applicata
 
-Manuale e laboratorio desktop offline in italiano per informatica, intelligenza artificiale e robotica. **Autore: Daniele Gabrvoec.** L’edizione 1.2.0 comprende **102 capitoli, 6.920 esercizi con svolgimento e 8 laboratori**. I 328 problemi dei capitoli comprendono 11 prove di sintesi con 33 problemi aperti. Altri 6.592 esercizi sono varianti di 206 serie parametriche, con dati, passaggi e verifiche propri. I capitoli presentano 98 figure statiche originali. In 704 varianti anche il grafico è calcolato dai dati del quesito.
+Manuale e laboratorio desktop offline in italiano per informatica, intelligenza artificiale e robotica. **Autore: Daniele Gabrovec.** L’edizione 0.1.0 comprende **102 capitoli, 6.920 esercizi con svolgimento e 8 laboratori**. I 328 problemi dei capitoli comprendono 11 prove di sintesi con 33 problemi aperti. Altri 6.592 esercizi sono varianti di 206 serie parametriche, con dati, passaggi e verifiche propri. I capitoli presentano 98 figure statiche originali. In 704 varianti anche il grafico è calcolato dai dati del quesito.
 
 ![Schermata della panoramica con i percorsi e la superficie matematica esplorabile](preview/Matematica-Applicata.png)
 
@@ -8,15 +8,15 @@ Manuale e laboratorio desktop offline in italiano per informatica, intelligenza 
 
 | Distribuzione | Uso |
 |---|---|
-| [Installer Windows x64](https://github.com/danielegabrovec/matematica-applicata/releases/download/v1.2.0/Matematica-Applicata-1.2.0-Windows-x64.exe) | Avvia il file e scegli la cartella di installazione. Successivamente apri **Matematica Applicata** dal menu Start. |
-| [Eseguibile portatile](https://github.com/danielegabrovec/matematica-applicata/releases/download/v1.2.0/Matematica-Applicata-Portatile.exe) | Avvia direttamente il file. I progetti e l’avanzamento sono conservati nel profilo locale del computer. |
+| [Installer Windows x64](https://github.com/danielegabrovec/matematica-applicata/releases/download/v0.1.0/Matematica-Applicata-0.1.0-Windows-x64.exe) | Avvia il file e scegli la cartella di installazione. Successivamente apri **Matematica Applicata** dal menu Start. |
+| [Eseguibile portatile](https://github.com/danielegabrovec/matematica-applicata/releases/download/v0.1.0/Matematica-Applicata-Portatile.exe) | Avvia direttamente il file. I progetti e l’avanzamento sono conservati nel profilo locale del computer. |
 | [Collana completa in PDF](https://github.com/danielegabrovec/matematica-applicata/releases/download/v1.2.0/Matematica-Applicata-1.2.0-Volumi-PDF.zip) | Estrai l’archivio per leggere offline gli 11 volumi di teoria e gli 11 eserciziari con consegne, suggerimenti, svolgimenti e verifiche. |
-| [Impronte SHA-256](https://github.com/danielegabrovec/matematica-applicata/releases/download/v1.2.0/SHA256SUMS.txt) | Confronta l’impronta del download con quella corrispondente nella release. |
+| [Impronte SHA-256](https://github.com/danielegabrovec/matematica-applicata/releases/download/v0.1.0/SHA256SUMS.txt) | Confronta l’impronta del download con quella corrispondente nella release. |
 
 Entrambi gli eseguibili includono Chromium, formule, caratteri, figure e motori di calcolo. Sul computer del lettore basta uno dei due file. L’installazione e lo studio funzionano offline. Gli eseguibili di questa edizione sono distribuiti senza firma digitale.
 
 ~~~powershell
-Get-FileHash .\Matematica-Applicata-1.2.0-Windows-x64.exe -Algorithm SHA256
+Get-FileHash .\Matematica-Applicata-0.1.0-Windows-x64.exe -Algorithm SHA256
 ~~~
 
 ## Studiare e ripassare

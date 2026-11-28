@@ -129,6 +129,6 @@ export const foundationsBasicsFunctions: Family[] = [
         'Il denominatore è positivo negli ingressi ammessi. Prima di risolvere la soglia, confrontala con il limite di saturazione.',
         t`La formula esclude $x=-${tau}$, mentre il sensore usa $[0,+\infty)$. Dividendo sopra e sotto per $x$ si trova limite $${limit}$. Per il vincolo, $${a+b}x\ge${b}(x+${tau})$, quindi $${a}x\ge${b*tau}$ e il primo ingresso è $${x}$.`,
         t`La derivata è $${limit*tau}/(x+${tau})^2>0$. Nel punto trovato il rapporto $x/(x+${tau})$ vale $${fraction(b,a+b)}$, perciò il sensore dà esattamente la soglia. Gli ingressi ammissibili precedenti danno un valore minore.`,
-        numeric(b*tau/a,'Moltiplica la disuguaglianza per il denominatore solo nel dominio fisico.','Ingresso minimo.'));
+        numeric((b * tau) + '/' + a,'Moltiplica la disuguaglianza per il denominatore solo nel dominio fisico.','Ingresso minimo.'));
   }),
 ];

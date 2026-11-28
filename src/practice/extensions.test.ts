@@ -37,8 +37,8 @@ describe('Controlli indipendenti sulle serie interdisciplinari', () => {
   it('controlla l’errore delle quartiche tramite i valori nodali e una primitiva', () => {
     for (let i = 0; i < 32; i++) {
       const p = get('gauss-errore-quartica', i);
-      const [, amplitude, radius] = /f\(x\)=(\d+)x⁴ su \[−(\d+),/.exec(p.statement)!;
-      const c = Number(amplitude),
+      const [, amplitude, radius] = /f\(x\)=(\d*)x⁴ su \[−(\d+),/.exec(p.statement)!;
+      const c = Number(amplitude || 1),
         h = Number(radius),
         a = h / Math.sqrt(3),
         integral = (c * (h ** 5 - (-h) ** 5)) / 5,

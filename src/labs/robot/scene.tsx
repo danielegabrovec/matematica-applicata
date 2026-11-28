@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { Ref, RefObject } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -34,6 +34,7 @@ export function quat(rotation: Kinematics['tip']['rotation']) {
 export function Scene2d({ pose, target, path, svgRef }: {
   pose: Kinematics; target: Vec3; path: Vec3[]; svgRef?: Ref<SVGSVGElement>
 }) {
+  const gridId = 'robot-plot-grid-' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const current: Vec3[] = [[0, 0, 0], ...pose.frames.map(frame => frame.position)];
   const extent = Math.max(1.15, ...[...current, ...path, target].flatMap(point => point.map(Math.abs)));
   const factor = 112 / extent;
@@ -41,15 +42,15 @@ export function Scene2d({ pose, target, path, svgRef }: {
   const [tx, ty] = project(target);
   const [cx, cy] = project([0, 0, 0]);
   const drawPath = (points: Vec3[]) => points.map(point => project(point).join(',')).join(' ');
-  return <svg ref={svgRef} viewBox="0 0 620 366" role="img" aria-label="Proiezione del manipolatore, della traiettoria e del bersaglio" fontFamily="Arial, sans-serif">
-    <defs><pattern id="robot-plot-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dce5f2" /></pattern></defs>
+  return <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 366" role="img" aria-label="Proiezione del manipolatore, della traiettoria e del bersaglio" fontFamily="Arial, sans-serif">
+    <defs><pattern id={gridId} width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dce5f2" /></pattern></defs>
     <rect width="620" height="366" fill="#f4f8fe" />
-    <rect width="620" height="366" fill="url(#robot-plot-grid)" />
+    <rect width="620" height="366" fill={`url(#${gridId})`} />
     {axes.map((axis, i) => {
       const xyz: Vec3 = [0, 0, 0];
       xyz[i] = extent * 0.83;
       const [x, y] = project(xyz);
-      const color = '#' + colors[i].toString(16);
+      const color = '#' + colors[i].toString(16).padStart(6, '0');
       return <g key={axis}><line x1={cx} y1={cy} x2={x} y2={y} stroke={color} strokeWidth="2" /><text x={x + 7} y={y - 3} fill={color}>{axis.toUpperCase()}</text></g>;
     })}
     <polyline points={drawPath(path)} fill="none" stroke="#6089ce" strokeDasharray="4 4" strokeWidth="2" />

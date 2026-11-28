@@ -28,8 +28,16 @@ describe('aritmetica scientifica', () => {
   it('converte grandezze lineari e temperature affini', () => {
     expect(convertUnits(90, 'speed', 'km/h', 'm/s').converted).toBeCloseTo(25)
     expect(convertUnits(212, 'temperature', 'F', 'C').converted).toBeCloseTo(100)
+    expect(convertUnits(1, 'data', 'KiB', 'B').converted).toBeCloseTo(1024)
+    expect(convertUnits(60, 'angularVelocity', 'rpm', 'rad/s').converted).toBeCloseTo(2 * Math.PI)
     expect(() => convertUnits(-300, 'temperature', 'C', 'K')).toThrow('zero assoluto')
     expect(() => convertUnits(1, 'length', 's', 'm')).toThrow('stessa grandezza')
+  })
+
+  it('accetta segno meno Unicode nelle matrici e funzioni iperboliche complesse', () => {
+    expect(readMatrix('1 −2\n−3 4')).toEqual([[1, -2], [-3, 4]])
+    expect(complexValue('sinh(0)').re).toBeCloseTo(0)
+    expect(complexValue('cosh(0)').re).toBeCloseTo(1)
   })
 })
 

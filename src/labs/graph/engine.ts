@@ -4,7 +4,7 @@ type Formula = { id: string; formula: string };
 export interface GraphProject {
   mode: '2d' | '3d'; curves: Formula[]; surfaces: Formula[];
   xMin: number; xMax: number; yMin: number; yMax: number; a: number;
-  cursorX: number; cursorY: number; secantX?: number;
+  cursorX: number; cursorY: number; secantX?: number; showTangent?: boolean;
 }
 const coordinate = (value: unknown) => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= 1e9;
 function formulas(value: unknown, max: number) {
@@ -17,6 +17,7 @@ export function validGraph(value: unknown): value is GraphProject {
   const p = value as Partial<GraphProject>;
   return (p.mode === '2d' || p.mode === '3d') && formulas(p.curves, 4) && formulas(p.surfaces, 3) &&
     (p.secantX === undefined || coordinate(p.secantX)) &&
+    (p.showTangent === undefined || typeof p.showTangent === 'boolean') &&
     [p.xMin, p.xMax, p.yMin, p.yMax, p.a, p.cursorX, p.cursorY].every(coordinate);
 }
 export function defaultGraph(preset?: string): GraphProject {
@@ -30,7 +31,7 @@ export function defaultGraph(preset?: string): GraphProject {
 }
 export type Point = [number, number];
 export type Point3 = [number, number, number];
-export type Curve = { id: string; formula: string; segments: Point[][]; value: number | null; secant?: { x: number; y: number; slope: number }; error?: string };
+export type Curve = { id: string; formula: string; segments: Point[][]; value: number | null; secant?: { x: number; y: number; slope: number }; tangent?: { slope: number }; error?: string };
 export type Surface = { id: string; formula: string; values: (number | null)[]; faces: number[]; slice: Point[][]; value: number | null; error?: string };
 export type GraphResult =
   | { mode: '2d'; curves: Curve[]; yMin: number; yMax: number }
@@ -100,7 +101,20 @@ export function sampleGraph(project: GraphProject): GraphResult {
             if (slope !== null) secant = { x: second, y, slope };
           }
         }
-        return { id, formula, segments: segmentsHere, value, secant,
+        let tangent: Curve['tangent'];
+        if (project.showTangent && value !== null && evaluate) {
+          const h = Math.max(1e-6, (xMax - xMin) * 1e-5);
+          const left = finite(evaluate(cursorX - h)), right = finite(evaluate(cursorX + h));
+          if (left !== null && right !== null) {
+            const slope = finite((right - left) / (2 * h));
+            const leftSlope = finite((value - left) / h), rightSlope = finite((right - value) / h);
+            if (slope !== null && leftSlope !== null && rightSlope !== null
+              && Math.abs(rightSlope - leftSlope) <= 1e-2 * Math.max(1, Math.abs(slope))) {
+              tangent = { slope };
+            }
+          }
+        }
+        return { id, formula, segments: segmentsHere, value, secant, tangent,
           error: error ?? (points?.some(({y}) => y !== null) ? undefined : 'Nessun valore reale finito in questo intervallo.') };
       }),
     };

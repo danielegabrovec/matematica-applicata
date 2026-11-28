@@ -120,13 +120,13 @@ export const appliedRobotics = [
   family('pianificazione-configurazioni', 'app-tempo-cubico-due-vincoli', 'Durata comune con due limiti di velocità', 'Intermedio',
     'Con il profilo cubico, il picco della derivata normalizzata è tre mezzi. Una durata condivisa deve rispettare entrambi i limiti, quindi si sceglie il maggiore dei due tempi minimi.',
     i => {
-      const n=i+2, first=.3*n, second=2.5, duration=Math.max(first,second);
+      const n=i+2, first=.3*n, second=2.5, duration=Math.max(first,second), exactDuration=3*n>25?(3*n)+'/10':'5/2';
       return {
         statement: tex`Due giunti si muovono rispettivamente di $${fraction(n,10)}$ rad e $1$ rad. Hanno limiti di velocità $0{,}5$ e $0{,}6$ rad/s. Con profilo cubico e tempi sincronizzati, trova la durata minima. `,
         hint: 'Scrivi il massimo della velocità in funzione di T per ciascun giunto. Applica il vincolo più stringente.',
         solution: tex`Il picco è $(3/2)|\Delta q|/T$. Dal primo giunto segue $T\ge3\cdot${n}/10=${decimal(first)}$ s; dal secondo segue $T\ge(3/2)/0{,}6=2{,}5$ s. Il più severo è quello del ${first>second?'primo':'secondo'} giunto e la durata minima è $${decimal(duration)}$ s. `,
         verification: tex`Alla durata trovata i picchi sono $${decimal((.15*n)/duration)}$ e $${decimal(1.5/duration)}$ rad/s. Entrambi rispettano il vincolo e almeno uno lo raggiunge. `,
-        answer: numeric('Durata minima in secondi', duration, 'Prendi il massimo dei tempi necessari ai due giunti.'),
+        answer: numeric('Durata minima in secondi', exactDuration, 'Prendi il massimo dei tempi necessari ai due giunti.'),
       };
     }),
   family('fusione-sensori-kalman', 'app-kalman-predizione-covarianza', 'Propagare la covarianza di posizione e velocità', 'Avanzato',

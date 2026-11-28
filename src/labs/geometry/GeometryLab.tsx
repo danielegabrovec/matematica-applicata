@@ -185,7 +185,16 @@ export default function GeometryLab({ preset, project, onProjectChange, onValida
   }
 
   const activeObject = isPlanar ? planarObject : spatialObject
+  const [nameDraft, setNameDraft] = useState(activeObject?.name ?? '')
+  useEffect(() => { setNameDraft(activeObject?.name ?? '') }, [activeObject?.id, activeObject?.name])
   const info = measurements.find(item => item.id === selected)
+  function loadPreset(presetKey: string) {
+    const next = makeGeometryProject(presetKey)
+    setDraft(next)
+    setSelectedPlanar(next.planar[0]?.id ?? '')
+    setSelectedSpatial(next.spatial[0]?.id ?? '')
+    setNotice('')
+  }
   return <div className="lab geo-lab">
     <div className="geo-mode-tabs" role="group" aria-label="Tipo di costruzione">
       <button type="button" className="button secondary" aria-pressed={isPlanar} onClick={() => switchMode('2d')}>
@@ -194,6 +203,12 @@ export default function GeometryLab({ preset, project, onProjectChange, onValida
       <button type="button" className="button secondary" aria-pressed={!isPlanar} onClick={() => switchMode('3d')}>
         <Box size={17} aria-hidden="true" /> Spazio 3D
       </button>
+      <select className="field" aria-label="Carica un modello geometrico" value="" onChange={event => { if (event.target.value) loadPreset(event.target.value) }} style={{ width: 'auto' }}>
+        <option value="" disabled>Modelli pronti…</option>
+        <option value="triangolo">Triangolo (2D)</option>
+        <option value="intersezioni">Retta e circonferenza (2D)</option>
+        <option value="piano">Piano e retta (3D)</option>
+      </select>
     </div>
     <div className="geo-layout">
       <section className="lab-panel geo-editor" aria-labelledby={id + '-editor'}>
@@ -227,8 +242,18 @@ export default function GeometryLab({ preset, project, onProjectChange, onValida
           {objects.length === 0 && <p className="muted">Aggiungi un oggetto per iniziare.</p>}
         </div>
         {activeObject && <div className="geo-object-settings" key={activeObject.id}>
-          <label className="geo-input"><span>Nome</span><input className="field" value={activeObject.name}
-            onChange={event => editName(activeObject, event.target.value)} maxLength={26} /></label>
+          <label className="geo-input"><span>Nome</span><input className="field" value={nameDraft}
+            onChange={event => {
+              const next = event.target.value.slice(0, 26)
+              setNameDraft(next)
+              if (next.trim()) editName(activeObject, next)
+            }}
+            onBlur={() => {
+              const trimmed = nameDraft.trim()
+              if (trimmed) { editName(activeObject, trimmed); setNameDraft(trimmed) }
+              else setNameDraft(activeObject.name)
+            }}
+            maxLength={26} /></label>
           {isPlanar && planarObject?.kind === 'point' && coordinateFields('Coordinate', planarObject.coordinates)}
           {isPlanar && planarObject && planarObject.kind !== 'point' && <>
             {(['a', 'b'] as const).map((key, index) => <label className="geo-input" key={key}>

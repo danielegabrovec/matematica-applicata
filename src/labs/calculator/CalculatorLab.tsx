@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { Activity, Braces, Calculator, Download, FileSpreadsheet, FlaskConical, RotateCcw, Sigma, Upload } from 'lucide-react'
+import { Activity, ArrowLeftRight, Braces, Calculator, Download, FileSpreadsheet, FlaskConical, RotateCcw, Sigma, Upload } from 'lucide-react'
 import { downloadFile } from '../../lib/projects'
 import type { LabProps } from '../../lib/projects'
 import { CALCULATOR_ENGINE_VERSION, displayNumber } from './presentation'
@@ -21,7 +21,7 @@ const categories = [
 const operationDescriptions: Record<CalculatorMode, string> = {
   real: 'Costanti pi ed e, funzioni come sqrt, sin, cos e log, angoli in radianti.',
   rational: 'Operazioni esatte su interi, frazioni e decimali finiti. Le potenze richiedono esponenti interi.',
-  complex: 'Scrivi i o 2i. Puoi usare sqrt, exp, log, sin, cos, tan, abs, arg, conj, re e im.',
+  complex: 'Scrivi i o 2i. Puoi usare sqrt, exp, log, sin, cos, tan, sinh, cosh, tanh, abs, arg, conj, re e im.',
   units: 'Scegli una grandezza e due unità compatibili. Anche il valore di partenza può essere un’espressione.',
   system: 'Sistema Ax = b. Scrivi una riga di A per linea e separa i numeri con spazi. Usa il punto decimale.',
   lu: 'Fattorizza una matrice quadrata con pivot parziale. Usa una riga per linea e il punto decimale.',
@@ -267,6 +267,9 @@ export default function CalculatorLab({ preset, project, onProjectChange, onVali
                   </select>
                 </label>)}
               </div>
+              <button type="button" className="button secondary" onClick={() => updateForm({ from: form.to, to: form.from })}>
+                <ArrowLeftRight size={15} aria-hidden="true" /> Inverti unità
+              </button>
             </>}
             {active === 'csv' && <>
               <label className="button secondary calc-file-button"><Upload size={16} aria-hidden="true" /> Apri CSV o TSV

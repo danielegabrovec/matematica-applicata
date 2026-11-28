@@ -105,7 +105,7 @@ def check_book(output, volume, expected_count, offsets):
         raise ValueError(f"{output.name}: numero di pagine inatteso")
     texts = [page.extract_text() for page in reader.pages]
     cover = convenient_text(texts[0])
-    if "Daniele Gabrvoec" not in cover or "CC BY 4.0" not in cover:
+    if "Daniele Gabrovec" not in cover or "CC BY 4.0" not in cover:
         raise ValueError(f"{output.name}: autore o licenza mancanti")
     index = convenient_text(texts[1])
     if "Indice" not in index:
@@ -162,9 +162,9 @@ def assemble(volume):
     expected = 2 + sum(part["pages"] for part in volume["parts"])
     writer.add_metadata({
         "/Title": volume["title"],
-        "/Author": "Daniele Gabrvoec",
+        "/Author": "Daniele Gabrovec",
         "/Subject": "Matematica applicata - " + volume["mode"] + " - CC BY 4.0",
-        "/Keywords": "Matematica applicata, Daniele Gabrvoec, CC BY 4.0",
+        "/Keywords": "Matematica applicata, Daniele Gabrovec, CC BY 4.0",
         "/Creator": "Matematica Applicata",
     })
     for source, label in [(volume["cover"], "Copertina"), (volume["index"], "Indice")]:

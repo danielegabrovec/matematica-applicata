@@ -44,3 +44,12 @@ it('calcola la secante di una parabola e separa i rami di un asintoto', () => {
   if (asymptote.mode !== '2d') throw new Error();
   expect(asymptote.curves[0].secant).toBeUndefined();
 });
+
+it('stima la pendenza della tangente nei punti regolari e la omette sugli spigoli', () => {
+  const smooth = sampleGraph({ ...defaultGraph('parabola'), curves: [{ id: 'f', formula: 'x^2' }], cursorX: 3, showTangent: true });
+  if (smooth.mode !== '2d') throw new Error();
+  expect(smooth.curves[0].tangent?.slope).toBeCloseTo(6, 5);
+  const corner = sampleGraph({ ...defaultGraph('parabola'), curves: [{ id: 'f', formula: 'abs(x)' }], cursorX: 0, showTangent: true });
+  if (corner.mode !== '2d') throw new Error();
+  expect(corner.curves[0].tangent).toBeUndefined();
+});

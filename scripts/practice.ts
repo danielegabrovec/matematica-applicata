@@ -26,6 +26,7 @@ function inspectProblem(p: Problem, checkMath: (s: string) => void) {
     (!p.answer.prompt?.trim() ||
       !p.answer.retry?.trim() ||
       !readAnswer(p.answer.value) ||
+      (p.answer.tolerance === undefined && /\.\d{8,}/.test(p.answer.value)) ||
       (p.answer.tolerance !== undefined &&
         (!Number.isFinite(p.answer.tolerance) || p.answer.tolerance <= 0)))
   )

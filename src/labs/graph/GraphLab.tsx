@@ -14,7 +14,27 @@ function ticks(min: number, max: number, count: number) {
   const gap = ([1,2,2.5,5,10].find((v) => v >= value / factor) ?? 10) * factor;
   const first = Math.ceil(min/gap - 1e-10);
   const last = Math.floor(max/gap + 1e-10);
-  return Array.from({length: Math.min(20, Math.max(0,last-first+1))}, (_,i) => (first+i) * gap);
+  return Array.from({length: Math.min(20, Math.max(0,last-first+1))}, (_,i) => {
+    const v = (first+i) * gap;
+    return Math.abs(v) < 1e-12 * Math.max(1, Math.abs(max - min)) ? 0 : v;
+  });
+}
+function BoundField({ label, value, commit }: { label: string; value: number; commit: (value: number) => void }) {
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => { setDraft(String(value)); }, [value]);
+  function apply() {
+    const cleaned = draft.trim().replace(',', '.').replace(/−/g, '-');
+    const parsed = Number(cleaned);
+    if (cleaned && Number.isFinite(parsed) && Math.abs(parsed) <= 1e9) {
+      if (parsed !== value) commit(parsed);
+      setDraft(String(parsed));
+    } else {
+      setDraft(String(value));
+    }
+  }
+  return <label className="field">{label}<input type="text" inputMode="decimal" value={draft}
+    onChange={(e) => setDraft(e.target.value)} onBlur={apply}
+    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } if (e.key === 'Escape') setDraft(String(value)); }}/></label>;
 }
 function Plot({ project, result, onCursor, slice = false }: {
   project: GraphProject; result: GraphResult; onCursor: (value: number) => void; slice?: boolean;
@@ -29,6 +49,7 @@ function Plot({ project, result, onCursor, slice = false }: {
   const guideX = px(cursorX);
   const primary = result.mode === '2d' ? result.curves[0] : undefined;
   const secant = primary?.secant;
+  const tangent = primary?.tangent;
   function draw(points: Point[]) {
     return points.map(([x,y],i) => (i ? 'L' : 'M') + px(x).toFixed(2) + ',' + Math.max(-1e5, Math.min(1e5,py(y))).toFixed(2)).join(' ');
   }
@@ -50,6 +71,10 @@ function Plot({ project, result, onCursor, slice = false }: {
       </g>
       <g clipPath={'url(#'+clip+')'}>
         <line x1={guideX} x2={guideX} y1={y1} y2={y0} stroke="#536e95" strokeDasharray="4 5"/>
+        {tangent && primary?.value != null && <line
+          x1={px(xMin)} y1={Math.max(-1e5, Math.min(1e5, py(primary.value + tangent.slope * (xMin - cursorX))))}
+          x2={px(xMax)} y2={Math.max(-1e5, Math.min(1e5, py(primary.value + tangent.slope * (xMax - cursorX))))}
+          stroke="#13795b" strokeWidth="1.9" strokeDasharray="5 3"/>}
         {secant && primary?.value != null && <g stroke="#a64e28" strokeWidth="2">
           <line x1={guideX} y1={py(primary.value)} x2={px(secant.x)} y2={py(secant.y)} strokeDasharray="7 4"/>
           <circle cx={px(secant.x)} cy={py(secant.y)} r="5" fill="#fff"/>
@@ -61,6 +86,9 @@ function Plot({ project, result, onCursor, slice = false }: {
       </g>
       <rect x={x0} y={y1} width={x1-x0} height={y0-y1} fill="none" stroke="#9cb3d1"/>
     </svg>
+    {result.mode==='2d' && project.showTangent && <p className="secant-reading" role="status">{tangent && primary?.value!=null ?
+      'Tangente stimata in ('+decimal(cursorX)+'; '+decimal(primary.value)+'): pendenza f′(x) ≈ '+decimal(tangent.slope)+'.' :
+      'Tangente non determinabile in modo regolare al punto scelto.'}</p>}
     {result.mode==='2d' && project.secantX!==undefined && <p className="secant-reading" role="status">{secant && primary?.value!=null ?
       'Sulla prima curva, da ('+decimal(cursorX)+'; '+decimal(primary.value)+') a ('+decimal(secant.x)+'; '+decimal(secant.y)+'), la pendenza media Δy/Δx vale '+decimal(secant.slope)+'.' :
       'Scegli due ascisse distinte sullo stesso tratto disegnato.'}</p>}
@@ -165,7 +193,7 @@ export default function GraphLab({ project, preset, onProjectChange, onValidate 
     });
   }
   function bound(label: string, field: 'xMin'|'xMax'|'yMin'|'yMax'): ReactNode {
-    return <label className="field">{label}<input type="number" step="any" value={model[field]} onChange={(event) => setBound(field,event.target.valueAsNumber)}/></label>;
+    return <BoundField key={field} label={label} value={model[field]} commit={(v) => setBound(field, v)}/>;
   }
   const result = rendered?.result.mode === model.mode ? rendered.result : undefined;
   const view = rendered?.project ?? model;
@@ -173,12 +201,12 @@ export default function GraphLab({ project, preset, onProjectChange, onValidate 
     if (!result) return;
     if (result.mode === '2d') {
       const lines = result.curves.flatMap((curve) => curve.segments.flatMap((part,i) => part.map(([x,y])=>[curve.id,i,x,y].join(','))));
-      downloadFile('curve.csv',['curva,tratto,x,y',...lines].join('\n'),'text/csv;charset=utf-8');
+      downloadFile('curve.csv','\uFEFF'+['curva,tratto,x,y',...lines].join('\r\n'),'text/csv;charset=utf-8');
     } else {
       const width = result.steps + 1;
       const lines = result.surfaces.flatMap((surface) => surface.values.flatMap((z,i) => z === null ? [] : [[surface.id,
         lerp((i%width)/result.steps,view.xMin,view.xMax), lerp(Math.floor(i/width)/result.steps,view.yMin,view.yMax), z].join(',')]));
-      downloadFile('superfici.csv',['superficie,x,y,z',...lines].join('\n'),'text/csv;charset=utf-8');
+      downloadFile('superfici.csv','\uFEFF'+['superficie,x,y,z',...lines].join('\r\n'),'text/csv;charset=utf-8');
     }
   }
   return <div className="lab graph-lab">
@@ -208,6 +236,7 @@ export default function GraphLab({ project, preset, onProjectChange, onValidate 
         <label className="field graph-slider"><span>Parametro a <output>{decimal(model.a)}</output></span><input type="range" min="-8" max="8" step=".05" value={model.a} onChange={(event)=>set({a:event.target.valueAsNumber})}/></label>
         {model.xMax>model.xMin && <label className="field graph-slider"><span>Coordinata x <output>{decimal(model.cursorX)}</output></span><input type="range" min={model.xMin} max={model.xMax} step={(model.xMax-model.xMin)/400} value={model.cursorX} onChange={(event)=>set({cursorX:event.target.valueAsNumber})}/></label>}
         {!is3d && model.xMax>model.xMin && <>
+          <label className="secant-switch"><input type="checkbox" checked={Boolean(model.showTangent)} onChange={event=>set({showTangent:event.target.checked})}/> Mostra la tangente sulla prima curva</label>
           <label className="secant-switch"><input type="checkbox" checked={model.secantX!==undefined} onChange={event=>set({secantX:event.target.checked ? (model.cursorX>=(model.xMin+model.xMax)/2 ? model.xMin : model.xMax) : undefined})}/> Mostra la secante sulla prima curva</label>
           {model.secantX!==undefined && <label className="field graph-slider"><span>Seconda ascissa <output>{decimal(model.secantX)}</output></span><input type="range" min={model.xMin} max={model.xMax} step={(model.xMax-model.xMin)/400} value={model.secantX} onChange={e=>set({secantX:e.target.valueAsNumber})}/></label>}
         </>}

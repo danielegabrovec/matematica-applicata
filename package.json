@@ -1,11 +1,11 @@
 {
   "name": "matematica-applicata",
-  "version": "1.2.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
   "description": "Manuale e laboratorio di matematica per informatica, AI e robotica",
-  "author": "Daniele Gabrvoec",
+  "author": "Daniele Gabrovec",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "preview": "vite preview --host 0.0.0.0",
@@ -86,7 +86,7 @@
     "portable": {
       "artifactName": "Matematica-Applicata-Portatile.exe"
     },
-    "copyright": "Copyright © 2026 Daniele Gabrvoec"
+    "copyright": "Copyright © 2026 Daniele Gabrovec"
   },
   "license": "MIT",
   "repository": {

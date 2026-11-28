@@ -1,12 +1,12 @@
-import {notebookEntries,type Attempt} from './lib/notebook';
+import { importAttempts, notebookEntries, type Attempt } from './lib/notebook';
 import checks from '../content/controlli.json';
 import Navigation from './practice/Navigation';
-import {exportNotes} from './practice/notes';
-import type {FamilyInfo} from './practice/types';
+import { exportNotes } from './practice/notes';
+import type { FamilyInfo } from './practice/types';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Check, FileText, Layers3, Network, NotebookPen, Route } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Download, FileText, Layers3, Network, NotebookPen, Route, Upload } from 'lucide-react';
 import { areas, chapterPath, chapterSections, type Chapter } from './lib/catalog';
-import { type StudyState } from './lib/projects';
+import { createStudyBackup, downloadFile, parseStudyBackup, type StudyState } from './lib/projects';
 import { version } from '../package.json';
 
 const EditorialSources = lazy(() => import('./EditorialSources'));
@@ -229,9 +229,29 @@ export function Workbook({ chapters, study, families }: { chapters: Chapter[]; s
       <p className="result-count" role="status">
         {found.length} {found.length === 1 ? 'esercizio' : 'esercizi'}
         {found.length > 20 && ' · Pagina ' + (current + 1) + ' di ' + (last + 1)}
+        {(area || query || review !== 'tutti' || illustrated || numeric || notesOnly) && (
+          <>
+            {' · '}
+            <button
+              type="button"
+              className="text-link"
+              onClick={() => {
+                setArea('');
+                setQuery('');
+                setReview('tutti');
+                setIllustrated(false);
+                setNumeric(false);
+                setNotesOnly(false);
+                setPage(0);
+              }}
+            >
+              Azzera filtri
+            </button>
+          </>
+        )}
       </p>
       {bookIssue && <p role="status">Quaderno locale non disponibile.</p>}
-      {book.size>0 && <button className="button secondary export-notes" onClick={()=>{
+      {book.size>0 && <button type="button" className="button secondary export-notes" onClick={()=>{
         exportNotes(book,chapters,families);
       }}>Esporta i miei tentativi (.txt)</button>}
       <div className="work-results">
@@ -242,7 +262,11 @@ export function Workbook({ chapters, study, families }: { chapters: Chapter[]; s
               <strong>{e.title}</strong>
               <small>{e.chapter.title}</small>
             </span>
-            {e.visual && <span className="figure-tag">Illustrato</span>}
+            <span className="work-tags">
+              {Object.hasOwn(checks, e.key) && <span className="figure-tag">Controllo</span>}
+              {book.has(e.key) && <span className="figure-tag">Quaderno</span>}
+              {e.visual && <span className="figure-tag">Illustrato</span>}
+            </span>
             <ArrowRight size={16} />
           </a>
         ))}
@@ -267,11 +291,69 @@ const documents = [
   ['Testi e figure · CC BY 4.0', 'licenze/LICENSE-CONTENUTI.txt'],
   ['Licenze delle dipendenze', 'third-party-notices.txt'],
 ] as const;
-export function About({article}: {article?:string}) {
+export function About({
+  article,
+  study,
+  update,
+}: {
+  article?: string;
+  study?: StudyState;
+  update?: (change: (state: StudyState) => StudyState) => void;
+}) {
   const [file, setFile] = useState('');
   const currentRequest = useRef(0);
   const [body, setBody] = useState('');
   const [error, setError] = useState('');
+  const [backupStatus, setBackupStatus] = useState('');
+  const backupInput = useRef<HTMLInputElement>(null);
+  async function exportBackup() {
+    if (!study) return;
+    try {
+      const entries = await notebookEntries();
+      const payload = createStudyBackup(study, entries);
+      downloadFile(
+        'Matematica-Applicata-backup-studio.json',
+        JSON.stringify(payload, null, 2),
+        'application/json;charset=utf-8',
+      );
+      setBackupStatus(
+        'Backup esportato: ' +
+          study.completed.length +
+          ' capitoli completati, ' +
+          study.bookmarks.length +
+          ' preferiti, ' +
+          entries.size +
+          ' appunti del quaderno.',
+      );
+    } catch {
+      setBackupStatus('Impossibile leggere i dati locali per il backup.');
+    }
+  }
+  async function restoreBackup(picked: File) {
+    if (!update) return;
+    try {
+      if (picked.size > 5_000_000) throw new Error('Il file supera i 5 MB.');
+      const parsed = parseStudyBackup(await picked.text());
+      await importAttempts(parsed.notebook);
+      update((current) => ({
+        completed: [...new Set([...current.completed, ...parsed.study.completed])],
+        bookmarks: [...new Set([...current.bookmarks, ...parsed.study.bookmarks])],
+        reviewed: [...new Set([...(current.reviewed ?? []), ...(parsed.study.reviewed ?? [])])],
+        lastChapter: parsed.study.lastChapter ?? current.lastChapter,
+        textSize: parsed.study.textSize ?? current.textSize,
+        theme: parsed.study.theme ?? current.theme,
+      }));
+      setBackupStatus(
+        'Backup importato: uniti ' +
+          parsed.study.completed.length +
+          ' capitoli completati e ' +
+          Object.keys(parsed.notebook).length +
+          ' appunti.',
+      );
+    } catch (err) {
+      setBackupStatus(err instanceof Error ? err.message : 'Impossibile importare il backup.');
+    }
+  }
   async function openFile(url: string) {
     const request = ++currentRequest.current;
     setFile(url);
@@ -295,7 +377,7 @@ export function About({article}: {article?:string}) {
       <article>
         <h2>L’opera</h2>
         <p>
-          Manuale e laboratori di <strong>Daniele Gabrvoec</strong>. Gli indici editoriali e i programmi
+          Manuale e laboratori di <strong>Daniele Gabrovec</strong>. Gli indici editoriali e i programmi
           universitari citati nei capitoli hanno guidato la scelta degli argomenti. Le spiegazioni, le
           figure didattiche e gli esercizi sono originali.
         </p>
@@ -304,8 +386,34 @@ export function About({article}: {article?:string}) {
         <p><a className="text-link" href={'https://github.com/danielegabrovec/matematica-applicata/releases/download/v'+version+'/Matematica-Applicata-'+version+'-Volumi-PDF.zip'} target="_blank" rel="noreferrer">Scarica i 22 volumi da GitHub</a></p>
         <h2>Il tuo spazio di studio</h2>
         <p>
-          Preferiti, appunti, ripasso e progetti sono salvati in questo profilo sul dispositivo. Puoi esportare il quaderno dall’eserciziario e i progetti dal laboratorio. I collegamenti alle fonti esterne richiedono Internet.
+          Preferiti, appunti, ripasso e progetti sono salvati in questo profilo sul dispositivo. Puoi esportare il quaderno dall’eserciziario, salvare un backup completo dello studio qui sotto e trasferire i progetti dal laboratorio. I collegamenti alle fonti esterne richiedono Internet.
         </p>
+        {study && update && (
+          <div className="backup-actions">
+            <button type="button" className="button secondary" onClick={() => void exportBackup()}>
+              <Download size={15} /> Esporta backup studio (.json)
+            </button>
+            <button type="button" className="button secondary" onClick={() => backupInput.current?.click()}>
+              <Upload size={15} /> Importa backup studio (.json)
+            </button>
+            <input
+              ref={backupInput}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              onChange={(event) => {
+                const picked = event.target.files?.[0];
+                event.target.value = '';
+                if (picked) void restoreBackup(picked);
+              }}
+            />
+          </div>
+        )}
+        {backupStatus && (
+          <p className="notice" role="status">
+            {backupStatus}
+          </p>
+        )}
         <h2>Condizioni di riuso</h2>
         <p>
           Il codice originale è distribuito con licenza MIT. La licenza CC BY 4.0 si applica ai testi

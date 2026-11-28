@@ -140,12 +140,12 @@ export const appliedNumeric = [
   family('differenze-quadratura-adattiva', 'app-simpson-quartico-corretto', 'Stimare la correzione di Simpson su un pannello', 'Avanzato',
     'Simpson integra esattamente i polinomi fino al grado tre. Per un quartico, dimezzare il passo riduce esattamente di sedici volte il suo errore dominante in aritmetica esatta.',
     i => {
-      const n=i+1;
+      const n=i+1, coef=n===1?'':String(n);
       return {
-        statement: tex`Integra $f(x)=${n}x^4$ su $[0,1]$ con Simpson usando due e quattro sottointervalli. Ricava la correzione a posteriori e la stima finale. `,
+        statement: tex`Integra $f(x)=${coef}x^4$ su $[0,1]$ con Simpson usando due e quattro sottointervalli. Ricava la correzione a posteriori e la stima finale. `,
         hint: 'La correzione da aggiungere alla stima fine è la differenza fra le stime divisa per quindici.',
         solution: tex`Con due intervalli, $S_2=(${n}/6)(4/16+1)=${fraction(5*n,24)}$. Con quattro, i valori interni sono $${n}/256$, $${n}/16$, $81\cdot${n}/256$ e i pesi sono $4,2,4$, perciò $S_4=${fraction(77*n,384)}$. La correzione $(S_4-S_2)/15$ vale $${fraction(-n,1920)}$. La somma dà $${fraction(n,5)}$. `,
-        verification: tex`La primitiva è $${n}x^5/5$. Gli errori di $S_2$ e $S_4$ sono rispettivamente $${fraction(n,120)}$ e $${fraction(n,1920)}$, in rapporto sedici. `,
+        verification: tex`La primitiva è $${coef}x^5/5$. Gli errori di $S_2$ e $S_4$ sono rispettivamente $${fraction(n,120)}$ e $${fraction(n,1920)}$, in rapporto sedici. `,
         answer: numeric('Stima con correzione', n+'/5', 'Somma alla stima fine la differenza divisa per quindici.'),
       };
     }),

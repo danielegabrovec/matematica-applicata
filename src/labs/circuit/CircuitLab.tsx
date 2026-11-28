@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { downloadFile, type LabProps } from '../../lib/projects';
+import { downloadFile, downloadSvg, type LabProps } from '../../lib/projects';
 import {
   circuitPresets, decodeCircuit, evaluateCircuit, gatePins, parseCircuitStimuli, runCircuitSequence, stepCircuit, truthTable, wireCircuit,
 } from './engine';
@@ -59,6 +59,8 @@ export default function CircuitLab({ preset, project, onProjectChange, onValidat
   const [zoom, setZoom] = useState(1);
   const [focusWires, setFocusWires] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
+  const timingSvg = useRef<SVGSVGElement>(null);
+  const gridId = 'circuit-grid-' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const viewport = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: string; offsetX: number; offsetY: number } | null>(null);
   useEffect(() => onValidate(validateProject), [onValidate]);
@@ -198,11 +200,12 @@ export default function CircuitLab({ preset, project, onProjectChange, onValidat
   function exportDiagram(format: 'svg' | 'png') {
     if (!svg.current) return;
     const copy = svg.current.cloneNode(true) as SVGSVGElement;
+    copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     copy.removeAttribute('style');
     copy.setAttribute('width', String(width));
     copy.setAttribute('height', String(height));
     const markup = new XMLSerializer().serializeToString(copy);
-    if (format === 'svg') { downloadFile('circuito.svg', markup, 'image/svg+xml'); return; }
+    if (format === 'svg') { downloadFile('circuito.svg', markup, 'image/svg+xml;charset=utf-8'); return; }
     const url = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml' }));
     const image = new Image();
     image.onload = () => {
@@ -222,12 +225,12 @@ export default function CircuitLab({ preset, project, onProjectChange, onValidat
 
   function exportData() {
     if (mode === 'truth' && table?.rows.length) {
-      downloadFile('tabella-verita.csv', csv([
+      downloadFile('tabella-verita.csv', '\uFEFF' + csv([
         [...table.inputs, ...table.outputs].map(node => node.label), ...table.rows,
       ]), 'text/csv;charset=utf-8');
     }
     if (mode === 'timing' && trace.length) {
-      downloadFile('temporizzazione.csv', csv([
+      downloadFile('temporizzazione.csv', '\uFEFF' + csv([
         ['tick', ...timingNodes.map(node => node.label)],
         ...trace.map(row => [row.tick, ...timingNodes.map(node => row.levels[node.id])]),
       ]), 'text/csv;charset=utf-8');
@@ -273,9 +276,9 @@ export default function CircuitLab({ preset, project, onProjectChange, onValidat
             onPointerMove={moveDrag} onPointerUp={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}
             fontFamily="Arial, sans-serif">
             <title>Schema del circuito digitale</title>
-            <defs><pattern id="circuit-grid" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dce5f4" /></pattern></defs>
+            <defs><pattern id={gridId} width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dce5f4" /></pattern></defs>
             <rect width={width} height={height} fill="#f7faff" />
-            <rect width={width} height={height} fill="url(#circuit-grid)" />
+            <rect width={width} height={height} fill={`url(#${gridId})`} />
             {circuit.wires.map(wire => {
               const from = byId.get(wire.from)!;
               const to = byId.get(wire.to)!;
@@ -391,9 +394,10 @@ export default function CircuitLab({ preset, project, onProjectChange, onValidat
           <button className="button secondary" aria-pressed={mode === 'timing'} onClick={() => setMode('timing')}>Temporizzazione</button>
         </div>
         <div className="lab-actions">
-          <button className="button secondary" disabled={mode === 'truth' ? !table?.rows.length : !trace.length} onClick={exportData}>CSV</button>
-          <button className="button secondary" onClick={resetTrace}>Azzera</button>
-          <button className="button primary" disabled={!circuit.nodes.length || !!state.errors.length} onClick={advance}>Avanza clock</button>
+          {mode === 'timing' && <button type="button" className="button secondary" disabled={!trace.length || !timingNodes.length} onClick={() => { if (timingSvg.current) downloadSvg(timingSvg.current, 'temporizzazione.svg'); }}>SVG</button>}
+          <button type="button" className="button secondary" disabled={mode === 'truth' ? !table?.rows.length : !trace.length} onClick={exportData}>CSV</button>
+          <button type="button" className="button secondary" onClick={resetTrace}>Azzera</button>
+          <button type="button" className="button primary" disabled={!circuit.nodes.length || !!state.errors.length} onClick={advance}>Avanza clock</button>
         </div>
       </div>
       {notice && <p className="lab-status" role="status">{notice}</p>}
@@ -413,17 +417,34 @@ export default function CircuitLab({ preset, project, onProjectChange, onValidat
         <button className="button primary" disabled={!!state.errors.length} onClick={runSequence}>Esegui sequenza</button>
       </details>}
       {mode === 'timing' && (trace.length && timingNodes.length ? <div className="circuit-timing">
-        <svg viewBox={`0 0 ${Math.max(520, trace.length * 31 + 115)} ${timingNodes.length * 41 + 30}`}
-          width={Math.max(520, trace.length * 31 + 115)} role="img" aria-label="Andamento dei segnali rispetto al clock">
-          {trace.map((entry, i) => <g key={entry.tick}><line x1={110 + i * 31} y1="18" x2={110 + i * 31} y2={timingNodes.length * 41} stroke="#e0e9f7" />
+        <svg ref={timingSvg} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${Math.max(520, trace.length * 31 + 115)} ${timingNodes.length * 41 + 30}`}
+          width={Math.max(520, trace.length * 31 + 115)} role="img" aria-label="Andamento dei segnali rispetto al clock" fontFamily="system-ui, sans-serif">
+          <rect width={Math.max(520, trace.length * 31 + 115)} height={timingNodes.length * 41 + 30} fill="#ffffff" />
+          {trace.map((entry, i) => <g key={entry.tick}><line x1={110 + i * 31} y1="18" x2={110 + i * 31} y2={timingNodes.length * 41 + 14} stroke="#e0e9f7" />
             <text x={113 + i * 31} y="13" fontSize="10" fill="#577099">{entry.tick}</text></g>)}
           {timingNodes.map((node, row) => {
             const baseline = row * 41 + 48;
             const values = trace.map(entry => entry.levels[node.id]);
-            let d = `M 110 ${baseline - 16 * (values[0] ?? 0)}`;
-            values.forEach((value, index) => { d += ` H ${110 + 31 * index} V ${baseline - 16 * (value ?? 0)} H ${110 + 31 * (index + 1)}`; });
-            return <g key={node.id}><text x="14" y={baseline - 4} fontSize="12" fill="#10244d">{node.label}</text>
-              <path d={d} fill="none" stroke="#194fd7" strokeWidth="2.4" /></g>;
+            let definedPath = '';
+            let undefinedPath = '';
+            let prevLevel: Bit | undefined;
+            values.forEach((value, index) => {
+              const x0 = 110 + 31 * index;
+              const x1 = x0 + 31;
+              if (value === undefined) {
+                undefinedPath += `M ${x0} ${baseline - 8} H ${x1} `;
+              } else {
+                const y = baseline - 16 * value;
+                if (prevLevel === undefined) definedPath += `M ${x0} ${y} H ${x1} `;
+                else definedPath += `V ${y} H ${x1} `;
+              }
+              prevLevel = value;
+            });
+            const shortLabel = node.label.length > 13 ? node.label.slice(0, 12) + '…' : node.label;
+            return <g key={node.id}><text x="14" y={baseline - 4} fontSize="12" fill="#10244d"><title>{node.label}</title>{shortLabel}</text>
+              {definedPath && <path d={definedPath} fill="none" stroke="#194fd7" strokeWidth="2.4" />}
+              {undefinedPath && <path d={undefinedPath} fill="none" stroke="#b98744" strokeWidth="2" strokeDasharray="4 3" />}
+            </g>;
           })}
         </svg>
       </div> : <p className="muted circuit-help">Avanza il clock per registrare gli ingressi, le uscite, le sonde e lo stato dei flip-flop. Lo stato iniziale di ogni flip-flop si imposta nei componenti.</p>)}

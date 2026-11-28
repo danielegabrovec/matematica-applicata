@@ -1,4 +1,4 @@
-import { add, complex, cos, divide, exp, log, multiply, pow, sin, sqrt, subtract, tan } from 'mathjs'
+import { add, complex, cos, cosh, divide, exp, log, multiply, pow, sin, sinh, sqrt, subtract, tan, tanh } from 'mathjs'
 import type { Complex } from 'mathjs'
 
 type Algebra<T> = {
@@ -165,6 +165,9 @@ function complexFunction(name: string, value: Complex) {
     case 'sin': return checkedComplex(sin(value) as Complex)
     case 'cos': return checkedComplex(cos(value) as Complex)
     case 'tan': return checkedComplex(tan(value) as Complex)
+    case 'sinh': return checkedComplex(sinh(value) as Complex)
+    case 'cosh': return checkedComplex(cosh(value) as Complex)
+    case 'tanh': return checkedComplex(tanh(value) as Complex)
     case 'abs': return complex(Math.hypot(value.re, value.im), 0)
     case 'arg': return complex(Math.atan2(value.im, value.re), 0)
     case 'conj': return complex(value.re, -value.im)

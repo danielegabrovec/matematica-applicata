@@ -33,4 +33,10 @@ describe('CPU didattica RV32I', () => {
     expect(() => assemble('addi x1,x0,2048')).toThrow(/12 bit/);
     expect(() => readMemory('0: 2\n0: 3')).toThrow(/più volte/);
   });
+  it('accetta offset zero omesso in lw/sw e nomi di registro maiuscoli', () => {
+    const s = run('lw X1,(X0)\naddi X2,X1,5\nsw X2,4(X0)', '0: 7');
+    expect(s.done).toBe(true);
+    expect(s.registers[1]).toBe(7);
+    expect(s.memory[1]).toBe(12);
+  });
 });

@@ -19,7 +19,7 @@ export const foundationsAnalysisTwo: Family[] = [
         'Dividi il vettore per la sua lunghezza prima del prodotto scalare.',
         t`$\nabla f(1,2)=(2,1)$. Il versore è $(${a},${b})/\sqrt{${c}}$, quindi la derivata è $${p}/\sqrt{${c}}$.`,
         t`Percorrendo distanza con segno $s$ si ottiene $f=3+${p}s/\sqrt{${c}}+${fraction(a*a,c)}s^2$. Il coefficiente lineare conferma il tasso trovato.`,
-        {...numeric(p/Math.sqrt(c), 'Ricontrolla i passaggi e le quantità del testo.', 'Pendenza per unità di distanza')});
+        {...numeric(p/Math.sqrt(c), 'Ricontrolla i passaggi e le quantità del testo.', 'Pendenza per unità di distanza', 0.001)});
     }),
   family('integrali-campi', 'paraboloide-volume-dischi', 'Volume sotteso a un paraboloide', 'Avanzato',
     'Nelle polari il fattore r misura la dilatazione di area. Un secondo calcolo può usare sezioni orizzontali.',
@@ -66,7 +66,7 @@ export const foundationsAnalysisTwo: Family[] = [
         'Il rapporto tra i valori è una potenza di 1/2. I logaritmi trasformano il prodotto kT in una quantità nota.',
         t`$u(t)=${start}e^{-kt}$. Per il dato finale vale $e^{-${T}k}=1/8=2^{-3}$, quindi $k=3\ln2/${T}$ e $T_{1/2}=\ln2/k=${fraction(T,3)}$ s.`,
         t`In $${T}$ secondi entrano esattamente tre tempi di dimezzamento. La catena di valori è $${start}\to${4*a}\to${2*a}\to${a}$, che riproduce le misure.`,
-        {...numeric(T/3, 'Ricontrolla i passaggi e le quantità del testo.', 'Tempo di dimezzamento in secondi')});
+        {...numeric(T + '/3', 'Ricontrolla i passaggi e le quantità del testo.', 'Tempo di dimezzamento in secondi')});
     }),
   family('equazioni-dinamica', 'sorgente-primo-ordine-stazionario', 'Equilibrio e transitorio con sorgente', 'Intermedio',
     'Per u′ = q−ku si sottrae l’equilibrio q/k. Lo scarto residuo risolve un’equazione omogenea.',
@@ -85,7 +85,7 @@ export const foundationsAnalysisTwo: Family[] = [
         'Sul chiuso l’errore massimo è all’estremo destro. Sul semiaperto controlla i valori che si avvicinano al bordo.',
         t`Su $[0,${a}]$, $\sup|f_n|=(${fraction(a,R)})^n\to0$, perciò la convergenza è uniforme. Su $[0,${R})$, limiti puntuali ancora zero ma $\sup|f_n|=1$ per ogni $n$, dunque non uniforme.`,
         t`Per $x_n=${R}(1-\frac1{2n})$ nell’intervallo lungo, Bernoulli dà $f_n(x_n)\ge1/2$ per $n\ge1$. Questa scelta di punti impedisce un solo indice valido per tutti con tolleranza minore di $1/2$.`,
-        {...numeric(q, 'Ricontrolla i passaggi e le quantità del testo.', 'Supremo per n = 1 sul chiuso')});
+        {...numeric(a + '/' + R, 'Ricontrolla i passaggi e le quantità del testo.', 'Supremo per n = 1 sul chiuso')});
     }),
   family('serie-funzioni', 'serie-potenza-estremi-armonici', 'Estremi di una serie di potenze', 'Avanzato',
     'Il criterio del rapporto dà l’interno del raggio di convergenza. Agli estremi bisogna valutare le serie risultanti.',
@@ -122,7 +122,7 @@ export const foundationsAnalysisTwo: Family[] = [
         'Scegli il ramo passando per il punto, poi controlla che la parziale rispetto a y sia non nulla.',
         t`$F_y=4y$, dunque nel punto $F_y=${4*b}>0$. Poni $y=\sqrt{(${a*a+2*b*b}-x^2)/2}$. Derivando l’identità $2x+4yy'=0$ si ottiene $y'(${a})=${fraction(-a,2*b)}$.`,
         t`La normale è $(${2*a},${4*b})$. Il vettore $(1,${fraction(-a,2*b)})$ le è ortogonale e ha prima componente non nulla, perciò è una direzione tangente valida. Nel punto dato il ramo positivo restituisce $y=\sqrt{${b*b}}=${b}$.`,
-        {...numeric(-a/(2*b), 'Ricontrolla i passaggi e le quantità del testo.', 'Pendenza della tangente')});
+        {...numeric((-a) + '/' + (2 * b), 'Ricontrolla i passaggi e le quantità del testo.', 'Pendenza della tangente')});
     }),
   family('implicita-ottimi', 'lagrange-su-disco-lineare', 'Massimo di un costo lineare sul disco', 'Avanzato',
     'In una regione compatta gli estremi esistono. Su un bordo regolare si possono individuare con il parallelismo dei gradienti.',

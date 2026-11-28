@@ -72,8 +72,9 @@ function integer(token: string): number {
   return value;
 }
 function reg(token: string) {
-  if (!/^x(?:[0-9]|[12][0-9]|3[01])$/.test(token)) throw Error('Registro atteso tra x0 e x31: ' + token);
-  return Number(token.slice(1));
+  const normalized = token.toLowerCase();
+  if (!/^x(?:[0-9]|[12][0-9]|3[01])$/.test(normalized)) throw Error('Registro atteso tra x0 e x31: ' + token);
+  return Number(normalized.slice(1));
 }
 function immediate(token: string) {
   const value = integer(token);
@@ -140,11 +141,11 @@ export function assemble(source: string): Instruction[] {
       const args = parts[2].split(',').map((arg) => arg.trim());
       const i: Instruction = { op, text, line, rd: 0, rs1: 0, rs2: 0, imm: 0, word: 0, format: 'I' };
       if (op === 'lw' || op === 'sw') {
-        const address = args[1]?.match(/^([^()\s]+)\s*\(\s*(x\d+)\s*\)$/);
+        const address = args[1]?.match(/^([^()\s]*)\s*\(\s*(x\d+)\s*\)$/i);
         if (!address || args.length !== 2)
           throw Error('Usa registro, scostamento(base), ad esempio x3,4(x1).');
         i.rs1 = reg(address[2]);
-        i.imm = immediate(address[1]);
+        i.imm = address[1] ? immediate(address[1]) : 0;
         if (op === 'lw') i.rd = reg(args[0]);
         else {
           i.format = 'S';

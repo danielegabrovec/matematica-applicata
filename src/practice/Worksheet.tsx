@@ -140,7 +140,7 @@ export default function Worksheet({
             </button>
           </div>
           <p className="sheet-id">
-            Matematica Applicata · Daniele Gabrvoec · CC BY 4.0 · Seme {params.get('seme')} · {sheet.length}{' '}
+            Matematica Applicata · Daniele Gabrovec · CC BY 4.0 · Seme {params.get('seme')} · {sheet.length}{' '}
             quesiti
           </p>
           <div className="chapter-prose sheet-paper">

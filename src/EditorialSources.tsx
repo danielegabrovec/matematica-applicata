@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Markdown } from './Reader';
 
 const articles = import.meta.glob<string>(
-  '../docs/{indici-*,audit-1.2*,prove-di-sintesi,guida-studio,repertorio,volumi}.md',
+  '../docs/{indici-*,audit-1.2*,banca-*,prove-di-sintesi,guida-studio,repertorio,volumi}.md',
   {
     eager: true,
     query: '?raw',
@@ -12,7 +12,7 @@ const articles = import.meta.glob<string>(
 function toReaderLink(_whole: string, target: string) {
   const chapter = /^\.\.\/content\/[a-z0-9-]+\/([a-z0-9-]+)\.md(?:#([a-z0-9-]+))?$/.exec(target);
   if (chapter) return '](#/capitolo/' + chapter[1] + (chapter[2] ? '/' + chapter[2] : '') + ')';
-  const doc = /^(?:\.\/)?((?:indici-|audit-)[a-z0-9.-]+|prove-di-sintesi|guida-studio|repertorio|volumi)\.md$/.exec(target);
+  const doc = /^(?:\.\/)?((?:indici-|audit-|banca-)[a-z0-9.-]+|prove-di-sintesi|guida-studio|repertorio|volumi)\.md$/.exec(target);
   if (doc) return '](#/informazioni/' + doc[1] + ')';
   if (target === '../README.md')
     return '](https://github.com/danielegabrovec/matematica-applicata#sviluppo-e-collaudo)';

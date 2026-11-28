@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Play, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { type LabProps } from '../../lib/projects';
 import {
   assemble,
@@ -88,6 +88,8 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
     isCpuDraft(project) ? project : defaultCpu(preset),
   );
   const [all, setAll] = useState(false);
+  const [showHex, setShowHex] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [presetChoice, choose] = useState(preset && Object.hasOwn(examples, preset) ? preset : 'accumulo');
   const compiled = useMemo(() => {
     try {
@@ -108,11 +110,22 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
   const step = state?.trace.length ?? 0;
   const next = state && compiled.program?.[(state.pc - basePC) / 4];
   const last = state?.trace.at(-1);
+  useEffect(() => {
+    if (!playing) return;
+    if (!next || !!state?.error || step >= stepLimit) {
+      setPlaying(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setModel((m) => ({ ...m, steps: step + 1 })), 420);
+    return () => window.clearTimeout(timer);
+  }, [playing, next, state?.error, step]);
   function go(steps: number) {
+    setPlaying(false);
     setModel((m) => ({ ...m, steps }));
   }
   function finish() {
     if (!compiled.program || !compiled.memory) return;
+    setPlaying(false);
     const end = simulate(compiled.program, compiled.memory, stepLimit);
     go(Math.min(stepLimit, end.trace.length + (end.error ? 1 : 0)));
   }
@@ -186,6 +199,7 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
               <ArrowLeft size={15} /> Passo indietro
             </button>
             <button
+              type="button"
               className="button primary"
               disabled={!next || !!state?.error || step >= stepLimit}
               onClick={() => go(step + 1)}
@@ -193,6 +207,15 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
               Esegui istruzione <ArrowRight size={15} />
             </button>
             <button
+              type="button"
+              className="button secondary"
+              disabled={(!next || !!state?.error || step >= stepLimit) && !playing}
+              onClick={() => setPlaying((v) => !v)}
+            >
+              {playing ? <><Pause size={15} /> Pausa</> : <><Play size={15} /> Anima</>}
+            </button>
+            <button
+              type="button"
               className="button secondary"
               disabled={!next || !!state?.error || step >= stepLimit}
               onClick={finish}
@@ -233,10 +256,42 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
                 </div>
               </div>
               {next && <Encoding instruction={next} />}
+              {compiled.program && (
+                <details>
+                  <summary>Programma assemblato ({compiled.program.length} istruzioni)</summary>
+                  <div className="table-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>PC</th>
+                          <th>Parola</th>
+                          <th>Istruzione</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {compiled.program.map((inst, idx) => {
+                          const addr = basePC + idx * 4;
+                          return (
+                            <tr key={addr} className={state.pc === addr ? 'cpu-changed' : ''}>
+                              <th><code>{hex(addr, 3)}</code></th>
+                              <td><code>{hex(inst.word)}</code></td>
+                              <td><code>{inst.text}</code></td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              )}
               <h3>Registri e memoria</h3>
               <label className="cpu-check">
                 <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> Mostra
                 anche tutte le celle a zero
+              </label>
+              <label className="cpu-check">
+                <input type="checkbox" checked={showHex} onChange={(e) => setShowHex(e.target.checked)} /> Mostra
+                anche la rappresentazione esadecimale
               </label>
               <div className="cpu-values">
                 <table>
@@ -245,6 +300,7 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
                     <tr>
                       <th>Registro</th>
                       <th>Valore</th>
+                      {showHex && <th>Esadecimale</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -259,7 +315,8 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
                           next?.rs2 === i) && (
                           <tr key={i} className={last?.register === i ? 'cpu-changed' : ''}>
                             <th>x{i}</th>
-                            <td>{n}</td>
+                            <td title={hex(n)}>{n}</td>
+                            {showHex && <td><code>{hex(n)}</code></td>}
                           </tr>
                         ),
                     )}
@@ -271,6 +328,7 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
                     <tr>
                       <th>Indirizzo</th>
                       <th>Valore</th>
+                      {showHex && <th>Esadecimale</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -279,7 +337,8 @@ export default function CpuLab({ project, preset, onValidate, onProjectChange }:
                         (all || n !== 0 || i === 0 || last?.address === 4 * i) && (
                           <tr key={i} className={last?.address === 4 * i ? 'cpu-changed' : ''}>
                             <th>{4 * i}</th>
-                            <td>{n}</td>
+                            <td title={hex(n)}>{n}</td>
+                            {showHex && <td><code>{hex(n)}</code></td>}
                           </tr>
                         ),
                     )}
