@@ -87,7 +87,7 @@ $profiloTest = Join-Path $env:TEMP ('Matematica-smoke-' + [guid]::NewGuid().ToSt
 npm run test:e2e -- "release/win-unpacked/Matematica Applicata.exe" $profiloTest
 ~~~
 
-Il test verifica navigazione, lettura, figure, ricerca, ripasso, calcoli, laboratori, importazione di un file errato, esportazione e ripristino dopo riavvio. La verifica automatica su GitHub usa un runner Windows.
+Il test verifica navigazione, lettura, figure, ricerca, ripasso, calcoli, laboratori, importazione di un file errato, esportazione e ripristino dopo riavvio. La verifica automatica su GitHub usa un runner Windows. A ogni pubblicazione, un secondo runner scarica l’installer della release, verifica la sua impronta SHA-256, esegue l’installazione silenziosa e collauda l’app installata con il traffico in uscita bloccato.
 
 ## Modificare una lezione
 
