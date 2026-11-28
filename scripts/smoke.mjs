@@ -81,7 +81,15 @@ try {
   await expect(page.locator('.exercise details[open]').first()).toBeVisible();
   await expect(page.locator('.katex math').first()).toBeAttached();
   const figure=page.getByRole('button',{name:/Ingrandisci figura: Venticinque/});
-  await figure.click();
+  // The illustration loads lazily after opening the solution. Stabilize its layout before activating it.
+  await figure.scrollIntoViewIfNeeded();
+  await figure.locator('img').evaluate(image => image.decode());
+  if (isDesktop) {
+    await figure.focus();
+    await figure.press('Enter');
+  } else {
+    await figure.click();
+  }
   const enlarged=page.getByRole('dialog',{name:/Venticinque/});
   await expect(enlarged).toBeVisible();
   assert.ok(await enlarged.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));
