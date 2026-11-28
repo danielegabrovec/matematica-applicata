@@ -1,0 +1,253 @@
+.exercise .exercise-notebook {
+  background: #f3f7f0;
+  border: 1px solid #d5e2d1;
+  border-radius: 7px;
+  padding: 0 10px;
+  margin: 12px 0 6px;
+}
+.exercise-notebook > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 37px;
+}
+.exercise-notebook > summary::after {
+  content: '+';
+  margin-left: auto;
+}
+.exercise-notebook[open] > summary::after {
+  content: '−';
+}
+.notebook-body {
+  padding: 4px 0 8px;
+  color: #27483f;
+  font: 15px/1.45 var(--sans);
+}
+.notebook-body label {
+  display: grid;
+  font-weight: 650;
+  gap: 5px;
+}
+.notebook-body textarea,
+.notebook-body input {
+  border: 1px solid #acbfb3;
+  border-radius: 5px;
+  padding: 7px;
+  background: white;
+  color: var(--ink);
+  font: 16px/1.45 var(--sans);
+}
+.notebook-body textarea {
+  resize: vertical;
+  min-height: 65px;
+  width: 100%;
+}
+.notebook-body input {
+  width: min(220px, 100%);
+}
+.notebook-body form {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: 14px;
+}
+.notebook-body small {
+  color: #496355;
+}
+.chapter-prose .answer-feedback {
+  margin: 5px 0;
+  padding: 7px 10px;
+  border-left: 3px solid #9a672d;
+  background: #faf3e5;
+}
+.chapter-prose .answer-feedback.correct {
+  border-color: #307862;
+  background: #e3f2e5;
+}
+.note-status {
+  display: block;
+  margin-top: 4px;
+}
+.export-notes {
+  margin-bottom: 12px;
+}
+@media print {
+  .exercise-notebook {
+    display: none;
+  }
+}
+
+.formula-tools {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.formula-tools label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  flex: 1;
+  min-width: min(100%, 15rem);
+}
+.formula-tools input,
+.formula-tools select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #a5b9b2;
+  border-radius: 7px;
+  background: white;
+  color: #173f36;
+  font: inherit;
+}
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1.1rem;
+}
+.reference-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid #cedbd5;
+  border-radius: 12px;
+  background: #fff;
+}
+.reference-area {
+  font-size: 0.85rem;
+  color: #426458;
+}
+.reference-card h2 {
+  margin: 0.2rem 0 0.65rem;
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-size: 1.5rem;
+}
+.reference-card p {
+  margin: 0.6rem 0;
+}
+.reference-equation {
+  background: #f0f5f1;
+  color: #123f35;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.reference-card dt {
+  font-weight: 650;
+  color: #284e43;
+}
+.reference-card dd {
+  margin: 0 0 0.6rem;
+}
+.reference-card a {
+  margin-top: auto;
+}
+
+.chapter-print {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+  color: var(--body);
+}
+.chapter-print label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.print-only {
+  display: none;
+}
+@page {
+  margin: 16mm 15mm;
+}
+@media print {
+  :root,
+  body,
+  .app-shell,
+  .app-main,
+  #main-content {
+    background: white;
+    color: #111;
+  }
+  .sidebar,
+  .topbar,
+  .reader-outline,
+  .reader-tools,
+  .reader-meta,
+  .chapter-footer,
+  .exercise-notebook,
+  .review-exercise,
+  .chapter-print,
+  .lesson-widget,
+  .figure-dialog,
+  .lesson-figure > button > span,
+  .reader-layout summary,
+  .skip-link,
+  .side-overlay {
+    display: none !important;
+  }
+  .app-main {
+    margin: 0;
+  }
+  .reader-layout,
+  .reader-main,
+  .reader-head,
+  .chapter-prose {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: #111 !important;
+    border: none !important;
+  }
+  .chapter-prose {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .reader-head h1 {
+    font-size: 24pt;
+  }
+  .reader-layout h2,
+  .reader-layout h3,
+  .reader-layout h4 {
+    break-after: avoid;
+  }
+  .reader-layout p {
+    orphans: 3;
+    widows: 3;
+  }
+  .print-only {
+    display: block;
+  }
+  .lesson-figure,
+  .reader-layout tr,
+  .katex-display {
+    break-inside: avoid;
+  }
+  .lesson-figure > button,
+  .reader-layout .exercise {
+    box-shadow: none;
+    background: white;
+  }
+  .lesson-figure img {
+    max-height: 80mm;
+    object-fit: contain;
+  }
+  .figure-caption {
+    color: #333;
+  }
+  .reader-layout .exercise {
+    break-inside: auto;
+    padding: 1em 0;
+  }
+  .reader-layout details {
+    box-shadow: none;
+  }
+}
+
+.editorial-sources details {scroll-margin-top:calc(var(--topbar) + 1rem)}

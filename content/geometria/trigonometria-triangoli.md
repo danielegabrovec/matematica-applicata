@@ -34,13 +34,25 @@ Conoscere un lato e un angolo opposto e un altro lato può dare due soluzioni. U
 
 Due lati misurano $5$ e $7$ e formano un angolo di $60^\circ$. Trova il lato opposto.
 
+#### Suggerimento
+
+I due lati noti formano proprio l'angolo dato. Puoi ricavare direttamente il quadrato della distanza fra i loro estremi.
+
 #### Soluzione
 
 Il teorema del coseno dà $a^2=25+49-2\cdot5\cdot7\cdot(1/2)=39$. Quindi $a=\sqrt{39}\approx6{,}24$. Il valore cade fra la differenza $2$ e la somma $12$, come richiede la disuguaglianza triangolare.
 
+#### Verifica
+
+Colloca gli estremi dei lati in $(5,0)$ e $(7/2,7\sqrt3/2)$. La loro distanza al quadrato è $9/4+147/4=39$. Le coordinate confermano la lunghezza trovata con il teorema del coseno.
+
 ### Esercizio 2. Il caso ambiguo
 
 Siano $A=30^\circ$, $a=4$ e $b=6$. Quanti triangoli soddisfano i dati?
+
+#### Suggerimento
+
+Il seno assume lo stesso valore per un angolo e per il suo supplementare. Controlla che entrambi lascino spazio al terzo angolo.
 
 #### Soluzione
 
@@ -48,10 +60,22 @@ Per la legge dei seni $\sin B=b\sin A/a=3/4$. Si ottengono $B_1\approx48{,}59^\c
 
 ![Il punto C è a distanza tre dall'asse orizzontale. I punti B₁ e B₂ sull'asse distano entrambi quattro da C e formano due triangoli diversi.](/figures/fond-trigonometria-triangoli.svg)
 
+#### Verifica
+
+Usando il teorema del coseno sull'angolo $A$, il lato $c$ soddisfa $c^2-6\sqrt3c+20=0$. Le due radici $3\sqrt3\pm\sqrt7$ sono positive e distinte. Ci sono quindi due possibili lunghezze della base.
+
 ### Esercizio 3. Rientrare nel secondo quadrante
 
 Converti il punto $(-3,3\sqrt3)$ in coordinate polari con angolo fra zero e $2\pi$.
 
+#### Suggerimento
+
+Trova prima il raggio con Pitagora. Con il raggio noto, i segni delle due coordinate indicano il quadrante.
+
 #### Soluzione
 
 $r=\sqrt{9+27}=6$. Il coseno deve valere $-1/2$ e il seno $\sqrt3/2$. Il punto sta nel secondo quadrante e l'angolo è $2\pi/3$. La coppia è $(6,2\pi/3)$, che restituisce entrambe le coordinate originali.
+
+#### Verifica
+
+Ricostruendo dal risultato, $6\cos(2\pi/3)=6(-1/2)=-3$ e $6\sin(2\pi/3)=6(\sqrt3/2)=3\sqrt3$. Entrambi i segni e le due lunghezze sono quelli del punto di partenza.

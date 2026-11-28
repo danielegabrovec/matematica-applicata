@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, rmdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { chromium, _electron, expect } from '@playwright/test';
+import { chromium, _electron, expect as baseExpect } from '@playwright/test';
 
+const expect = baseExpect.configure({timeout:15000});
 const desktopExecutable = process.argv[2];
 const isDesktop = Boolean(desktopExecutable);
 const profile = process.argv[3] || 'Matematica-Smoke';
@@ -77,6 +78,30 @@ try {
   await expect(page.getByRole('heading', { name: 'Numeri, frazioni e proporzioni' })).toBeVisible();
   const firstSolution = page.getByText('Mostra la soluzione', { exact: true }).first();
   await expect(firstSolution).toBeVisible();
+  const firstExercise = page.locator('.exercise').first();
+  await firstExercise.getByText('Prova nel quaderno', {exact:true}).click();
+  await firstExercise.getByLabel('I miei passaggi').fill('Denominatore comune 30, poi semplifico.');
+  const answer = firstExercise.getByPlaceholder('Numero o frazione');
+  await answer.fill('2/0');
+  await firstExercise.getByRole('button',{name:'Controlla il risultato'}).click();
+  await expect(firstExercise.getByRole('status')).toContainText('denominatore diverso da zero');
+  await answer.fill('2/3');
+  await firstExercise.getByRole('button',{name:'Controlla il risultato'}).click();
+  await expect(firstExercise.getByRole('status')).toContainText('Riprova');
+  await answer.fill('1,3');
+  await firstExercise.getByRole('button',{name:'Controlla il risultato'}).click();
+  await expect(firstExercise.getByRole('status')).toContainText('Risultato corretto');
+  await expect(firstExercise.getByText('Salvato sul dispositivo')).toBeVisible();
+  if (!isDesktop) {
+    const include = page.getByLabel('Includi suggerimenti e soluzioni');
+    await include.check();
+    await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+    await expect(firstExercise.locator('.worked-solution')).toHaveAttribute('open','');
+    const pdf = await page.pdf({ format:'A4', preferCSSPageSize:true });
+    assert.ok(pdf.length > 20000 && pdf.toString('ascii',0,4)==='%PDF');
+    await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+    await expect(firstExercise.locator('.worked-solution')).not.toHaveAttribute('open','');
+  }
   await firstSolution.click();
   await expect(page.locator('.exercise details[open]').first()).toBeVisible();
   await expect(page.locator('.katex math').first()).toBeAttached();
@@ -107,6 +132,9 @@ try {
   await route('#/esercizi');
   await page.getByRole('combobox',{name:'Avanzamento',exact:true}).selectOption('ripassati');
   await page.getByLabel('Soluzione illustrata').check();
+  await page.getByLabel('Con i miei tentativi').check();
+  await page.getByLabel('Controllo numerico').check();
+  await expect(page.getByRole('button',{name:/Esporta i miei tentativi/})).toBeEnabled();
   await expect(page.getByRole('link',{name:/Somma e confronto/i})).toBeVisible();
   await page.getByRole('link',{name:/Somma e confronto/i}).click();
   await expect(page.locator('.exercise').first().locator('.worked-solution')).not.toHaveAttribute('open','');
@@ -120,6 +148,49 @@ try {
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(page).toHaveURL(/#\/capitolo\/[^/]+\/.+/);
 
+  await page.getByRole('link',{name:'Formulario',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Formulario ragionato'})).toBeVisible();
+  await page.getByRole('searchbox',{name:'Cerca nel formulario'}).fill('∇');
+  await expect(page.getByRole('heading',{name:'Derivata direzionale'})).toBeVisible();
+  const card = page.locator('article.reference-card').filter({hasText:'Derivata direzionale'});
+  await expect(card.locator('math')).toBeAttached();
+  await card.getByRole('link').click();
+  await expect(page).toHaveURL(/capitolo\/superfici-gradiente\//);
+  await route('#/pratica?capitolo=diffusione-griglia');
+  await expect(page.getByText('64 esercizi',{exact:true})).toBeVisible();
+  await page.getByRole('link',{name:/Un passo di diffusione su cinque nodi/}).click();
+  await expect(page.getByRole('heading',{name:'Un passo di diffusione su cinque nodi'})).toBeVisible();
+  await page.getByRole('combobox',{name:'Variante',exact:true}).selectOption('2');
+  await page.getByText('Prova nel quaderno',{exact:true}).click();
+  await page.getByLabel('I miei passaggi').fill('Uso la riga precedente per i tre pesi.');
+  await page.getByPlaceholder('Numero o frazione').fill('6');
+  await page.getByRole('button',{name:'Controlla il risultato'}).click();
+  await expect(page.getByText(/Risultato corretto/)).toBeVisible();
+  await page.getByText('Mostra la soluzione',{exact:true}).click();
+  await expect(page.getByRole('img',{name:'Temperatura prima e dopo un passo'})).toBeVisible();
+  if(screenshots){
+    await page.getByText('Prova nel quaderno',{exact:true}).click();
+    await page.locator('.practice-plot').evaluate(el=>el.scrollIntoView({block:'center'}));
+    await page.screenshot({path:'preview/Serie-di-allenamento.png'});
+  }
+  await route('#/quaderno');
+  await expect(page.getByRole('link',{name:/Un passo di diffusione.*Variante 2/})).toBeVisible();
+  await route('#/scheda?capitolo=diffusione-griglia&seme=598&numero=4');
+  await expect(page.locator('.sheet-paper>section')).toHaveCount(4);
+  const originalCodes=await page.locator('.sheet-paper .practice-code').allTextContents();
+  assert.equal(new Set(originalCodes).size,4);
+  await page.getByLabel('Includi svolgimenti e verifiche').check();
+  await expect(page.getByRole('heading',{name:'Svolgimento',exact:true})).toHaveCount(4);
+  await page.getByRole('button',{name:'Estrai nuova scheda'}).click();
+  await expect.poll(()=>page.locator('.sheet-paper .practice-code').allTextContents()).not.toEqual(originalCodes);
+  await route('#/scheda?capitolo=diffusione-griglia&seme=598&numero=4');
+  await expect.poll(()=>page.locator('.sheet-paper .practice-code').allTextContents()).toEqual(originalCodes);
+  await page.keyboard.press('Control+k');
+  await page.getByRole('combobox',{name:/cerca argomenti/i}).fill('calore-profilo-nodi-02');
+  await page.getByLabel('Tipo di risultato').selectOption('Esercizio');
+  await expect(page.getByRole('listbox',{name:'Risultati'}).getByRole('option').first()).toContainText('Un passo di diffusione');
+  await page.getByRole('combobox',{name:/cerca argomenti/i}).press('Enter');
+  await expect(page).toHaveURL(/calore-profilo-nodi.2$/);
   await route('#/laboratorio/graph/asintoto');
   const formula = page.getByRole('textbox', { name: 'Formula della curva 1' });
   await expect(formula).toHaveValue('1/x');
@@ -155,6 +226,13 @@ try {
   }
   await expect(page.getByRole('textbox', { name: 'Formula della curva 1' })).toHaveValue('1/x+x');
 
+  await route('#/capitolo/numeri-proporzioni');
+  const stored = page.locator('.exercise').first();
+  await stored.getByText('Prova nel quaderno',{exact:true}).click();
+  await expect(stored.getByLabel('I miei passaggi')).toHaveValue('Denominatore comune 30, poi semplifico.');
+  await expect(stored.getByPlaceholder('Numero o frazione')).toHaveValue('1,3');
+  await route('#/quaderno');
+  await expect(page.getByRole('link',{name:/Un passo di diffusione.*Variante 2/})).toBeVisible();
   await route('#/laboratorio/graph/superficie');
   await expect(page.getByRole('heading', { name: 'Vista tridimensionale' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Curve di livello della prima superficie' })).toBeVisible();
@@ -170,6 +248,12 @@ try {
   await route('#/informazioni');
   await page.getByRole('button',{name:'Software · MIT'}).click();
   await expect(page.locator('.legal-text pre')).toContainText('2026 Daniele Gabrvoec');
+  await route('#/glossario?q=osservabilità');
+  await expect(page.getByRole('heading',{name:'Osservabilità',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Indice per termine'}).click();
+  await expect(page.locator('.keyword-index').getByRole('link',{name:'Raggiungibilità e osservabilità nello spazio di stato'})).toBeVisible();
+  await route('#/informazioni/audit-1.2');
+  await expect(page.locator('[data-article="audit-1.2"]')).toHaveAttribute('open','');
   await route('#/laboratorio/geometry/triangolo');
   await expect(page.getByRole('heading', { name: 'Costruisci' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Piano cartesiano' })).toBeVisible();
@@ -183,6 +267,29 @@ try {
   await expect(page.getByRole('heading', { name: 'Calcolo e dati' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Risultati' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Esporta JSON', exact: true }).first()).toBeEnabled();
+  await expect(page.getByRole('img',{name:/residui/i}).first()).toBeVisible();
+  await route('#/laboratorio/algorithms/cammini');
+  await page.getByRole('combobox',{name:'Algoritmo',exact:true}).selectOption('dijkstra');
+  await page.getByRole('button',{name:'Vai al risultato'}).click();
+  await expect(page.getByTestId('algorithms-path')).toContainText('A → C → B');
+  if (screenshots) await page.screenshot({path:'preview/Algoritmi-su-grafi.png'});
+  await route('#/laboratorio/ode/stabilita');
+  await expect(page.getByRole('img',{name:'Traiettorie numeriche in funzione del tempo'})).toBeVisible();
+  const methodTable=page.getByRole('table',{name:/Valori al tempo finale/});
+  await expect(methodTable.getByRole('row',{name:/Eulero/})).toContainText('25,6289');
+  await page.getByLabel('Numero di passi').fill('20');
+  await expect(methodTable.getByRole('row',{name:/Eulero/}).getByRole('cell').first()).toHaveText('0');
+  await route('#/laboratorio/cpu/accumulo');
+  const exec = page.getByRole('button',{name:'Esegui istruzione'});
+  await exec.click();
+  await expect(page.locator('.cpu-status')).toContainText('0x104');
+  await page.getByRole('button',{name:'Passo indietro'}).click();
+  await expect(page.locator('.cpu-status')).toContainText('0x100');
+  await page.getByRole('button',{name:'Esegui fino alla fine'}).click();
+  await expect(page.locator('.cpu-status')).toContainText('18 istruzioni eseguite');
+  await expect(page.getByRole('table',{name:/Memoria · parole/}).getByRole('row',{name:'12 9',exact:true})).toBeVisible();
+  const cpu = await exportedProject();
+  assert.equal(cpu.model.steps,18);
   await route('#/preferiti');
   await expect(page.getByRole('link', { name: /numeri, frazioni e proporzioni/i })).toBeVisible();
 

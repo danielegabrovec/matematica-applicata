@@ -36,14 +36,30 @@ Un sensore fornisce una misura $z$ e un modello una previsione $\widehat x^-$. N
 
 Un giunto passa da $0$ a $2$ rad in $4$ s con profilo cubico. Calcola posizione e velocità in $t=2$ s.
 
+#### Suggerimento
+
+Introduci il tempo normalizzato $s=t/T$. Nel derivare la posizione moltiplica la derivata rispetto a $s$ per $1/T$.
+
 #### Soluzione
 
 $s=1/2$ dà $3s^2-2s^3=1/2$, quindi $q=1$ rad. La derivata è $(2/4)(6s-6s^2)$ e nel punto vale $0{,}75$ rad/s. All'inizio e alla fine la stessa derivata vale zero.
+
+#### Verifica
+
+Integrando la velocità lungo tutto il moto, $\int_0^1 2(6s-6s^2)\,ds=2$ rad, uguale alla variazione totale imposta.
 
 ### Esercizio 2. Correggere una previsione
 
 La previsione di posizione è $10$ m con varianza $4$ m² e la misura è $13$ m con varianza $1$ m². Trova la stima aggiornata.
 
+#### Suggerimento
+
+Il guadagno pesa la differenza fra misura e previsione. Calcola con quale percentuale la misura entra nell'aggiornamento.
+
 #### Soluzione
 
 $K=4/(4+1)=0{,}8$. La differenza misura meno previsione è $3$ m, così la stima è $10+0{,}8\cdot3=12{,}4$ m. Il risultato è più vicino alla misura, che ha minore varianza.
+
+#### Verifica
+
+La media pesata per precisioni è $(10/4+13)/(1/4+1)=12{,}4$ m. Cade tra previsione e misura ed è più vicina a quest'ultima, che ha varianza minore.

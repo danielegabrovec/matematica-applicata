@@ -9,9 +9,16 @@ self.onmessage = async ({ data }) => {
       return MiniSearch.loadJSONAsync<SearchDocument>(await response.text(), searchOptions);
     });
     const search = await index;
-    const hits = search.search(data.query, {
+    const matches = search.search(data.query, {
       filter: (entry) => (!data.area || entry.area === data.area) && (!data.type || entry.type === data.type),
-    }).slice(0, 35);
+    });
+    const familyCounts = new Map<string,number>();
+    const hits = [];
+    for(const hit of matches) {
+      const m=/^#\/pratica\/([^/]+)\//.exec(String(hit.href));
+      if(m){const count=familyCounts.get(m[1])??0;if(count>=2) continue;familyCounts.set(m[1],count+1);}
+      hits.push(hit);if(hits.length===35) break;
+    }
     self.postMessage({ id: data.id, hits });
   } catch {
     index = undefined;

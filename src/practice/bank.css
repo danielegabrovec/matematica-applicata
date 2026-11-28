@@ -1,0 +1,313 @@
+.practice-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  margin-bottom: 1.4rem;
+  background: #f2f5ef;
+}
+.practice-tabs a {
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.45rem;
+  color: #34564c;
+  font-weight: 600;
+}
+.practice-tabs a[aria-current='page'] {
+  background: white;
+  color: #143d33;
+  box-shadow: 0 1px 4px #24473328;
+}
+.practice-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.8rem 1rem;
+  padding: 1.05rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+.practice-filters label,
+.variant-nav label {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--body);
+  font-weight: 600;
+}
+.practice-filters input,
+.practice-filters select,
+.variant-nav select {
+  width: 100%;
+  padding: 0.54rem 0.6rem;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #a8bcb3;
+  border-radius: 5px;
+  min-width: 0;
+}
+.practice-list-head,
+.chapter-practice-link,
+.variant-nav,
+.sheet-toolbar,
+.sheet-actions {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.practice-list-head,
+.sheet-toolbar {
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+.practice-list-head p,
+.chapter-practice-link p {
+  margin: 0;
+}
+.series-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.7rem;
+  margin: 0.8rem 0 1.5rem;
+}
+.series-list > a,
+.series-list > article {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  padding: 1rem 1.15rem;
+}
+.series-list > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.series-list a:hover {
+  border-color: #77a394;
+  color: #124e41;
+}
+.series-list small,
+.practice-kicker,
+.sheet-paper small {
+  color: #47695b;
+  font-weight: 600;
+}
+.series-list h2 {
+  margin: 0.25rem 0 0.35rem;
+  font: 600 1.25rem/1.25 var(--serif);
+}
+.series-list a span,
+.practice-code,
+.sheet-id {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.practice-reader {
+  max-width: 60rem;
+}
+.practice-reader > .page-title {
+  margin: 0.9rem 0;
+}
+.variant-nav {
+  justify-content: flex-start;
+  margin: 0.8rem 0 1rem;
+}
+.variant-nav label {
+  display: flex;
+  align-items: center;
+}
+.variant-nav .muted-link {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.practice-question,
+.sheet-paper {
+  padding: clamp(1rem, 3.2vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: white;
+}
+.practice-question h2 {
+  margin-top: 0;
+}
+.practice-question > details:not(.exercise-notebook) {
+  border-top: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+.practice-question .worked-solution {
+  background: #f3f7f2;
+  padding: 0.75rem 1rem !important;
+}
+.practice-question summary,
+.sheet-toolbar label {
+  font-weight: 600;
+}
+.practice-code {
+  overflow-wrap: anywhere;
+  margin: 0.6rem 0 0 !important;
+}
+.note-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.practice-plot {
+  max-width: 45rem;
+  margin: 1rem auto;
+  padding: 1rem;
+  border: 1px solid #cbdccf;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+.practice-plot > svg {
+  display: block;
+  width: 100%;
+}
+.practice-plot figcaption {
+  font-weight: 650;
+}
+.practice-plot svg text {
+  font:
+    12px system-ui,
+    sans-serif;
+  fill: #2c493e;
+}
+.practice-legend,
+.practice-legend span {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.practice-legend span {
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+.practice-legend i {
+  width: 1rem;
+  height: 0.22rem;
+}
+.plot-data {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+.sheet-actions {
+  align-self: end;
+}
+.sheet-paper {
+  max-width: 55rem;
+}
+.sheet-paper > section {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-paper h2 {
+  margin: 0.15rem 0 0.65rem;
+}
+.sheet-key {
+  padding: 1rem;
+  border-left: 3px solid #629e7d;
+  background: #f3f7f3;
+  margin-top: 0.6rem;
+}
+.chapter-practice-link {
+  padding: 1rem;
+  margin-top: 1.5rem;
+  border: 1px solid #bfd1c5;
+  border-radius: 0.6rem;
+  background: #edf3eb;
+}
+.chapter-practice-link > div {
+  flex: 1;
+  min-width: 12rem;
+}
+@media print {
+  .chapter-practice-link,
+  .worksheet .practice-tabs,
+  .worksheet .practice-filters,
+  .worksheet .sheet-open,
+  .worksheet .sheet-description,
+  .worksheet .sheet-toolbar,
+  .worksheet .plot-data {
+    display: none !important;
+  }
+  .worksheet,
+  .sheet-paper {
+    display: block !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0 !important;
+  }
+  .worksheet .page-title {
+    margin: 0 0 0.5em;
+  }
+  .sheet-paper h2,
+  .sheet-paper h3 {
+    break-after: avoid;
+  }
+  .sheet-paper section {
+    break-inside: auto;
+  }
+  .sheet-paper .practice-plot {
+    break-inside: avoid;
+  }
+  .sheet-id {
+    font-size: 9pt;
+  }
+  .sheet-key {
+    background: #fff;
+  }
+  .worksheet .sheet-paper {
+    font: 11pt/1.45 var(--serif);
+  }
+}
+
+.glossary-switch,
+.glossary-letters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+.glossary-letters button {
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: white;
+  min-width: 2rem;
+  min-height: 2rem;
+}
+.glossary button[aria-pressed='true'] {
+  background: #17574b;
+  color: white;
+}
+.keyword-index > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 3fr;
+  gap: 1rem;
+  padding: 0.7rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.keyword-index dt {
+  font-weight: 650;
+}
+.keyword-index dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+.keyword-index a {
+  color: #176451;
+  text-decoration: underline;
+}
+
+.study-guide-links {
+  display: flex;
+  gap: 0.5rem 1.5rem;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,110 @@
+.cpu-grid {
+  display: grid;
+  grid-template-columns: minmax(245px, 0.72fr) minmax(0, 1.3fr);
+  gap: 14px;
+  align-items: start;
+}
+.cpu-lab .field,
+.cpu-lab details,
+.cpu-lab .cpu-encoding {
+  margin-top: 12px;
+}
+.cpu-lab textarea,
+.cpu-lab code {
+  font:
+    14px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+}
+.cpu-lab .field + .button {
+  margin-top: 6px;
+}
+.cpu-status {
+  padding: 9px 12px;
+  background: #eff5ea;
+  color: #294c41;
+  border-left: 3px solid #39846e;
+}
+.cpu-flow,
+.cpu-bits,
+.cpu-values {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cpu-flow > div,
+.cpu-bits > span {
+  display: grid;
+  gap: 3px;
+  border: 1px solid #c8d9cc;
+  background: #fafcf7;
+  border-radius: 5px;
+  padding: 6px 9px;
+}
+.cpu-flow small,
+.cpu-bits small {
+  color: #4a665b;
+}
+.cpu-bits {
+  gap: 3px;
+}
+.cpu-bits > span {
+  padding: 4px 7px;
+}
+.cpu-bits > span:nth-child(even) {
+  background: #e9f4f0;
+}
+.cpu-encoding p {
+  margin: 4px 0 8px;
+}
+.cpu-lab .cpu-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  max-height: 330px;
+  overflow: auto;
+}
+.cpu-values caption {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 650;
+  color: #3b584c;
+}
+.cpu-values td,
+.cpu-values th {
+  padding: 4px 8px;
+  border-bottom: 1px solid #dde5dc;
+}
+.cpu-changed {
+  background: #e2f1dd;
+}
+.cpu-check {
+  display: block;
+  margin: 9px 0;
+  font-size: 14px;
+}
+.cpu-lab h3 {
+  margin-top: 16px;
+}
+.cpu-trace {
+  max-height: 280px;
+  overflow: auto;
+}
+.cpu-trace span {
+  display: block;
+  font-size: 13px;
+  color: #4a6359;
+}
+.cpu-trace li {
+  margin: 5px 0;
+}
+.cpu-lab details summary {
+  font-weight: 650;
+  color: #155c50;
+}
+@media (max-width: 990px) {
+  .cpu-grid {
+    grid-template-columns: 1fr;
+  }
+}

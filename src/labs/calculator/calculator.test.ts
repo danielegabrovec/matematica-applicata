@@ -84,6 +84,56 @@ describe('dati riproducibili', () => {
     expect(analysis.regression?.correlation).toBeCloseTo(1, 14)
   })
 
+  it('rifiuta righe irregolari e dialetti ambigui, conservando celle vuote esplicite e campi su più righe', () => {
+    expect(() => readTable('x,y\n1,2\n3')).toThrow('riga dati 2')
+    expect(() => readTable('x,y;z\n1,2;3\n4,5;6')).toThrow('più separatori')
+    expect(() => readTable('x,y')).toThrow('almeno una riga')
+    expect(() => readTable('')).toThrow('intestazioni')
+    expect(readTable('id,misura\n"nota,\ndoppia",1\n"virgolette ""qui""",2').rows).toEqual([
+      ['nota,\ndoppia', '1'], ['virgolette "qui"', '2'],
+    ])
+    expect(analyzeData('temperatura\n12,5\n""\n9,0', '')).toMatchObject({ count: 3, x: { n: 2, mean: 10.75 }, missingX: 1 })
+  })
+
+  it('usa tutte le celle per le distribuzioni e solo coppie complete per la regressione', () => {
+    const analysis = analyzeData('x;y\n1;2\n2;\n3;6\n4;errore\n;10\n5;10', 'x', 'y')
+    expect(analysis).toMatchObject({
+      x: { n: 5, mean: 3 }, y: { n: 4, mean: 7 },
+      missingX: 1, missingY: 1, nonNumericY: 1, paired: 3,
+      regression: { slope: 2, intercept: 0, rmse: 0 },
+    })
+    expect(analysis.binsX.map(bin => bin.count)).toEqual([1, 1, 1, 2])
+    expect(analysis.binsY.reduce((sum, bin) => sum + bin.count, 0)).toBe(4)
+    expect(analysis.regression?.series.map(point => point.row)).toEqual([1, 3, 6])
+  })
+
+  it('mantiene i punti con x costante, il modello orizzontale con y costante e le colonne utili con dati mancanti', () => {
+    const constantX = calculate('csv', { csv: 'x;y\n1;2\n1;3', columnX: 'x', columnY: 'y' })
+    expect(constantX.plot).toMatchObject({ points: [[1, 2], [1, 3]] })
+    expect(constantX.note).toContain('X è costante')
+    expect(constantX.plot).not.toHaveProperty('line')
+    const constantY = calculate('csv', { csv: 'x;y\n1;3\n2;3', columnX: 'x', columnY: 'y' })
+    expect(constantY.headline).toBe(0)
+    expect(constantY.note).toContain('Y è costante')
+    expect(constantY.additionalPlots).toContainEqual(expect.objectContaining({ zeroReference: true }))
+    expect(constantY.additionalPlots).toContainEqual(expect.objectContaining({ bins: [{ lower: 3, upper: 3, count: 2 }] }))
+    const gaps = calculate('csv', { csv: 'x;y\n;2\nmancante;4', columnX: 'x', columnY: 'y' })
+    expect(gaps).toMatchObject({ headline: 3, label: 'Media di y' })
+    expect(gaps.plot).toBeUndefined()
+    expect(gaps.additionalPlots).toHaveLength(1)
+    expect(calculate('csv', { csv: 'x\nassente', columnX: '', columnY: '' }).headline).toBe('Nessun valore numerico')
+  })
+
+  it('equilibra traslazioni grandi e scale molto piccole nella stima OLS', () => {
+    const near = analyzeData('x;y\n10000000000000000;1\n10000000000000002;4', 'x', 'y')
+    expect(near.regression?.slope).toBeCloseTo(1.5, 14)
+    expect(near.regression?.series.map(point => point.predicted)).toEqual([1, 4])
+    expect(near.x?.variance).toBeCloseTo(2, 14)
+    const tiny = analyzeData('x;y\n0;0\n1e-200;1\n2e-200;2', 'x', 'y')
+    expect(tiny.regression?.slope).toBe(1e200)
+    expect(tiny.regression?.rmse).toBe(0)
+  })
+
   it('ripete una simulazione e conserva il numero di prove', () => {
     const first = simulate('pi', 10_000, 42)
     expect(simulate('pi', 10_000, 42)).toEqual(first)

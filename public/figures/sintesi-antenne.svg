@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 634 389" role="img" aria-labelledby="title description">
+  <title id="title">Localizzazione con due antenne</title>
+  <desc id="description">Due cerchi centrati in (0,0) e (4,0), di raggio radice di 5, si intersecano in (2,1) e (2,-1). La retta verticale tratteggiata indica i punti equidistanti dai centri.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; fill: #263953; }
+    .tick { font-size: 14px; fill: #4e6180; }
+    .axis { font-size: 15px; font-weight: 600; }
+    .label { font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="634" height="389" rx="12" fill="#ffffff" />
+  <rect x="56.00" y="42.00" width="513.00" height="285.00" fill="#f9fbff" stroke="#dce5f1" stroke-width="1" />
+  <line x1="84.50" y1="327.00" x2="84.50" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="312.50" y1="327.00" x2="312.50" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="426.50" y1="327.00" x2="426.50" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="540.50" y1="327.00" x2="540.50" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="298.50" x2="569.00" y2="298.50" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="241.50" x2="569.00" y2="241.50" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="127.50" x2="569.00" y2="127.50" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="70.50" x2="569.00" y2="70.50" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="184.50" x2="569.00" y2="184.50" stroke="#8196b4" stroke-width="1.4" />
+  <line x1="198.50" y1="327.00" x2="198.50" y2="42.00" stroke="#8196b4" stroke-width="1.4" />
+  <ellipse cx="198.50" cy="184.50" rx="127.46" ry="127.46" fill="none" stroke="#2162d4" stroke-width="2.5" />
+  <ellipse cx="426.50" cy="184.50" rx="127.46" ry="127.46" fill="none" stroke="#128577" stroke-width="2.5" />
+  <line x1="312.50" y1="321.30" x2="312.50" y2="47.70" stroke="#ac4b17" stroke-width="1.5" stroke-dasharray="6 5" />
+  <circle cx="198.50" cy="184.50" r="4.2" fill="#2162d4" stroke="#ffffff" stroke-width="1.2" />
+  <text x="208.50" y="204.50" text-anchor="start" class="label">A</text>
+  <circle cx="426.50" cy="184.50" r="4.2" fill="#128577" stroke="#ffffff" stroke-width="1.2" />
+  <text x="436.50" y="204.50" text-anchor="start" class="label">B</text>
+  <circle cx="312.50" cy="127.50" r="4.2" fill="#ac4b17" stroke="#ffffff" stroke-width="1.2" />
+  <text x="322.50" y="119.50" text-anchor="start" class="label">P</text>
+  <circle cx="312.50" cy="241.50" r="4.2" fill="#ac4b17" stroke="#ffffff" stroke-width="1.2" />
+  <text x="322.50" y="260.50" text-anchor="start" class="label">Q</text>
+  <text x="84.50" y="351.00" text-anchor="middle" class="tick">−2</text>
+  <text x="198.50" y="351.00" text-anchor="middle" class="tick">0</text>
+  <text x="312.50" y="351.00" text-anchor="middle" class="tick">2</text>
+  <text x="426.50" y="351.00" text-anchor="middle" class="tick">4</text>
+  <text x="540.50" y="351.00" text-anchor="middle" class="tick">6</text>
+  <text x="47.00" y="303.50" text-anchor="end" class="tick">−2</text>
+  <text x="47.00" y="246.50" text-anchor="end" class="tick">−1</text>
+  <text x="47.00" y="132.50" text-anchor="end" class="tick">1</text>
+  <text x="47.00" y="75.50" text-anchor="end" class="tick">2</text>
+  <text x="569.00" y="374.00" text-anchor="end" class="axis">x</text>
+  <text x="56.00" y="27.00" text-anchor="start" class="axis">y</text>
+</svg>

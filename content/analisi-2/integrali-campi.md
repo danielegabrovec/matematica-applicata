@@ -34,14 +34,30 @@ La divergenza $\nabla\cdot F$ misura la tendenza a espandersi localmente. Il rot
 
 Calcola il volume sotto $z=1-x^2-y^2$ sul disco unitario.
 
+#### Suggerimento
+
+Le coordinate polari rendono la quota dipendente soltanto da $r$. Ricorda il fattore $r$ nell'area.
+
 #### Soluzione
 
 In polari il disco è dato da $0\le r\le1$, $0\le\theta\le2\pi$ e la quota è $1-r^2$. L'integrale è $2\pi\int_0^1(r-r^3)\,dr=2\pi(1/2-1/4)=\pi/2$. È positivo e minore del cilindro di base $\pi$ e altezza $1$.
+
+#### Verifica
+
+Taglia il solido a quota $z$ tra zero e uno. Il disco ha raggio $\sqrt{1-z}$ e area $\pi(1-z)$. L'integrale delle aree rispetto a $z$ dà ancora $\pi/2$.
 
 ### Esercizio 2. Circolazione su una circonferenza
 
 Calcola la circolazione di $F(x,y)=(-y,x)$ sulla circonferenza unitaria in verso antiorario.
 
+#### Suggerimento
+
+Parametrizza la circonferenza con l'angolo crescente da zero a $2\pi$. Confronta il campo e il vettore tangente.
+
 #### Soluzione
 
 Usiamo $r(t)=(\cos t,\sin t)$ per $0\le t\le2\pi$. Abbiamo $F(r(t))=(-\sin t,\cos t)=r'(t)$, dunque l'integrando è $\sin^2t+\cos^2t=1$. La circolazione vale $2\pi$. Anche Green dà lo stesso valore perché $\partial_xF_y-\partial_yF_x=2$ e il disco ha area $\pi$.
+
+#### Verifica
+
+Lungo il cerchio unitario, $F$ vale ovunque il versore tangente nel verso antiorario. La circolazione coincide quindi con la lunghezza del cerchio. Nel verso orario cambierebbe segno, diventando $-2\pi$.

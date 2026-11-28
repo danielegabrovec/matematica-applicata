@@ -32,14 +32,30 @@ Per ogni matrice reale, anche rettangolare, $A=U\Sigma V^\top$. Le colonne di $V
 
 Per $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ trova autovalori e calcola $A^3(1,0)$.
 
+#### Suggerimento
+
+Prova a moltiplicare $(1,1)$ e $(1,-1)$ per la matrice. Poi esprimi $(1,0)$ con quei due vettori.
+
 #### Soluzione
 
 La direzione $(1,1)$ è moltiplicata per $3$, la direzione $(1,-1)$ per $1$. Sono indipendenti, perciò esauriscono uno spazio bidimensionale. Scriviamo $(1,0)=\frac12(1,1)+\frac12(1,-1)$. Dopo tre applicazioni i coefficienti diventano $27/2$ e $1/2$, quindi $A^3(1,0)=(14,13)$.
+
+#### Verifica
+
+Applicando direttamente $A$ tre volte a $(1,0)$ otteniamo $(2,1)$, poi $(5,4)$ e infine $(14,13)$. Il risultato coincide con quello della scomposizione negli autospazi.
 
 ### Esercizio 2. Direzioni perse
 
 Calcola i valori singolari di $A=\begin{pmatrix}3&0\\0&0\\0&0\end{pmatrix}$ e interpreta il risultato.
 
+#### Suggerimento
+
+Prima calcola $A^\top A$. Poi guarda cosa succede alle due direzioni degli assi.
+
 #### Soluzione
 
 $A^\top A=\operatorname{diag}(9,0)$, i cui autovalori sono $9$ e $0$. I valori singolari sono $3$ e $0$. Una componente in direzione del primo asse viene allungata di tre volte e portata sul primo asse di uscita. Una componente sul secondo asse viene annullata, quindi il rango è uno.
+
+#### Verifica
+
+Per un vettore unitario $(x,y)$, la norma in uscita è $3|x|$. Il massimo è tre lungo il primo asse e il minimo è zero lungo il secondo, proprio le due scale singolari.

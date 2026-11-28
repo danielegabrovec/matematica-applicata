@@ -59,22 +59,46 @@ Un campione di $16$ esecuzioni ha tempo medio $53$ ms e deviazione standard $8$ 
 
 Dieci misure indipendenti e normali hanno $\overline x=21$, $s=3$. Usa il quantile t $2{,}262$ per costruire l’intervallo al $95\%$ e verifica se $18$ è compatibile al medesimo livello.
 
+#### Suggerimento
+
+Dividi $s$ per la radice di $n$ prima di moltiplicarlo per il quantile. Centra l'intervallo sulla media osservata.
+
 #### Soluzione
 
 $s/\sqrt n=3/\sqrt{10}\approx0{,}9487$. Il margine è $2{,}262\cdot0{,}9487\approx2{,}146$. L’intervallo è circa $[18{,}854;\,23{,}146]$. Il valore $18$ è esterno e il test bilaterale rifiuta $\mu=18$ al $5\%$. Per verifica, la statistica è $3/0{,}9487\approx3{,}162$, maggiore del quantile.
+
+#### Verifica
+
+Il valore nullo $18$ è più lontano di $2{,}262$ errori standard dalla media: il rapporto è circa $3{,}16$. La decisione coincide con quella ricavata dagli estremi.
 
 ### Esercizio 2. Nessun evento osservato
 
 In $20$ prove binomiali si osservano zero eventi. Trova l’estremo superiore di Wilson al $95\%$ usando $z=1{,}96$.
 
+#### Suggerimento
+
+Sostituisci $\widehat p=0$ nel centro e nel raggio di Wilson. Confronta le due quantità prima di sommarle.
+
 #### Soluzione
 
 Con $\widehat p=0$ la formula dà $c=r=z^2/(2(n+z^2))$. L’estremo inferiore vale zero e quello superiore è $z^2/(n+z^2)=3{,}8416/23{,}8416\approx0{,}1611$. Una proporzione positiva resta compatibile con un campione così piccolo.
+
+#### Verifica
+
+L'estremo superiore risolve $n p/(1-p)=z^2$. Sostituendo $p=z^2/(n+z^2)$, numeratore e denominatore si semplificano esattamente.
 
 ### Esercizio 3. Confrontare due tassi sperimentali
 
 Due gruppi indipendenti da $100$ unità danno $58$ e $40$ successi. Sotto l’ipotesi di proporzioni uguali usa la proporzione aggregata per ricavare lo z-score bilaterale e confrontalo con $1{,}96$.
 
+#### Suggerimento
+
+Stima una sola proporzione dai due gruppi uniti. La varianza della differenza usa la somma delle due inverse delle numerosità.
+
 #### Soluzione
 
 La proporzione aggregata è $(58+40)/200=0{,}49$. L’errore standard nullo è $\sqrt{0{,}49\cdot0{,}51(1/100+1/100)}\approx0{,}07070$. La differenza è $0{,}18$, quindi $z\approx2{,}546$ e supera $1{,}96$. Le frequenze attese di successi e insuccessi sono almeno $49$ per gruppo e rendono plausibile l’approssimazione normale. La dimensione osservata dell’effetto è di 18 punti percentuali.
+
+#### Verifica
+
+Il divario nullo critico in unità originali è circa $1{,}96\cdot0{,}07070=0{,}139$. Il divario osservato di $0{,}18$ lo supera.

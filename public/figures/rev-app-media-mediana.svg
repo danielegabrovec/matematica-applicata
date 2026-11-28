@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-labelledby="titolo descrizione">
+  <title id="titolo">Il valore estremo sposta la media</title>
+  <desc id="descrizione">La mediana resta 3 quando 18 diventa 8, mentre la media scende da 6 a 4.</desc>
+  <rect x="0" y="0" width="820" height="350" fill="#eef4fc" rx="20" stroke="none"/>
+  <rect x="14" y="14" width="792" height="322" fill="#fff" rx="15" stroke="#dbe8f3"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="42" y="52" fill="#143250" font-size="24" font-weight="740" text-anchor="start">Il valore estremo sposta la media</text>
+    <text x="151" y="88" fill="#147b6c" font-size="16" font-weight="700" text-anchor="start">Mediana 3</text>
+    <path d="M209 96L209 258" fill="none" stroke="#147b6c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5" />
+    <text x="44" y="151" fill="#567187" font-size="16" font-weight="670" text-anchor="start">Prima</text>
+    <path d="M147 145L705 145" fill="none" stroke="#dce8f2" stroke-width="2" stroke-linecap="round"  />
+    <circle cx="178" cy="137" r="6" fill="#2052ba" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="209" cy="137" r="6" fill="#2052ba" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="209" cy="123" r="6" fill="#2052ba" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="240" cy="137" r="6" fill="#2052ba" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="674" cy="137" r="6" fill="#b34822" stroke="#fff" stroke-width="1.4"/>
+    <path d="M302 149L302 168" fill="none" stroke="#b34822" stroke-width="2.2" stroke-linecap="round"  />
+    <text x="312" y="175" fill="#b34822" font-size="15" font-weight="700" text-anchor="start">Media 6</text>
+    <text x="44" y="243" fill="#567187" font-size="16" font-weight="670" text-anchor="start">Dopo</text>
+    <path d="M147 237L705 237" fill="none" stroke="#dce8f2" stroke-width="2" stroke-linecap="round"  />
+    <circle cx="178" cy="229" r="6" fill="#2052ba" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="209" cy="229" r="6" fill="#2052ba" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="209" cy="215" r="6" fill="#2052ba" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="240" cy="229" r="6" fill="#2052ba" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="364" cy="229" r="6" fill="#b34822" stroke="#fff" stroke-width="1.4"/>
+    <path d="M240 241L240 260" fill="none" stroke="#b34822" stroke-width="2.2" stroke-linecap="round"  />
+    <text x="250" y="267" fill="#b34822" font-size="15" font-weight="700" text-anchor="start">Media 4</text>
+    <text x="178" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">2</text>
+    <text x="209" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">3</text>
+    <text x="240" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">4</text>
+    <text x="302" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">6</text>
+    <text x="364" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">8</text>
+    <text x="426" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">10</text>
+    <text x="488" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">12</text>
+    <text x="550" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">14</text>
+    <text x="612" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">16</text>
+    <text x="674" y="296" fill="#567187" font-size="14" font-weight="560" text-anchor="middle">18</text>
+    <text x="735" y="297" fill="#567187" font-size="14" font-weight="630" text-anchor="end">valore</text>
+  </g>
+</svg>

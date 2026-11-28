@@ -47,30 +47,62 @@ Se $0<a<1$, l'esponenziale è decrescente e invertire una disequazione cambia il
 
 Risolvi $\ln(x-1)+\ln(x+1)=\ln 8$.
 
+#### Suggerimento
+
+Richiedi che ciascun argomento sia positivo prima di applicare la regola del prodotto.
+
 #### Soluzione
 
 Entrambi gli argomenti devono essere positivi, quindi $x>1$. Sul dominio, il membro sinistro è $\ln((x-1)(x+1))$. L'iniettività del logaritmo dà $x^2-1=8$, da cui $x=\pm3$. Il dominio lascia $x=3$. In effetti $2\cdot4=8$.
+
+#### Verifica
+
+A $x=3$ gli argomenti sono $2$ e $4$ e il prodotto vale $8$. Il prodotto sarebbe positivo anche a $x=-3$, ma ognuno dei due logaritmi iniziali avrebbe argomento negativo.
 
 ### Esercizio 2. Periodo e primo massimo
 
 Trova il periodo e il primo istante $t\ge0$ di massimo di $h(t)=2\sin(\pi t/3)+1$.
 
+#### Suggerimento
+
+Trova quanto deve cambiare $t$ per far avanzare l'argomento di un giro. Poi imponi al seno il suo valore massimo.
+
 #### Soluzione
 
 Il periodo vale $2\pi/(\pi/3)=6$. Il massimo è $3$ quando l'argomento della sinusoide è $\pi/2$ a meno di un multiplo di $2\pi$. Il primo istante non negativo è la soluzione di $\pi t/3=\pi/2$, cioè $t=3/2$.
+
+#### Verifica
+
+Dopo sei unità l'argomento aumenta di $2\pi$. A $t=3$ il grafico è sulla linea centrale, come in zero, ma ha appena iniziato a scendere anziché salire. Ritrovare una quota non basta per avere un periodo.
 
 ### Esercizio 3. Angoli con lo stesso seno
 
 Risolvi $\sin x=1/2$ per $0\le x<2\pi$.
 
+#### Suggerimento
+
+Traccia una retta orizzontale alla quota $1/2$ sul cerchio unitario. Cerca i due lati del punto più alto.
+
 #### Soluzione
 
 L'ordinata $1/2$ sul cerchio unitario si raggiunge nel primo quadrante all'angolo $\pi/6$ e per simmetria nel secondo a $5\pi/6$. Nei quadranti inferiori il seno è non positivo, quindi le due soluzioni esauriscono l'intervallo richiesto.
+
+#### Verifica
+
+Entrambi gli angoli hanno ordinata $1/2$. Le loro ascisse sono $\sqrt3/2$ e $-\sqrt3/2$, quindi i punti sono distinti e sono le uniche intersezioni della retta con la circonferenza.
 
 ### Esercizio 4. Leggere ampiezza, fase e massimo
 
 Per $g(x)=-3\cos(2(x-\pi/6))+1$, trova ampiezza, periodo, linea centrale e primo massimo per $x\ge0$.
 
+#### Suggerimento
+
+Il coefficiente del coseno è negativo. Cerca quando il coseno raggiunge il proprio minimo.
+
 #### Soluzione
 
 Il fattore $-3$ riflette il coseno e ne dà ampiezza $3$. La linea centrale è $1$ e il periodo è $2\pi/2=\pi$. La funzione raggiunge $4$ quando il coseno vale $-1$, cioè quando $2(x-\pi/6)=\pi+2k\pi$ con $k$ intero. Ne segue $x=2\pi/3+k\pi$. Il primo valore non negativo è $2\pi/3$.
+
+#### Verifica
+
+In $x=\pi/6$ l'argomento è zero e la quota è $-2$. Mezzo periodo più avanti, in $x=2\pi/3$, la quota vale $4$. Il massimo precedente è in $2\pi/3-\pi=-\pi/3$, fuori dal dominio richiesto.

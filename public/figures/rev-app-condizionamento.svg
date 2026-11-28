@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-labelledby="titolo descrizione">
+  <title id="titolo">Lo stesso residuo, due amplificazioni</title>
+  <desc id="descrizione">Le rette in scala logaritmica rappresentano errore uguale al residuo e errore mille volte il residuo.</desc>
+  <rect x="0" y="0" width="820" height="350" rx="21" fill="#edf4fc" stroke="none"/>
+  <rect x="14" y="14" width="792" height="322" rx="14" fill="#fff" stroke="#dde8f4"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="44" y="53" fill="#16334e" font-size="24" font-weight="730" text-anchor="start">Lo stesso residuo, due amplificazioni</text>
+    <path d="M47.00 80.00 L71.00 80.00" stroke="#2056c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="81" y="85" fill="#526d83" font-size="14" font-weight="650" text-anchor="start">Direzione con fattore 1</text>
+    <path d="M288.00 80.00 L312.00 80.00" stroke="#b14924" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 4"/><text x="322" y="85" fill="#526d83" font-size="14" font-weight="650" text-anchor="start">Direzione con fattore 1000</text>
+    <path d="M118.00 266.00 L722.00 266.00" stroke="#738da7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="102" y="270" fill="#526d83" font-size="13" font-weight="600" text-anchor="end">10⁻⁸</text>
+    <path d="M118.00 243.50 L722.00 243.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="102" y="247.5" fill="#526d83" font-size="13" font-weight="600" text-anchor="end">10⁻⁷</text>
+    <path d="M118.00 221.00 L722.00 221.00" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="102" y="225" fill="#526d83" font-size="13" font-weight="600" text-anchor="end">10⁻⁶</text>
+    <path d="M118.00 198.50 L722.00 198.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="102" y="202.5" fill="#526d83" font-size="13" font-weight="600" text-anchor="end">10⁻⁵</text>
+    <path d="M118.00 176.00 L722.00 176.00" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="102" y="180" fill="#526d83" font-size="13" font-weight="600" text-anchor="end">10⁻⁴</text>
+    <path d="M118.00 153.50 L722.00 153.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="102" y="157.5" fill="#526d83" font-size="13" font-weight="600" text-anchor="end">10⁻³</text>
+    <path d="M118.00 131.00 L722.00 131.00" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="102" y="135" fill="#526d83" font-size="13" font-weight="600" text-anchor="end">10⁻²</text>
+    <path d="M118.00 108.50 L722.00 108.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="102" y="112.5" fill="#526d83" font-size="13" font-weight="600" text-anchor="end">10⁻¹</text>
+    <path d="M118.00 266.00 L118.00 108.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="118" y="290" fill="#526d83" font-size="13" font-weight="650" text-anchor="middle">10⁻⁸</text>
+    <path d="M269.00 266.00 L269.00 108.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="269" y="290" fill="#526d83" font-size="13" font-weight="650" text-anchor="middle">10⁻⁷</text>
+    <path d="M420.00 266.00 L420.00 108.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="420" y="290" fill="#526d83" font-size="13" font-weight="650" text-anchor="middle">10⁻⁶</text>
+    <path d="M571.00 266.00 L571.00 108.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="571" y="290" fill="#526d83" font-size="13" font-weight="650" text-anchor="middle">10⁻⁵</text>
+    <path d="M722.00 266.00 L722.00 108.50" stroke="#dde8f4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="722" y="290" fill="#526d83" font-size="13" font-weight="650" text-anchor="middle">10⁻⁴</text>
+    <path d="M118.00 108.50 L118.00 266.00" stroke="#738da7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M118.00 266.00 L722.00 266.00" stroke="#738da7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M118.00 266.00 L722.00 176.00" stroke="#2056c0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M118.00 198.50 L722.00 108.50" stroke="#b14924" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 4"/>
+    <circle cx="571" cy="198.5" r="5" fill="#2056c0" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="571" cy="131" r="5" fill="#b14924" stroke="#fff" stroke-width="1.4"/>
+    <path d="M571.00 198.50 L571.00 131.00" stroke="#738da7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+    <text x="584" y="169.75" fill="#16334e" font-size="14" font-weight="680" text-anchor="start">scarto × 1000</text>
+    <text x="417" y="316" fill="#526d83" font-size="15" font-weight="640" text-anchor="middle">Norma del residuo</text>
+    <text x="118" y="102" fill="#526d83" font-size="14" font-weight="650" text-anchor="start">Norma dell’errore</text>
+  </g>
+</svg>

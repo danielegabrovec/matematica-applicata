@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-labelledby="titolo descrizione">
+  <title id="titolo">Due passi tra normale e degradato</title>
+  <desc id="descrizione">I due stati hanno autoanelli di probabilità 0,8 e 0,7. Le transizioni N verso D e D verso N valgono 0,2 e 0,3.</desc>
+  <rect x="0" y="0" width="820" height="350" fill="#eef4fc" rx="20" stroke="none"/>
+  <rect x="14" y="14" width="792" height="322" fill="#fff" rx="15" stroke="#dbe8f3"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="42" y="52" fill="#143250" font-size="24" font-weight="740" text-anchor="start">Due passi tra normale e degradato</text>
+    <defs><marker id="arco" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#2052ba"/></marker><marker id="resta" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#147b6c"/></marker></defs>
+    <path d="M275 147 C350 89 468 89 542 147" fill="none" stroke="#2052ba" stroke-width="3" stroke-linecap="round"  marker-end="url(#arco)"/>
+    <path d="M546 177 C467 234 355 234 278 177" fill="none" stroke="#2052ba" stroke-width="3" stroke-linecap="round"  marker-end="url(#arco)"/>
+    <path d="M200 141 C139 77 120 195 195 177" fill="none" stroke="#147b6c" stroke-width="2.7" stroke-linecap="round"  marker-end="url(#resta)"/>
+    <path d="M620 139 C683 76 701 194 623 178" fill="none" stroke="#147b6c" stroke-width="2.7" stroke-linecap="round"  marker-end="url(#resta)"/>
+    <circle cx="236" cy="159" r="42" fill="#e4f0fb" stroke="#a9c7e7" stroke-width="2"/>
+    <circle cx="584" cy="159" r="42" fill="#e1f2ee" stroke="#a4d2c5" stroke-width="2"/>
+    <text x="236" y="167" fill="#2052ba" font-size="26" font-weight="760" text-anchor="middle">N</text>
+    <text x="584" y="167" fill="#147b6c" font-size="26" font-weight="760" text-anchor="middle">D</text>
+    <text x="410" y="105" fill="#2052ba" font-size="18" font-weight="700" text-anchor="middle">0,2</text>
+    <text x="410" y="229" fill="#2052ba" font-size="18" font-weight="700" text-anchor="middle">0,3</text>
+    <text x="132" y="133" fill="#147b6c" font-size="17" font-weight="690" text-anchor="end">0,8</text>
+    <text x="690" y="133" fill="#147b6c" font-size="17" font-weight="690" text-anchor="start">0,7</text>
+    <text x="236" y="226" fill="#567187" font-size="16" font-weight="620" text-anchor="middle">Normale</text>
+    <text x="584" y="226" fill="#567187" font-size="16" font-weight="620" text-anchor="middle">Degradato</text>
+    <rect x="87" y="265" width="646" height="43" fill="#edf4fc" rx="9" stroke="none"/>
+    <text x="410" y="293" fill="#143250" font-size="16" font-weight="670" text-anchor="middle">Da D, al secondo passo 0,3 × 0,2 + 0,7 × 0,7 = 0,55</text>
+  </g>
+</svg>

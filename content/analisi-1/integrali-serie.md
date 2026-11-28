@@ -38,22 +38,48 @@ Per un integrale su $[1,\infty)$ si studia $\lim_{b\to\infty}\int_1^b f(x)\,dx$.
 
 Calcola $\int_{-1}^2 x\,dx$ e l'area fra $y=x$ e l'asse sullo stesso intervallo.
 
+#### Suggerimento
+
+Fai due disegni mentali. L'area sopra l'asse ha segno positivo nell'integrale, quella sotto entra col segno opposto.
+
 #### Soluzione
 
 Una primitiva è $x^2/2$, perciò l'integrale vale $2-1/2=3/2$. Per l'area spezziamo in zero. La parte a sinistra è un triangolo di area $1/2$, quella a destra ha area $2$. Il totale è $5/2$.
+
+#### Verifica
+
+Su $[-1,1]$ le due parti si cancellano nell'integrale perché $x$ è dispari. Rimane il trapezio su $[1,2]$ di area $(1+2)/2=3/2$. Per l'area geometrica si riaggiungono le due metà unitarie, di area complessiva uno.
+
+![A sinistra dello zero il triangolo da mezzo ha segno negativo. A destra il triangolo da due ha segno positivo.](/figures/rev-fond-aree-con-segno.svg)
 
 ### Esercizio 2. Coda di una serie
 
 Calcola $\sum_{n=3}^\infty 2^{-n}$.
 
+#### Suggerimento
+
+Scrivi i primi tre termini a partire da $n=3$. Da quale termine e con quale fattore comincia questa coda?
+
 #### Soluzione
 
 Il primo termine è $1/8$ e ogni termine successivo si ottiene moltiplicando per $1/2$. La formula geometrica vale perché $|1/2|<1$. La somma è $(1/8)/(1-1/2)=1/4$.
+
+#### Verifica
+
+Chiamando $S$ la coda convergente, $S/2$ è la stessa coda privata del primo termine. Perciò $S-S/2=1/8$, che dà $S=1/4$.
 
 ### Esercizio 3. Integrale su un intervallo illimitato
 
 Determina se $\int_1^\infty x^{-2}\,dx$ converge.
 
+#### Suggerimento
+
+Conserva l'estremo superiore finito fino a dopo aver calcolato la primitiva.
+
 #### Soluzione
 
 Per $b>1$ l'integrale parziale è $[-1/x]_1^b=1-1/b$. Al crescere di $b$, il limite è $1$, quindi l'integrale improprio converge.
+
+#### Verifica
+
+La sostituzione $u=1/x$ dà $x^{-2}\,dx=-du$. Fra $x=1$ e $x=b$ l'integrale diventa $\int_{1/b}^1 du$. Il limite quando $b$ cresce è la lunghezza dell'intervallo da zero a uno.

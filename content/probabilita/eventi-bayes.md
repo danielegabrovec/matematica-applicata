@@ -38,16 +38,32 @@ Un controllo segnala il $90\%$ dei difetti e il $5\%$ dei pezzi buoni. Se l'1% d
 
 Due dadi equi mostrano una somma $7$. Qual è la probabilità che il primo mostri $1$?
 
+#### Suggerimento
+
+Dopo aver saputo la somma, elenca solo le coppie ordinate compatibili. Scambiare i due dadi cambia la coppia.
+
 #### Soluzione
 
 Condizionando sulla somma $7$ restano sei coppie ordinate equiprobabili, da $(1,6)$ a $(6,1)$. Solo la prima ha primo valore $1$. La probabilità condizionata vale $1/6$.
 
+#### Verifica
+
+Fra le $36$ coppie originarie, sei hanno somma sette e una soddisfa anche la condizione sul primo dado. Il rapporto è $(1/36)/(6/36)=1/6$.
+
 ### Esercizio 2. Guasto segnalato
 
 Una macchina si guasta con probabilità $0{,}1$. Il sensore segnala con probabilità $0{,}8$ se c'è un guasto e $0{,}2$ altrimenti. Trova la probabilità di guasto dopo una segnalazione.
+
+#### Suggerimento
+
+Conta le segnalazioni attese tra macchine guaste e funzionanti. Usa entrambe per ricavare il totale osservato.
 
 #### Soluzione
 
 La probabilità di segnalazione con guasto è $0{,}1\cdot0{,}8=0{,}08$. Quella di segnalazione con macchina funzionante è $0{,}9\cdot0{,}2=0{,}18$. Dunque $P(\text{guasto}\mid\text{segnale})=0{,}08/(0{,}08+0{,}18)=4/13$, circa il $30{,}8\%$.
 
 ![Modello delle frequenze attese su cento macchine. Il rettangolo di ogni macchina contribuisce a una sola categoria.](/figures/lettura-bayes.svg)
+
+#### Verifica
+
+Su $100$ unità il modello dà circa $8$ veri allarmi e $18$ falsi allarmi. Fra i $26$ allarmi, $8/26$ provengono da unità guaste.

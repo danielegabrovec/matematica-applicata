@@ -39,13 +39,25 @@ Nel confronto fra due preventivi considera un costo fisso e un costo per unità 
 
 Risolvi $(k-1)x=k^2-1$ per ogni $k$ reale.
 
+#### Suggerimento
+
+Prima di dividere, controlla quando $k-1$ può essere zero. Puoi raccogliere lo stesso fattore anche dal membro destro.
+
 #### Soluzione
 
 Per $k\ne1$ possiamo dividere per $k-1$. Il lato destro si fattorizza in $(k-1)(k+1)$ e l'unica soluzione è $x=k+1$. Per $k=1$ entrambi i membri sono zero qualunque sia $x$. Il sistema ammette allora tutti i reali.
 
+#### Verifica
+
+La differenza fra i due membri si riscrive $(k-1)(x-k-1)$. Il prodotto si annulla per ogni $x$ quando il primo fattore è zero. Altrimenti deve annullarsi il secondo.
+
 ### Esercizio 2. Due punti alla stessa distanza
 
 Risolvi $|x-2|=3$ e poi $|x-2|\le3$.
+
+#### Suggerimento
+
+Pensa alla distanza dal punto $2$. L'equazione chiede i due punti di confine e la disequazione chiede anche quelli fra loro.
 
 #### Soluzione
 
@@ -53,10 +65,22 @@ L'equazione richiede $x-2=3$ oppure $x-2=-3$, quindi $x=5$ oppure $x=-1$. Nella 
 
 ![La V di y uguale valore assoluto di x meno due incontra la retta orizzontale y uguale tre in x uguale meno uno e cinque.](/figures/fond-equazioni-parametriche.svg)
 
+#### Verifica
+
+Elevando al quadrato la disequazione, con entrambi i membri non negativi, troviamo $(x-2)^2\le9$ e quindi $(x+1)(x-5)\le0$. Il prodotto è non positivo proprio in $[-1,5]$.
+
 ### Esercizio 3. Dipendenza quadratica con un caso lineare
 
 Quante radici reali ha $kx^2-2x+1=0$ al variare di $k$?
 
+#### Suggerimento
+
+Separa il parametro che elimina il termine quadratico. Nei casi restanti usa il discriminante oppure completa il quadrato.
+
 #### Soluzione
 
 Per $k=0$ resta $-2x+1=0$, con unica soluzione $1/2$. Per $k\ne0$, $\Delta=4-4k$. Per $k<1$ con $k\ne0$ è positivo e si ottengono due radici distinte. Per $k=1$ è zero e l'equazione è $(x-1)^2=0$, quindi c'è una radice doppia. Per $k>1$ il discriminante è negativo e non ci sono radici reali.
+
+#### Verifica
+
+Per $k\ne0$, moltiplicando per $k$ l'equazione diventa $(kx-1)^2=1-k$. Il lato destro è positivo, nullo o negativo negli stessi tre casi indicati. A $k=0$ si torna all'equazione lineare originaria.

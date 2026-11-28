@@ -34,14 +34,30 @@ Una riga ridotta $[0\;\cdots\;0\mid c]$ con $c\ne0$ esprime una contraddizione. 
 
 Studia $x+y=2$, $2x+ky=4$ per $k\in\mathbb R$.
 
+#### Suggerimento
+
+Elimina $x$ dalla seconda riga. Quale valore del parametro fa sparire anche il secondo pivot?
+
 #### Soluzione
 
 Sottrarre due volte la prima riga dà $(k-2)y=0$. Se $k\ne2$, abbiamo $y=0$ e $x=2$. Se $k=2$, la seconda equazione è dipendente e tutte le coppie $(2-t,t)$ soddisfano entrambe le equazioni.
+
+#### Verifica
+
+Il determinante della matrice dei coefficienti è $k-2$, quindi la soluzione è unica quando $k\ne2$. Per $k=2$, sostituendo $t=0$ e $t=1$ nella famiglia si ottengono due soluzioni distinte, e l'eliminazione mostra che tutti i reali sono ammessi come parametro.
 
 ### Esercizio 2. Una colonna fuori dallo spazio
 
 Il vettore $(2,5)$ è combinazione delle colonne $(1,2)$ e $(2,4)$?
 
+#### Suggerimento
+
+Osserva se le due colonne generano una retta oppure l'intero piano. Quale equazione devono soddisfare i risultati?
+
 #### Soluzione
 
 La seconda colonna è il doppio della prima. Ogni combinazione è quindi $(s,2s)$ per qualche $s$. Imponendo $s=2$ la seconda componente sarebbe $4$, dunque $(2,5)$ è fuori dallo spazio delle colonne. L'eliminazione produrrebbe una riga contraddittoria.
+
+#### Verifica
+
+Il vettore $w=(-2,1)$ è ortogonale a entrambe le colonne, quindi ha prodotto scalare nullo con ogni loro combinazione. Con $(2,5)$ il prodotto è $1$, perciò il vettore è fuori dallo spazio generato.

@@ -36,13 +36,25 @@ Un integrale di volume somma aree di sezione. Se una figura sotto $y=f(x)\ge0$ r
 
 Calcola $\int_2^3 (x^2-1)^{-1}\,dx$.
 
+#### Suggerimento
+
+Fattorizza il denominatore e usa due frazioni con denominatori lineari. Controlla gli argomenti dei logaritmi sugli estremi dati.
+
 #### Soluzione
 
 Usiamo la scomposizione precedente. Su $[2,3]$ entrambi i fattori del denominatore sono positivi. Una primitiva è $\frac12\ln((x-1)/(x+1))$. A tre il rapporto vale $1/2$, a due $1/3$. La differenza è $\frac12\ln(3/2)$, positiva come l'integrando.
 
+#### Verifica
+
+L'integrando è positivo e decrescente su un intervallo di lunghezza uno. Il valore deve stare fra $1/8$ e $1/3$. Il risultato $\frac12\ln(3/2)\approx0{,}203$ rispetta entrambe le stime.
+
 ### Esercizio 2. Generare un volume con dischi
 
 Ruota attorno all'asse $x$ la regione sotto $y=\sqrt x$ fra $x=0$ e $x=4$. Calcola il volume.
+
+#### Suggerimento
+
+Ogni fetta perpendicolare all'asse ha area $\pi$ per il quadrato del raggio. Il raggio qui è la quota della curva.
 
 #### Soluzione
 
@@ -50,10 +62,22 @@ La sezione in posizione $x$ ha area $\pi(\sqrt x)^2=\pi x$. Integrando, $V=\pi[x
 
 ![Il profilo superiore e quello inferiore delimitano il solido di rotazione. Dischi trasversali mostrano il raggio radice di x e l'area pi greco per x.](/figures/fond-tecniche-integrali.svg)
 
+#### Verifica
+
+Tagliando invece per quote $y$ da zero a due, ogni guscio cilindrico ha raggio $y$ e lunghezza $4-y^2$. L'integrale $2\pi\int_0^2 y(4-y^2)\,dy$ dà ancora $8\pi$.
+
 ### Esercizio 3. Singolarità all'estremo
 
 Determina se $\int_0^1 x^{-1/2}\,dx$ converge e calcolalo.
 
+#### Suggerimento
+
+Sostituisci lo zero con un estremo positivo temporaneo. Studia il limite dell'integrale quando l'estremo torna a zero.
+
 #### Soluzione
 
 La funzione è illimitata vicino a zero. Per $\varepsilon>0$ l'integrale da $\varepsilon$ a uno vale $[2\sqrt x]_\varepsilon^1=2-2\sqrt\varepsilon$. Inviando $\varepsilon$ a zero da destra otteniamo il limite finito $2$. L'illimitatezza dell'altezza è compatibile con un'area finita.
+
+#### Verifica
+
+Sulla parte finita usa $x=u^2$ con $u>0$. L'integrando moltiplicato per il differenziale diventa $2\,du$. Estendendo il nuovo intervallo da zero a uno si ottiene il valore due.

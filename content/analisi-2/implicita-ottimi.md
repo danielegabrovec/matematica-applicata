@@ -38,24 +38,48 @@ Lungo un vincolo regolare $g(x,y)=0$, il gradiente $\nabla g$ è normale alla ta
 
 Trova la tangente alla circonferenza unitaria in $(3/5,4/5)$ usando l'equazione implicita.
 
+#### Suggerimento
+
+Deriva l'equazione della circonferenza rispetto a $x$ tenendo conto che $y$ dipende da $x$.
+
 #### Soluzione
 
 Con $F(x,y)=x^2+y^2-1$, abbiamo $F_y=2y=8/5\ne0$. La pendenza è $-2x/(2y)=-3/4$. La tangente è $y-4/5=-\frac34(x-3/5)$, equivalente a $3x+4y=5$. Il raggio $(3/5,4/5)$ è parallelo alla normale $(3,4)$, come previsto.
 
 ![La tangente alla circonferenza nel punto tre quinti, quattro quinti scende con pendenza meno tre quarti.](/figures/fond-implicita-ottimi.svg)
 
+#### Verifica
+
+La distanza dall'origine alla retta $3x+4y=5$ vale $5/\sqrt{3^2+4^2}=1$. La retta ha quindi un solo punto comune con il cerchio unitario e il punto dato la soddisfa.
+
 ### Esercizio 2. Recuperare il ramo nel punto estremo
 
 Come si descrive localmente la circonferenza unitaria vicino a $(1,0)$?
+
+#### Suggerimento
+
+Controlla quale derivata parziale è non nulla e isola quella variabile, scegliendo il ramo che passa dal punto.
 
 #### Soluzione
 
 Qui $F_y=0$, quindi la condizione per risolvere per $y$ fallisce. A sinistra di $1$ appaiono due valori di $y$ arbitrariamente vicini a zero, perciò un solo grafico $y=g(x)$ non rappresenta tutta la curva locale. Visto che $F_x=2$, possiamo isolare $x$ e scegliere il ramo positivo $x=\sqrt{1-y^2}$. La derivata in zero è nulla e la tangente nel piano originale è verticale.
 
+#### Verifica
+
+Per ogni $y$ vicino a zero, il ramo positivo soddisfa $x^2+y^2=1$ e passa da $(1,0)$. I valori $y=\pm1/10$ danno la stessa ascissa $\sqrt{99}/10$. Ciò mostra concretamente perché provare a isolare $y$ dà due rami nei pressi del punto.
+
 ### Esercizio 3. Due estremi su un disco
 
 Trova massimo e minimo di $f(x,y)=x+2y$ sul disco $x^2+y^2\le1$.
 
+#### Suggerimento
+
+Cerca prima punti critici interni. Per il bordo, il gradiente della funzione deve risultare parallelo alla normale.
+
 #### Soluzione
 
 Il gradiente $(1,2)$ non si annulla, quindi gli estremi sono sul bordo. Lagrange dà $(1,2)=2\lambda(x,y)$. I candidati sono $\pm(1,2)/\sqrt5$. Sostituendo troviamo massimo $\sqrt5$ e minimo $-\sqrt5$. Il disco è compatto e $f$ continua, quindi gli estremi esistono. Cauchy–Schwarz conferma $|x+2y|\le\sqrt5$ sul disco.
+
+#### Verifica
+
+$(x+2y)^2+(2x-y)^2=5(x^2+y^2)\le5$. Le due quote estreme sono raggiungibili proprio quando il secondo quadrato è zero e siamo sul bordo, cioè nei due punti trovati.

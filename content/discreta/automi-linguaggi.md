@@ -46,24 +46,48 @@ Il linguaggio $\{0^n1^n:n\ge0\}$ richiede che prima arrivino tutti gli zeri, poi
 
 Costruisci un DFA che accetta stringhe binarie con numero pari di simboli $1$. Eseguilo sulla parola $10110$ e sulla parola vuota.
 
+#### Suggerimento
+
+Per ogni simbolo, chiediti se la parità cambia oppure resta uguale. Il conteggio prima del primo simbolo è zero.
+
 #### Soluzione
 
 Bastano gli stati $P$ e $D$ perché l'informazione necessaria è la parità. $P$ è iniziale e accettante. Lo $0$ lascia invariato lo stato, l'$1$ lo cambia. La traccia per $10110$ è $P\to D\to D\to P\to D\to D$. Lo stato finale è $D$, quindi la parola è rifiutata. La parola vuota lascia l'automa nello stato iniziale $P$ e viene accettata.
 
 ![Automa a due stati per la parità con transizioni etichettate e traccia della parola 10110](/figures/dig-automa-parita.svg)
 
+#### Verifica
+
+Nella parola $10110$ si contano tre simboli $1$. Il numero è dispari, come indica lo stato finale $D$. Con la parola vuota gli uno sono zero e lo stato resta $P$.
+
 ### Esercizio 2. Due condizioni simultanee
 
 Costruisci il prodotto che impone parità degli uno e suffisso $01$. Verifica con la tabella se $101$ e $11101$ sono accettate. Qual è la sola coppia accettante?
+
+#### Suggerimento
+
+Per ogni bit aggiorna entrambe le componenti dello stato. La coppia accettante deve rispettare entrambe le condizioni.
 
 #### Soluzione
 
 Gli stati sono le sei coppie fra $\{P,D\}$ e $\{S,Z,F\}$. La coppia iniziale è $(P,S)$ e l'unica accettante è $(P,F)$. Per $101$, la traccia è $(P,S)\to(D,S)\to(D,Z)\to(P,F)$, quindi la parola è accettata. Per $11101$ ci sono quattro uno e il suffisso è $01$. La traccia è $(P,S)\to(D,S)\to(P,S)\to(D,S)\to(D,Z)\to(P,F)$. Anche la seconda parola è accettata.
 
+#### Verifica
+
+Le due parole terminano in $01$ e contengono rispettivamente due e quattro uno. Per confronto, $1101$ ha lo stesso suffisso e tre uno, quindi il prodotto la rifiuta.
+
 ### Esercizio 3. Rifiutare una coppia adiacente
 
 Costruisci un automa che accetta tutte le parole prive della sottostringa $11$. Spiega perché uno stato di rifiuto, una volta raggiunto, deve restare tale per ogni simbolo successivo.
 
+#### Suggerimento
+
+Distingui tre situazioni: ultimo simbolo diverso da $1$, ultimo simbolo uguale a $1$ e violazione già osservata.
+
 #### Soluzione
 
 Usa lo stato iniziale $A$, in cui non c'è un $1$ finale, e lo stato $B$, in cui l'ultimo simbolo è $1$. Entrambi sono accettanti. Da $A$, con $0$ si resta in $A$ e con $1$ si va a $B$. Da $B$, con $0$ si torna ad $A$ e con $1$ si va allo stato pozzo $X$. $X$ ricorda che è già comparsa una coppia $11$. Aggiungere altri simboli lascia la coppia all'interno della parola, quindi ogni transizione da $X$ torna a $X$.
+
+#### Verifica
+
+La parola $1010$ alterna $A,B,A,B,A$ e viene accettata. Con $110$ si entra in $X$ al secondo simbolo e lo zero finale non cambia l'esito.

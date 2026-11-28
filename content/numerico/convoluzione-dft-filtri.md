@@ -53,22 +53,46 @@ Prima del campionamento, due frequenze separate da un multiplo di $f_s$ possono 
 
 Per $x=[0,3,0]$ e $h=[1/3,1/3,1/3]$, calcola la convoluzione lineare e l’estensione minima necessaria per ottenerla con DFT.
 
+#### Suggerimento
+
+Scrivi $x$ come un solo impulso traslato e applica linearità e invarianza temporale. Per l'estensione conta anche gli zeri ai due estremi convenzionali.
+
 #### Soluzione
 
 $x$ è un impulso di ampiezza $3$ traslato di un campione. L’uscita è $3h$ ritardata di un indice, cioè $[0,1,1,1,0]$ con la lunghezza convenzionale $L+M-1=5$. Riempire entrambe di zeri fino ad almeno cinque campioni evita il ripiegamento. Otto campioni sono un’altra scelta valida se l’implementazione FFT preferisce potenze di due.
+
+#### Verifica
+
+La somma dell'uscita vale $3$, uguale al prodotto $\left(\sum x[n]\right)\left(\sum h[n]\right)=3\cdot1$. Con soli tre punti la coda della convoluzione si ripiegherebbe sul primo indice.
 
 ### Esercizio 2. Una componente costante
 
 Trova la DFT a quattro punti di $[2,2,2,2]$ e spiega il significato di $X[0]$.
 
+#### Suggerimento
+
+Considera prima $k=0$. Per ogni altro bin, raggruppa i quattro fattori complessi in una serie geometrica.
+
 #### Soluzione
 
 A $k=0$ tutti gli esponenziali valgono uno e la somma è $8$. Per $k=1,2,3$ gli esponenziali del rispettivo bin sommano a zero. Si ottiene $[8,0,0,0]$. Con la convenzione scelta la media del segnale è $X[0]/N=8/4=2$. La scala dipende dalla normalizzazione esplicitata nella definizione.
+
+#### Verifica
+
+La DFT inversa di $[8,0,0,0]$ dà $8/4=2$ a ogni indice. Anche le energie coincidono con la normalizzazione scelta: $4\cdot2^2=8^2/4$.
 
 ### Esercizio 3. Un tono che si ripiega
 
 Un convertitore campiona a $1000$ Hz un coseno a $900$ Hz. Quale altro coseno non negativo sotto $500$ Hz produce esattamente gli stessi campioni?
 
+#### Suggerimento
+
+Sottrai alla frequenza analogica un multiplo di $1000$ Hz, quindi usa una proprietà di simmetria del coseno.
+
 #### Soluzione
 
 Gli argomenti discreti sono $2\pi(900/1000)n=2\pi n-2\pi(100/1000)n$. Per periodicità e parità del coseno, $\cos(2\pi n-\theta)=\cos\theta$ per $n$ intero. L’alias è dunque $100$ Hz. La distinzione fra le due frequenze richiede un’acquisizione con banda e frequenza di campionamento adeguate.
+
+#### Verifica
+
+Al quinto campione le due fasi sono $9\pi$ e $\pi$, entrambe di coseno $-1$. La differenza è un multiplo di $2\pi$ dopo aver invertito il segno di una fase.

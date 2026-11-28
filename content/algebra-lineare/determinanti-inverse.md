@@ -34,13 +34,25 @@ La colonna $j$ di $A^{-1}$ è la soluzione di $Ax=e_j$. Ridurre la matrice aumen
 
 Calcola il determinante di $A=\begin{pmatrix}0&2&1\\1&0&3\\2&4&0\end{pmatrix}$ con Gauss.
 
+#### Suggerimento
+
+Tieni a margine una nota sul segno per ciascuno scambio. Le somme di multipli di righe non richiedono una correzione.
+
 #### Soluzione
 
 Scambiamo le prime due righe, registrando un cambio di segno. Sottraiamo due volte la nuova prima dalla terza e poi due volte la nuova seconda dalla terza. Otteniamo righe $(1,0,3),(0,2,1),(0,0,-8)$. Il determinante della forma triangolare è $-16$. Quello iniziale è dunque $16$.
 
+#### Verifica
+
+Sviluppando sulla prima colonna, i contributi non nulli sono $-1(2\cdot0-1\cdot4)=4$ e $2(2\cdot3-1\cdot0)=12$. Sommano a $16$.
+
 ### Esercizio 2. Misurare una deformazione
 
 Qual è l'area dell'immagine del quadrato unitario tramite $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$?
+
+#### Suggerimento
+
+Le colonne indicano i due lati adiacenti dell'immagine. Per trasformare un'area conta il valore assoluto del determinante.
 
 #### Soluzione
 
@@ -48,10 +60,22 @@ I lati adiacenti diventano $(2,1)$ e $(1,2)$, applicando la matrice ai due assi 
 
 ![L'immagine del quadrato unitario è un parallelogramma i cui lati sono le colonne della matrice. La sua area vale tre.](/figures/fond-determinanti-inverse.svg)
 
+#### Verifica
+
+Prendi $(2,1)$ come base, lunga $\sqrt5$. La parte di $(1,2)$ perpendicolare a quella base è $(-3/5,6/5)$, di norma $3/\sqrt5$. Base per altezza dà tre.
+
 ### Esercizio 3. Controllare un'inversa per colonne
 
 Trova l'inversa di $\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
 
+#### Suggerimento
+
+Cerca separatamente le colonne che la matrice manda in $(1,0)$ e in $(0,1)$.
+
 #### Soluzione
 
 Per la prima colonna, $2x+y=1$ e $x+y=0$ danno $x=1,y=-1$. Per la seconda, $2x+y=0$ e $x+y=1$ danno $x=-1,y=2$. L'inversa è $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$. Il prodotto con la matrice iniziale ha colonne $(1,0)$ e $(0,1)$.
+
+#### Verifica
+
+Sulla misura $(3,2)$, l'inversa proposta restituisce $(1,1)$. La matrice originale manda proprio $(1,1)$ in $(3,2)$, coerentemente con il suo ruolo di recuperare l'ingresso.

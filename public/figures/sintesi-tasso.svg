@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 403 411" role="img" aria-labelledby="title description">
+  <title id="title">Tasso di variazione e aree orientate</title>
+  <desc id="description">Retta da (0,-1) a (3,2), con uno zero in t uguale a 1. Blu indica l’area sotto lo zero, verde l’area sopra.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; fill: #263953; }
+    .tick { font-size: 14px; fill: #4e6180; }
+    .axis { font-size: 15px; font-weight: 600; }
+    .label { font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="403" height="411" rx="12" fill="#ffffff" />
+  <rect x="56.00" y="42.00" width="282.20" height="307.10" fill="#f9fbff" stroke="#dce5f1" stroke-width="1" />
+  <line x1="139.00" y1="349.10" x2="139.00" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="222.00" y1="349.10" x2="222.00" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="305.00" y1="349.10" x2="305.00" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="320.05" x2="338.20" y2="320.05" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="154.05" x2="338.20" y2="154.05" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="71.05" x2="338.20" y2="71.05" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="237.05" x2="338.20" y2="237.05" stroke="#8196b4" stroke-width="1.4" />
+  <line x1="56.00" y1="349.10" x2="56.00" y2="42.00" stroke="#8196b4" stroke-width="1.4" />
+  <polygon points="56.00,237.05 56.00,320.05 139.00,237.05" fill="#d9e8ff" />
+  <polygon points="139.00,237.05 305.00,237.05 305.00,71.05" fill="#d3f4ec" />
+  <line x1="56.00" y1="320.05" x2="305.00" y2="71.05" stroke="#214894" stroke-width="3" />
+  <circle cx="56.00" cy="320.05" r="4.2" fill="#214894" stroke="#ffffff" stroke-width="1.2" />
+  <circle cx="139.00" cy="237.05" r="4.2" fill="#214894" stroke="#ffffff" stroke-width="1.2" />
+  <circle cx="305.00" cy="71.05" r="4.2" fill="#214894" stroke="#ffffff" stroke-width="1.2" />
+  <text x="74.26" y="264.46" text-anchor="start" class="label">−</text>
+  <text x="263.50" y="208.02" text-anchor="start" class="label">+</text>
+  <text x="56.00" y="373.10" text-anchor="middle" class="tick">0</text>
+  <text x="139.00" y="373.10" text-anchor="middle" class="tick">1</text>
+  <text x="222.00" y="373.10" text-anchor="middle" class="tick">2</text>
+  <text x="305.00" y="373.10" text-anchor="middle" class="tick">3</text>
+  <text x="47.00" y="325.05" text-anchor="end" class="tick">−1</text>
+  <text x="47.00" y="159.05" text-anchor="end" class="tick">1</text>
+  <text x="47.00" y="76.05" text-anchor="end" class="tick">2</text>
+  <text x="338.20" y="396.10" text-anchor="end" class="axis">tempo t</text>
+  <text x="56.00" y="27.00" text-anchor="start" class="axis">tasso f′(t)</text>
+</svg>

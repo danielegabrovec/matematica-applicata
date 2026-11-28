@@ -1,6 +1,6 @@
 {
   "name": "matematica-applicata",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
@@ -17,7 +17,9 @@
     "dist:win": "npm run build && electron-builder --win nsis portable --x64 --publish never",
     "test:e2e": "node scripts/smoke.mjs",
     "dist:portable": "npm run build && electron-builder --win portable --x64 --publish never",
-    "predev": "npm run content && node scripts/notices.mjs"
+    "predev": "npm run content && node scripts/notices.mjs",
+    "volumi": "tsx scripts/volumi.tsx",
+    "repertorio": "npm run content && tsx scripts/repertorio.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-sans-3": "^5.2.0",

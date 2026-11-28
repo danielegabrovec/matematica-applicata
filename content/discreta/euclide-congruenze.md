@@ -41,24 +41,48 @@ In generale due condizioni $x\equiv a\pmod m$ e $x\equiv b\pmod n$ sono compatib
 
 Trova il MCD di $198$ e $78$, scrivi una combinazione lineare che lo produce e usa il risultato per decidere se $198x+78y=30$ è risolvibile.
 
+#### Suggerimento
+
+Calcola i resti finché compare zero, poi isola l'ultimo resto non nullo e risostituisci le equazioni a ritroso.
+
 #### Soluzione
 
 L'algoritmo dà $198=2\cdot78+42$, $78=42+36$, $42=36+6$ e $36=6\cdot6$. L'ultimo resto positivo è $6$. Risalendo, $6=42-36=2\cdot42-78=2\cdot198-5\cdot78$. Poiché $30=5\cdot6$, moltiplichiamo i due coefficienti per cinque e otteniamo $x=10$, $y=-25$. La verifica restituisce $1980-1950=30$.
 
 ![Schema delle quattro divisioni di Euclide e risalita del resto 6 fino ai coefficienti 2 e meno 5](/figures/dig-euclide-risalita.svg)
 
+#### Verifica
+
+Il valore $6$ divide entrambi i numeri, con quozienti $33$ e $13$. Ogni divisore comune deve dividere anche $2\cdot198-5\cdot78=6$.
+
 ### Esercizio 2. Tre rappresentanti
 
 Risolvi $15x\equiv9\pmod{21}$ e indica tutte le soluzioni fra $0$ e $20$.
+
+#### Suggerimento
+
+Dividi prima coefficiente, termine noto e modulo per il loro fattore comune $3$. Risolvi la congruenza ridotta nel modulo risultante.
 
 #### Soluzione
 
 Il MCD di $15$ e $21$ è $3$ e divide $9$. Si riduce a $5x\equiv3\pmod7$. Poiché $5\cdot3=15\equiv1\pmod7$, segue $x\equiv9\equiv2\pmod7$. I rappresentanti desiderati sono $2,9,16$. I valori $15x-9$ sono $21,126,231$, tutti multipli di $21$.
 
+#### Verifica
+
+I tre rappresentanti distano $7$ l'uno dall'altro. Il precedente sarebbe $-5$ e il successivo $23$, entrambi esclusi dall'intervallo richiesto.
+
 ### Esercizio 3. Segnali incompatibili
 
 Un primo evento avviene per $x\equiv2\pmod6$ e il secondo per $x\equiv3\pmod{10}$. Spiega perché non possono avvenire insieme. Cambia la seconda fase a $4$ e trova il primo incontro non negativo.
 
+#### Suggerimento
+
+Confronta le parità richieste. Dopo la correzione, scrivi $x=2+6k$ e sostituisci nella seconda condizione.
+
 #### Soluzione
 
 $\gcd(6,10)=2$, ma la differenza iniziale $3-2=1$ è dispari. Sostituendo la fase a $4$ otteniamo $x=2+6k$ e $6k\equiv2\pmod{10}$. Dopo la divisione per due, $3k\equiv1\pmod5$. L'inverso di $3$ è $2$ modulo $5$, dunque $k=2+5j$ e $x=14+30j$. Il primo incontro non negativo è $14$.
+
+#### Verifica
+
+Con $14$ ottieni resto $2$ nella divisione per $6$ e resto $4$ nella divisione per $10$. Tornare indietro di un periodo di $30$ dà $-16$.

@@ -1,0 +1,398 @@
+[
+  {
+    "term": "Algoritmo",
+    "chapter": "grafi-algoritmi",
+    "definition": "Una successione finita di istruzioni descrive come trasformare un ingresso in un risultato. Per provare che risolve il problema occorre verificarne correttezza e terminazione sugli ingressi ammessi.",
+    "example": "In Euclide, il resto intero non negativo diminuisce a ogni divisione."
+  },
+  {
+    "term": "Angolo in radianti",
+    "chapter": "trigonometria-triangoli",
+    "definition": "È il rapporto tra lunghezza dell’arco orientato e raggio della circonferenza. Il rapporto è indipendente dal raggio.",
+    "example": "Su una circonferenza di raggio 3, un arco lungo 6 sottende 2 radianti."
+  },
+  {
+    "term": "Asintoto obliquo",
+    "chapter": "limiti-metodi",
+    "definition": "Una retta y=mx+q è asintoto obliquo a un estremo infinito quando m è diverso da zero e la differenza fra funzione e retta tende a zero.",
+    "example": "Per f(x)=x+1/x la differenza da y=x è 1/x."
+  },
+  {
+    "term": "Autovalore",
+    "chapter": "autospazi-molteplicita",
+    "definition": "Uno scalare λ è autovalore se esiste un vettore v diverso da zero che soddisfa Av=λv. La direzione resta sulla stessa retta anche quando il verso si inverte.",
+    "example": "La riflessione rispetto all’asse x ha autovalore −1 nella direzione verticale."
+  },
+  {
+    "term": "Base",
+    "chapter": "spazi-map-proiezioni",
+    "definition": "Una famiglia di vettori è una base se genera lo spazio ed è linearmente indipendente. Ogni vettore dello spazio ammette un’unica combinazione dei vettori della base.",
+    "example": "Nel piano, (1,0) e (1,1) formano una base. Il vettore (2,1) è la loro somma."
+  },
+  {
+    "term": "Bit di parità",
+    "chapter": "codici-hamming",
+    "definition": "È il bit scelto per rendere pari oppure dispari il numero totale di uno in un gruppo. Va specificata la convenzione usata.",
+    "example": "Con parità pari, i dati 101 richiedono un bit di controllo zero."
+  },
+  {
+    "term": "Cambiamento di base",
+    "chapter": "mappe-cambi-base",
+    "definition": "È la trasformazione fra le coordinate dello stesso vettore riferite a basi diverse. Le colonne della matrice di passaggio dipendono dall’ordine delle due basi.",
+    "example": "Il vettore con coordinate (1,1) nella base (1,0),(1,1) ha coordinate canoniche (2,1)."
+  },
+  {
+    "term": "Campionamento",
+    "chapter": "segnali-fourier",
+    "definition": "È l’osservazione di un segnale in una sequenza di istanti. Segnali continui distinti possono produrre gli stessi campioni.",
+    "example": "Ai tempi interi, sen(2πt) e la funzione nulla danno entrambi zero."
+  },
+  {
+    "term": "Catena di Markov",
+    "chapter": "catene-markov",
+    "definition": "In una catena di Markov la distribuzione del prossimo stato, dato lo stato attuale, è indipendente dal passato precedente.",
+    "example": "Con vettori riga, il prodotto pP dà la distribuzione dopo un passo."
+  },
+  {
+    "term": "Circonferenza",
+    "chapter": "rette-luoghi-piano",
+    "definition": "È il luogo dei punti di un piano a distanza fissata dal centro. Il raggio positivo determina la figura insieme al centro.",
+    "example": "Con centro (1,2) e raggio 3 il punto (4,2) appartiene alla circonferenza."
+  },
+  {
+    "term": "Combinazione convessa",
+    "chapter": "attenzione-softmax",
+    "definition": "È una somma pesata con coefficienti non negativi di somma uno. Rimane nell’inviluppo convesso dei valori combinati.",
+    "example": "Con pesi 1/4 e 3/4, i valori 2 e 10 danno 8."
+  },
+  {
+    "term": "Complemento a due",
+    "chapter": "binario-booleano",
+    "definition": "Rappresenta un intero su n bit assegnando al bit più significativo il peso negativo −(2^(n−1)) e agli altri i consueti pesi positivi.",
+    "example": "Su quattro bit, 1110 rappresenta −8+4+2=−2."
+  },
+  {
+    "term": "Condizionamento",
+    "chapter": "fattorizzazioni-stabilita",
+    "definition": "Descrive quanto cambia la soluzione matematica quando si perturbano leggermente i dati. La misura dipende dal problema, dalla scala e dalla norma.",
+    "example": "Per un sistema invertibile, κ₂(A) è il rapporto fra il massimo e il minimo valore singolare."
+  },
+  {
+    "term": "Continuità",
+    "chapter": "successioni-limiti",
+    "definition": "Una funzione è continua in un punto del proprio dominio quando il suo valore è il limite dei valori della funzione per argomenti del dominio che si avvicinano a quel punto.",
+    "example": "Definire f(0)=1 e f(x)=0 altrove rompe la continuità in zero."
+  },
+  {
+    "term": "Convergenza uniforme",
+    "chapter": "serie-funzioni",
+    "definition": "Una successione di funzioni converge uniformemente se, fissata una tolleranza, un solo indice rende l’errore inferiore a quella tolleranza in tutti i punti del dominio.",
+    "example": "Le funzioni x/n convergono uniformemente a zero su [0,1] perché il massimo errore è 1/n."
+  },
+  {
+    "term": "Convoluzione",
+    "chapter": "convoluzione-dft-filtri",
+    "definition": "In tempo discreto è una somma di prodotti fra un segnale e copie traslate e ribaltate della risposta impulsiva, sotto le opportune condizioni di esistenza.",
+    "example": "Con risposta (1/2,1/2) l’uscita è la media del campione corrente e del precedente."
+  },
+  {
+    "term": "Covarianza",
+    "chapter": "variabili-distribuzioni",
+    "definition": "È la media del prodotto degli scarti di due variabili dalle rispettive medie, quando il momento richiesto esiste.",
+    "example": "Se Y=2X, la covarianza di X e Y è due volte la varianza di X."
+  },
+  {
+    "term": "Derivata",
+    "chapter": "derivate-taylor",
+    "definition": "È il limite del rapporto incrementale, quando esiste finito. Misura la variazione locale della funzione per unità della variabile indipendente.",
+    "example": "Per x² nel punto 3, il rapporto incrementale vale 6+h e tende a 6."
+  },
+  {
+    "term": "Determinante",
+    "chapter": "determinanti-inverse",
+    "definition": "Misura il fattore di scala orientato dei volumi di una trasformazione lineare quadrata. Il segno registra la conservazione o l’inversione dell’orientamento.",
+    "example": "La matrice diagonale con elementi 2 e −3 ha determinante −6."
+  },
+  {
+    "term": "Distanza di Hamming",
+    "chapter": "codici-hamming",
+    "definition": "Per due parole della stessa lunghezza è il numero di posizioni in cui i simboli sono diversi.",
+    "example": "0101 e 1100 differiscono nella prima e nell’ultima posizione, quindi hanno distanza 2."
+  },
+  {
+    "term": "Dominio",
+    "chapter": "funzioni-parabola",
+    "definition": "È l’insieme degli ingressi ammessi dalla funzione. Dipende sia dalla formula sia dalla definizione esplicita del modello.",
+    "example": "Per la radice reale di x−2 serve x≥2."
+  },
+  {
+    "term": "Equilibrio",
+    "chapter": "equazioni-dinamica",
+    "definition": "È uno stato nel quale un sistema autonomo può restare costante nel tempo. Nel continuo si cerca uno zero del campo che definisce la derivata.",
+    "example": "Per y′=y(1−y), gli stati costanti 0 e 1 sono equilibri."
+  },
+  {
+    "term": "Errore assoluto",
+    "chapter": "errori-zeri",
+    "definition": "È il modulo della differenza tra un’approssimazione e il valore di riferimento esatto. Conserva le unità della grandezza.",
+    "example": "Se una distanza esatta è 3 m e la stima è 2,96 m, l’errore è 0,04 m."
+  },
+  {
+    "term": "Errore relativo",
+    "chapter": "errori-zeri",
+    "definition": "È il rapporto tra errore assoluto e modulo del valore esatto, se questo è diverso da zero. È adimensionale.",
+    "example": "Uno scarto di 2 su un valore esatto 50 dà un errore relativo 0,04."
+  },
+  {
+    "term": "Fattore di scala",
+    "chapter": "prove-triangoli-simili",
+    "definition": "In una similitudine è il rapporto positivo fra ogni lunghezza trasformata e quella corrispondente iniziale. Le aree si moltiplicano per il suo quadrato.",
+    "example": "Con fattore tre un triangolo di area 5 assume area 45."
+  },
+  {
+    "term": "Frazione equivalente",
+    "chapter": "numeri-proporzioni",
+    "definition": "Due frazioni con denominatori non nulli sono equivalenti se i prodotti incrociati coincidono.",
+    "example": "6/10 e 9/15 rappresentano lo stesso razionale perché 6·15=10·9."
+  },
+  {
+    "term": "Frontiera di visita",
+    "chapter": "grafi-algoritmi",
+    "definition": "È l’insieme dei nodi scoperti e ancora da esplorare in una visita. Il modo in cui vengono estratti determina l’ordine di esplorazione.",
+    "example": "In BFS si estrae il primo nodo entrato nella coda."
+  },
+  {
+    "term": "Gradiente",
+    "chapter": "superfici-gradiente",
+    "definition": "Nel riferimento cartesiano euclideo è il vettore delle derivate parziali di una funzione scalare differenziabile. Il suo prodotto scalare con una direzione unitaria dà la derivata direzionale.",
+    "example": "Per f(x,y)=x²+3y, nel punto (2,0) il gradiente vale (4,3)."
+  },
+  {
+    "term": "Grado di esattezza",
+    "chapter": "quadratura-gaussiana",
+    "definition": "Indica fino a quale grado una formula di quadratura integra esattamente tutti i polinomi. Occorre trovare un controesempio al grado successivo per stabilire il grado esatto.",
+    "example": "La regola a due nodi di Gauss–Legendre integra ogni cubica, mentre sbaglia su x⁴."
+  },
+  {
+    "term": "Hessiana",
+    "chapter": "superfici-gradiente",
+    "definition": "È la matrice delle derivate parziali seconde di una funzione scalare. In un punto critico interno la sua definitezza può classificare il punto.",
+    "example": "Per f=x²−y² la matrice diagonale (2,−2) rivela una sella in (0,0)."
+  },
+  {
+    "term": "Indipendenza di eventi",
+    "chapter": "eventi-bayes",
+    "definition": "Due eventi sono indipendenti quando la probabilità della loro intersezione è il prodotto delle loro probabilità.",
+    "example": "In due lanci indipendenti di una moneta equa, due teste hanno probabilità 1/4."
+  },
+  {
+    "term": "Induzione matematica",
+    "chapter": "induzione-combinatoria",
+    "definition": "Consente di provare una proposizione per tutti gli interi da una base in poi, dimostrando la base e il passaggio da un intero al successivo.",
+    "example": "Per la somma dei primi n interi, al passo induttivo si aggiunge n+1 a entrambi i membri della formula."
+  },
+  {
+    "term": "Integrale definito",
+    "chapter": "integrali-serie",
+    "definition": "Nell’interpretazione di Riemann è il limite delle somme di valori della funzione per ampiezze dei sottointervalli quando la partizione si raffina. La somma conserva il segno della funzione.",
+    "example": "L’integrale di x su [−1,1] è zero per cancellazione fra due contributi opposti."
+  },
+  {
+    "term": "Intervallo di confidenza",
+    "chapter": "intervalli-test-ipotesi",
+    "definition": "È un intervallo prodotto da una procedura campionaria con un tasso di copertura specificato sotto un modello. Dopo il campionamento l’intervallo osservato ha estremi fissati.",
+    "example": "Una procedura al 95% copre il parametro nel 95% delle ripetizioni nel modello di riferimento."
+  },
+  {
+    "term": "Invariante di ciclo",
+    "chapter": "cpu-traccia-memoria",
+    "definition": "È una proprietà vera prima dell’avvio e conservata da ogni iterazione. Insieme alla condizione di uscita può dimostrare il risultato.",
+    "example": "Dopo k letture l’accumulatore contiene la somma delle prime k parole."
+  },
+  {
+    "term": "Jacobiano",
+    "chapter": "cinematica-jacobiano",
+    "definition": "È la matrice delle derivate parziali prime di una funzione vettoriale. Linearizza localmente la relazione tra piccoli cambiamenti di ingressi e uscite.",
+    "example": "In robotica il Jacobiano di posizione moltiplica le velocità articolari per ottenere la velocità cartesiana."
+  },
+  {
+    "term": "Limite di successione",
+    "chapter": "successioni-limiti",
+    "definition": "Una successione tende a L se ogni intorno di L contiene tutti i termini a partire da un certo indice.",
+    "example": "Per 1/n, rendere l’errore inferiore a 0,01 richiede n maggiore di 100."
+  },
+  {
+    "term": "Logaritmo",
+    "chapter": "trigonometria-esponenziali",
+    "definition": "Il logaritmo in base positiva diversa da uno è l’esponente a cui elevare la base per ottenere l’argomento positivo.",
+    "example": "Il logaritmo in base 2 di 32 vale 5."
+  },
+  {
+    "term": "Massimo comune divisore",
+    "chapter": "euclide-congruenze",
+    "definition": "È il massimo intero positivo che divide entrambi gli interi dati, quando almeno uno è diverso da zero.",
+    "example": "Per 84 e 30, i resti di Euclide sono 24, 6 e 0, quindi il MCD è 6."
+  },
+  {
+    "term": "Matrice ortogonale",
+    "chapter": "ortogonalita-gram-schmidt",
+    "definition": "Una matrice quadrata reale è ortogonale se la trasposta coincide con l’inversa. Conserva prodotti scalari e lunghezze.",
+    "example": "Una rotazione nel piano conserva la distanza tra due punti."
+  },
+  {
+    "term": "Media campionaria",
+    "chapter": "statistica-inferenza",
+    "definition": "È la somma delle osservazioni divisa per il loro numero. Le sue unità coincidono con quelle dei dati.",
+    "example": "I tempi 2, 3 e 7 secondi hanno media 4 secondi."
+  },
+  {
+    "term": "Mediana",
+    "chapter": "statistica-inferenza",
+    "definition": "È un valore centrale dei dati ordinati. Con un numero pari di osservazioni si usa comunemente la media dei due valori centrali.",
+    "example": "Per 1, 3, 4, 100 la mediana è 3,5."
+  },
+  {
+    "term": "Norma euclidea",
+    "chapter": "vettori-rette-piani",
+    "definition": "È la radice della somma dei quadrati delle componenti in una base ortonormale. Generalizza la lunghezza di Pitagora.",
+    "example": "La norma di (3,−4) vale 5."
+  },
+  {
+    "term": "Nucleo",
+    "chapter": "mappe-cambi-base",
+    "definition": "È l’insieme dei vettori che una trasformazione lineare manda nel vettore zero. È un sottospazio del dominio.",
+    "example": "La proiezione (x,y)↦(x,0) ha per nucleo l’asse y."
+  },
+  {
+    "term": "Ordinamento topologico",
+    "chapter": "dipendenze-cammini-negativi",
+    "definition": "È una disposizione lineare dei vertici di un grafo orientato in cui ogni arco va da una posizione precedente a una successiva. Esiste per grafi aciclici finiti.",
+    "example": "Con A→C e B→C, gli ordini A,B,C e B,A,C rispettano entrambi i vincoli."
+  },
+  {
+    "term": "Osservabilità",
+    "chapter": "raggiungibilita-osservabilita",
+    "definition": "Uno stato iniziale è univocamente ricostruibile dalle uscite su un orizzonte se stati iniziali distinti, a parità di comandi, producono sequenze distinte.",
+    "example": "Nel carrello a passo unitario la posizione misurata in due istanti consecutivi rivela anche la velocità iniziale."
+  },
+  {
+    "term": "Polinomio caratteristico",
+    "chapter": "autovalori-svd",
+    "definition": "Per una matrice quadrata A è det(λI−A) nella convenzione monica. Le sue radici sono gli autovalori.",
+    "example": "Per una matrice diagonale con elementi 2 e 3 è (λ−2)(λ−3)."
+  },
+  {
+    "term": "Probabilità condizionata",
+    "chapter": "eventi-bayes",
+    "definition": "È la probabilità di un evento dopo aver ristretto lo spazio al verificarsi di un secondo evento di probabilità positiva.",
+    "example": "Tra le tre facce pari di un dado equo, solo una supera 4. La probabilità condizionata è 1/3."
+  },
+  {
+    "term": "Prodotto scalare",
+    "chapter": "spazi-map-proiezioni",
+    "definition": "Associa due vettori a uno scalare e permette di definire ortogonalità e proiezioni. In coordinate cartesiane ortonormali si sommano i prodotti componente a componente.",
+    "example": "I vettori (1,2) e (2,−1) hanno prodotto scalare zero."
+  },
+  {
+    "term": "Programmazione dinamica",
+    "chapter": "ricorrenze-progettazione-algoritmi",
+    "definition": "Risolve sottoproblemi collegati da una ricorrenza memorizzandone i risultati in un ordine compatibile con le dipendenze.",
+    "example": "Per contare i percorsi in una griglia, ogni casella somma i conteggi dei vicini ammessi già calcolati."
+  },
+  {
+    "term": "Quantificatore universale",
+    "chapter": "logica-dimostrazioni",
+    "definition": "Esprime che un predicato vale per ogni elemento del dominio scelto. Per confutarlo basta un controesempio appartenente a quel dominio.",
+    "example": "«Ogni numero primo è dispari» è falso per il primo 2."
+  },
+  {
+    "term": "Raggiungibilità",
+    "chapter": "raggiungibilita-osservabilita",
+    "definition": "Descrive quali stati si possono ottenere da un dato stato iniziale scegliendo gli ingressi ammessi su un orizzonte fissato.",
+    "example": "In due passi l’effetto dei comandi nel sistema lineare è ABu₀+Bu₁."
+  },
+  {
+    "term": "Rango",
+    "chapter": "minimi-quadrati-residui",
+    "definition": "È la dimensione dello spazio generato dalle colonne di una matrice, uguale a quella dello spazio generato dalle righe.",
+    "example": "Una matrice con due colonne non nulle una multipla dell’altra ha rango uno."
+  },
+  {
+    "term": "Residuo",
+    "chapter": "minimi-quadrati-residui",
+    "definition": "Per una soluzione approssimata è la differenza osservata nell’equazione o nel modello. Il segno dipende dalla convenzione scelta.",
+    "example": "Nella regressione con residuo y−ŷ, un residuo positivo indica una sottostima."
+  },
+  {
+    "term": "Resto della divisione",
+    "chapter": "divisione-ruffini",
+    "definition": "Dividendo un polinomio per un divisore non nullo, il resto è nullo o ha grado inferiore al divisore.",
+    "example": "Il resto di P(x) nella divisione per x−3 vale P(3)."
+  },
+  {
+    "term": "Semplificazione di una frazione",
+    "chapter": "numeri-proporzioni",
+    "definition": "Si dividono numeratore e denominatore per lo stesso fattore non nullo. Il quoziente così ottenuto rappresenta lo stesso numero.",
+    "example": "Dividendo 24 e 36 per 12 si ottiene 2/3."
+  },
+  {
+    "term": "Sindrome",
+    "chapter": "codici-hamming",
+    "definition": "È il vettore degli esiti dei controlli di parità su una parola ricevuta. In un codice lineare una parola valida ha sindrome nulla.",
+    "example": "Nel codice di Hamming a sette bit i controlli falliti di peso 2 e 4 localizzano l’errore singolo in posizione 6."
+  },
+  {
+    "term": "Singolarità cinematica",
+    "chapter": "cinematica-jacobiano",
+    "definition": "È una configurazione in cui il Jacobiano perde rango rispetto al massimo raggiungibile. Alcune direzioni dell’utensile possono diventare istantaneamente inaccessibili.",
+    "example": "Quando un braccio planare a due giunti è completamente disteso, muoverne la punta in direzione radiale al primo ordine è impossibile."
+  },
+  {
+    "term": "Softmax",
+    "chapter": "attenzione-softmax",
+    "definition": "Trasforma un vettore di punteggi reali in pesi positivi di somma uno dividendo ciascun esponenziale per la somma di tutti gli esponenziali.",
+    "example": "Per punteggi (0,ln 3), i pesi sono (1/4,3/4)."
+  },
+  {
+    "term": "Somma di Riemann",
+    "chapter": "integrali-serie",
+    "definition": "È la somma dei prodotti tra la larghezza di ogni sottointervallo e un valore della funzione scelto al suo interno.",
+    "example": "Per f(x)=x su [0,1], due rettangoli destri di larghezza 1/2 danno una somma pari a 3/4."
+  },
+  {
+    "term": "Spazio delle configurazioni",
+    "chapter": "pianificazione-configurazioni",
+    "definition": "È l’insieme delle configurazioni geometriche descritte dai parametri di un sistema. Vincoli e collisioni possono restringere la regione utilizzabile.",
+    "example": "Due angoli indipendenti periodici senza limiti articolari descrivono un toro."
+  },
+  {
+    "term": "Stato",
+    "chapter": "stato-clock",
+    "definition": "È l’informazione conservata dal modello che, insieme agli ingressi successivi, permette di determinare l’evoluzione futura.",
+    "example": "In un contatore a due bit i quattro valori memorizzati sono quattro stati."
+  },
+  {
+    "term": "Stimatore",
+    "chapter": "statistica-inferenza",
+    "definition": "È una funzione dei dati campionari usata per stimare un parametro. Il suo valore diventa noto dopo aver osservato i dati.",
+    "example": "Prima del campionamento la media campionaria è casuale. Dopo aver osservato 3 e 5 la stima vale 4."
+  },
+  {
+    "term": "Successione",
+    "chapter": "successioni-limiti",
+    "definition": "È una funzione definita sugli indici naturali a partire da un indice iniziale specificato. L’ordine dei termini è parte del dato.",
+    "example": "I termini aₙ=2ⁿ con n da zero sono 1, 2, 4, 8 e così via."
+  },
+  {
+    "term": "Valore singolare",
+    "chapter": "autovalori-svd",
+    "definition": "I valori singolari di una matrice reale sono le radici quadrate non negative degli autovalori di AᵀA, con le convenzioni dimensionali della SVD.",
+    "example": "Per una matrice diagonale con elementi −3 e 2 i valori singolari sono 3 e 2."
+  },
+  {
+    "term": "Zero di una funzione",
+    "chapter": "errori-zeri",
+    "definition": "È un valore ammesso dell’argomento in cui la funzione vale zero. Un cambio di segno garantisce uno zero intermedio se vale la continuità.",
+    "example": "x² ha uno zero in zero senza cambiare segno."
+  }
+]

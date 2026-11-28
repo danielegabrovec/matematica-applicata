@@ -1,12 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { Activity, Braces, Calculator, Download, FileSpreadsheet, FlaskConical, RotateCcw, Sigma, Upload } from 'lucide-react'
-import { downloadFile, downloadSvg } from '../../lib/projects'
+import { downloadFile } from '../../lib/projects'
 import type { LabProps } from '../../lib/projects'
 import { CALCULATOR_ENGINE_VERSION, displayNumber } from './presentation'
-import type { Cell, Result, ResultsTable, Series } from './engine'
+import type { Cell, Result, ResultsTable } from './engine'
 import { currentForm, isCalculatorProject, isCalculatorMode, makeProject, modes } from './project'
 import type { CalculatorForm, CalculatorMode, CalculatorProject } from './project'
+import ResultChart from './ResultChart'
 import { unitGroups } from './units'
 import './calculator.css'
 
@@ -51,67 +52,6 @@ function exportTable(table: ResultsTable, mode: CalculatorMode) {
   const rows = [table.columns, ...table.rows].map(row => row.map(csvCell).join(',')).join('\r\n')
   const title = table.title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/gu, '-')
   downloadFile('calcolatrice-' + mode + '-' + title + '.csv', '\uFEFF' + rows, 'text/csv;charset=utf-8')
-}
-
-function ResultPlot({ series, enabled }: { series: Series; enabled: boolean }) {
-  const svg = useRef<SVGSVGElement>(null)
-  const chartTitle = useId()
-  const description = useId()
-  const coordinates = [...series.points, ...(series.line ?? [])]
-  if (coordinates.length === 0) return null
-  let minX = Infinity
-  let maxX = -Infinity
-  let minY = Infinity
-  let maxY = -Infinity
-  for (const [x, y] of coordinates) {
-    minX = Math.min(minX, x)
-    maxX = Math.max(maxX, x)
-    minY = Math.min(minY, y)
-    maxY = Math.max(maxY, y)
-  }
-  const bound = (min: number, max: number) => {
-    const padding = max === min ? Math.max(0.25, Math.abs(min) * 0.05) : (max - min) * 0.08
-    return [min - padding, max + padding]
-  }
-  const [xStart, xEnd] = bound(minX, maxX)
-  const [yStart, yEnd] = bound(minY, maxY)
-  const px = (x: number) => 78 + (x - xStart) / (xEnd - xStart) * 538
-  const py = (y: number) => 239 - (y - yStart) / (yEnd - yStart) * 213
-  const tickIndices = [0, 1, 2, 3, 4]
-  const stride = Math.max(1, Math.ceil(series.points.length / 420))
-  const markers = series.points.filter((_, index) => index % stride === 0)
-  return (
-    <figure className="calc-chart">
-      <figcaption>
-        <strong>{series.title}</strong>
-        {stride > 1 && <span className="muted"> Anteprima di {markers.length} su {series.points.length} punti.</span>}
-      </figcaption>
-      <svg ref={svg} viewBox="0 0 650 290" role="img" aria-labelledby={chartTitle + ' ' + description} xmlns="http://www.w3.org/2000/svg">
-        <title id={chartTitle}>{series.title}</title>
-        <desc id={description}>{series.xLabel} sull’asse orizzontale, {series.yLabel} sull’asse verticale. I valori completi sono disponibili nella tabella.</desc>
-        <rect x="0" y="0" width="650" height="290" fill="#f7faff" />
-        <g fontFamily="system-ui, sans-serif" fill="#385687" fontSize="11">
-          {tickIndices.map(index => {
-            const x = xStart + (xEnd - xStart) * (index / 4)
-            const y = yStart + (yEnd - yStart) * (index / 4)
-            return <g key={index}>
-              <path d={'M ' + px(x) + ' 26 V 239 M 78 ' + py(y) + ' H 616'} stroke="#d6e3f4" fill="none" />
-              <text x={px(x)} y="257" textAnchor="middle">{displayNumber(x)}</text>
-              <text x="70" y={py(y) + 4} textAnchor="end">{displayNumber(y)}</text>
-            </g>
-          })}
-          <path d="M 78 26 V 239 H 616" stroke="#7890b2" fill="none" />
-          <text x="347" y="279" textAnchor="middle">{series.xLabel}</text>
-          <text x="14" y="133" textAnchor="middle" transform="rotate(-90 14 133)">{series.yLabel}</text>
-        </g>
-        {series.line && <polyline points={series.line.map(([x, y]) => px(x) + ',' + py(y)).join(' ')} stroke="#d95727" strokeWidth="2" fill="none" />}
-        {markers.map(([x, y], i) => <circle key={i} cx={px(x)} cy={py(y)} r="3" fill="#194fd7" />)}
-      </svg>
-      <button type="button" className="button secondary" onClick={() => svg.current && downloadSvg(svg.current, 'calcolatrice-grafico.svg')} disabled={!enabled}>
-        <Download size={15} aria-hidden="true" /> Grafico SVG
-      </button>
-    </figure>
-  )
 }
 
 function ResultTables({ tables, mode, enabled }: { tables: ResultsTable[]; mode: CalculatorMode; enabled: boolean }) {
@@ -221,6 +161,7 @@ export default function CalculatorLab({ preset, project, onProjectChange, onVali
     return <label className="calc-field" htmlFor={inputId + name}>
       <span>{title}</span>
       <input className="field" id={inputId + name} value={form[name] ?? ''} onChange={event => updateForm({ [name]: event.target.value })}
+        list={name === 'columnX' || name === 'columnY' ? inputId + 'columns' : undefined}
         placeholder={placeholder} maxLength={512} spellCheck={false} />
     </label>
   }
@@ -333,6 +274,7 @@ export default function CalculatorLab({ preset, project, onProjectChange, onVali
               </label>
               {area('csv', 'Dati CSV', 7, 2_000_000)}
               <div className="calc-field-row">{input('columnX', 'Colonna x', 'Prima colonna')}{input('columnY', 'Colonna y', 'Facoltativa')}</div>
+              <datalist id={inputId + 'columns'}>{resultData?.columnNames?.map(name => <option key={name} value={name} />)}</datalist>
             </>}
             {active === 'simulation' && <>
               <label className="calc-field" htmlFor={inputId + 'experiment'}><span>Esperimento</span>
@@ -367,7 +309,8 @@ export default function CalculatorLab({ preset, project, onProjectChange, onVali
               {resultData.metrics.map(([title, value]) => <div key={title}><dt>{title}</dt><dd>{format(value)}</dd></div>)}
             </dl>}
             {resultData.note && <p className="calc-note">{resultData.note}</p>}
-            {resultData.plot && <ResultPlot series={resultData.plot} enabled={!!matchesResult && !busy} />}
+            {resultData.plot && <ResultChart chart={resultData.plot} enabled={!!matchesResult && !busy} />}
+            {resultData.additionalPlots?.map(chart => <ResultChart key={chart.title} chart={chart} enabled={!!matchesResult && !busy} />)}
             {resultData.matrices?.map(([title, matrix]) => (
               <ResultTables key={title} mode={active} enabled={!!matchesResult && !busy}
                 tables={[{ title, columns: matrix[0].map((_, i) => String(i + 1)), rows: matrix }]} />

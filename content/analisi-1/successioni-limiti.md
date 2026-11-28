@@ -38,14 +38,30 @@ La funzione $f(x)=2+1/(x-1)$ ha dominio $x\ne1$. A sinistra di $1$ tende a $-\in
 
 Quanto vale il limite di $(x^2-4)/(x-2)$ in $2$? Come prolunghi la funzione con continuità?
 
+#### Suggerimento
+
+Evidenzia $x-2$ nel numeratore. Tieni distinto il valore mancante dalla quota che il grafico avvicina.
+
 #### Soluzione
 
 Sul dominio $x\ne2$ possiamo cancellare $x-2$ e ottenere $x+2$. Il limite è $4$. Assegnare il valore $4$ in $x=2$ rende la funzione continua perché il nuovo valore coincide con il limite.
+
+#### Verifica
+
+Per $x\ne2$ lo scarto da quattro dopo la semplificazione è esattamente $|x-2|$. Dato $\varepsilon>0$ basta porre $\delta=\varepsilon$. Rimpiazzare il valore mancante con quattro dà la continuità proprio in quel punto.
 
 ### Esercizio 2. Una soglia esplicita
 
 Trova un $\delta$ adatto per mostrare $\lim_{x\to3}(2x-1)=5$.
 
+#### Suggerimento
+
+Scrivi l'errore in uscita come funzione dell'errore in ingresso. Quanto puoi permettere all'ingresso di allontanarsi?
+
 #### Soluzione
 
 La distanza dall'uscita desiderata è $|(2x-1)-5|=2|x-3|$. Dato $\varepsilon>0$, scegliamo $\delta=\varepsilon/2$. Quando $0<|x-3|<\delta$, la distanza è minore di $2\delta=\varepsilon$.
+
+#### Verifica
+
+Per $\varepsilon=0{,}1$, la scelta $\delta=0{,}05$ manda $(2{,}95,3{,}05)$ dentro $(4{,}9,5{,}1)$. Qualsiasi $\delta$ più grande ammetterebbe un punto a distanza $\varepsilon/2$ da tre, per cui l'errore sarebbe esattamente $\varepsilon$.

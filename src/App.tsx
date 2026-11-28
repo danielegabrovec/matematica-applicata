@@ -1,3 +1,6 @@
+import familyList from './generated/families.json';
+import type {FamilyInfo} from './practice/types';
+import { Sigma } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Bookmark, BookOpen, FlaskConical, FolderOpen, Info, Menu, MonitorCheck, NotebookPen, X } from 'lucide-react';
 import generated from './generated/chapters.json';
@@ -13,6 +16,14 @@ const chapters = generated as Chapter[];
 const first = chapters.find((chapter) => chapter.id === 'numeri-proporzioni');
 const exerciseCount = chapters.reduce((total, chapter) => total + (chapter.markdown.match(/^### Esercizio /gmi)?.length ?? 0), 0);
 
+const families = familyList as FamilyInfo[];
+const variantCount = families.reduce((sum,f)=>sum+f.size,0);
+const PracticeLibrary = lazy(()=>import('./practice/PracticeLibrary'));
+const PracticeReader = lazy(()=>import('./practice/PracticeReader'));
+const Worksheet = lazy(()=>import('./practice/Worksheet'));
+const NotebookPage = lazy(()=>import('./practice/NotebookPage'));
+const Glossary=lazy(()=>import('./Glossary'));
+const FormulaLibrary = lazy(() => import('./FormulaLibrary'));
 function getRoute() {
   const [pathname, query] = (window.location.hash.replace(/^#\/?/, '') || 'home').split('?');
   const [page, id, detail] = pathname.split('/');
@@ -42,7 +53,7 @@ function Home({ study }: { study: StudyState }) {
     <section className="hero">
       <div className="hero-copy"><span className="hero-label"><BookOpen size={16}/> Manuale interattivo di Daniele Gabrvoec</span>
         <h1>La matematica,<br/>da esplorare.</h1>
-        <p>{chapters.length} capitoli, {exerciseCount} esercizi svolti e {labs.length} laboratori. Dalle frazioni al controllo di un robot.</p>
+        <p>{chapters.length} capitoli e {labs.length} laboratori, dalle frazioni al controllo di un robot. {exerciseCount} problemi di capitolo e {variantCount.toLocaleString('it-IT')} varianti con svolgimento.</p>
         <div className="hero-actions">
           <a className="button hero-main" href={resume ? chapterPath(resume.id) : first ? chapterPath(first.id) : '#/indice'}>{resume ? 'Riprendi lo studio' : 'Inizia dalle basi'}<Icon name="right" size={18}/></a>
           <a className="button hero-alt" href={labPath('graph', 'copertina')}><Icon name="activity" size={17}/> Esplora in 3D</a>
@@ -95,6 +106,10 @@ export default function App() {
   const area = areas.find((entry) => entry.id === (chapter?.area ?? route.id));
   const lab = route.page === 'laboratorio' ? labs.find((entry) => entry.id === route.id) : undefined;
   const home = route.page === 'home';
+  const practicePages=['esercizi','pratica','scheda','quaderno'];
+  const series=route.page==='pratica'&&route.id?families.find(f=>f.id===route.id):undefined;
+  const number=Number(route.detail??1);
+  const practiceChapter=series&&chapters.find(c=>c.id===series.chapter);
   const inLabs = route.page === 'laboratori' || !!lab;
   const go = useCallback((href: string) => { if (location.hash !== href) location.hash = href; else setRoute(getRoute()); }, []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
@@ -125,12 +140,12 @@ export default function App() {
     const title = chapter?.title || lab?.title || (route.page === 'indice' ? area?.title || 'Indice' : '');
     document.title = (title ? title + ' · ' : '') + 'Matematica Applicata';
     const frame = requestAnimationFrame(() => {
-      if (!chapter || !route.detail) window.scrollTo(0, 0);
+      if (!(chapter && route.detail) && !(route.page === 'informazioni' && route.id)) window.scrollTo(0, 0);
     });
     return () => cancelAnimationFrame(frame);
   }, [route, chapter, lab, area]);
   const crumb = chapter ? chapter.title : lab ? lab.title : area && route.page === 'indice' ? area.short :
-    ({ home: 'Panoramica', indice: 'Indice completo', laboratori: 'Laboratori', preferiti: 'Preferiti', progetti: 'I miei progetti', esercizi: 'Eserciziario', informazioni: 'Informazioni e licenze' }[route.page] ?? 'Biblioteca');
+    ({ home: 'Panoramica', indice: 'Indice completo', laboratori: 'Laboratori', preferiti: 'Preferiti', progetti: 'I miei progetti', esercizi: 'Eserciziario', pratica:'Serie di allenamento', scheda:'Schede di prova', quaderno:'Il mio quaderno', formulario: 'Formulario', glossario:'Glossario e indice analitico', informazioni: 'Informazioni e licenze' }[route.page] ?? 'Biblioteca');
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={(e) => {e.preventDefault(); document.getElementById('main-content')?.focus();}}>Vai al contenuto</a>
     {mobileOpen && <button className="side-overlay" aria-label="Chiudi menu" onClick={() => setMobileOpen(false)}/>}
@@ -140,7 +155,8 @@ export default function App() {
       <nav className="side-nav">
         <a className={home ? 'selected' : ''} aria-current={home ? 'page' : undefined} href="#/"><Icon name="layout" size={19}/> Panoramica</a>
         <a className={route.page === 'indice' && !area ? 'selected' : ''} href="#/indice"><BookOpen size={19} strokeWidth={1.75}/> Indice completo</a>
-        <a className={route.page === 'esercizi' ? 'selected' : ''} href="#/esercizi"><NotebookPen size={18}/> Eserciziario</a>
+        <a className={practicePages.includes(route.page) ? 'selected' : ''} href="#/esercizi"><NotebookPen size={18}/> Eserciziario</a>
+        <a className={route.page === 'formulario' ? 'selected' : ''} href="#/formulario"><Sigma size={18}/> Formulario</a>
         <a className={inLabs ? 'selected' : ''} href="#/laboratori"><FlaskConical size={18} strokeWidth={1.75}/> Laboratori</a>
       </nav>
       <div className="side-label">Materie</div>
@@ -164,10 +180,16 @@ export default function App() {
         {home ? <Home study={study}/> : chapter ? <Suspense fallback={<div className="content-wrap muted">Apertura del capitolo…</div>}><Reader key={chapter.id} chapter={chapter} chapters={chapters} study={study} update={update} anchor={route.detail} openSolution={route.params.get('soluzione') === '1'}/></Suspense>
           : lab ? <LabHost key={route.key} kind={lab.id as LabId} preset={route.detail} id={route.params.get('progetto') ?? undefined} fresh={route.params.get('nuovo') === '1'} navigate={go}/>
           : route.page === 'indice' && area ? <ChapterList title={area.title} summary={area.description} entries={chapters.filter((entry) => entry.area === area.id)} study={study} back="#/indice"/>
-          : route.page === 'indice' ? <div className="content-wrap catalog"><header className="page-title"><h1>Indice completo</h1><p>{areas.length} materie per studiare dalle basi e ritrovare i concetti quando servono.</p></header><div className="area-cards">{areas.map(({id}) => <AreaCard key={id} id={id} study={study}/>)}</div></div>
+          : route.page === 'indice' ? <div className="content-wrap catalog"><header className="page-title"><h1>Indice completo</h1><p>{areas.length} materie per studiare dalle basi e ritrovare i concetti quando servono.</p><a className="text-link" href="#/glossario">Consulta il glossario e l’indice analitico →</a></header><div className="area-cards">{areas.map(({id}) => <AreaCard key={id} id={id} study={study}/>)}</div></div>
           : route.page === 'laboratori' ? <div className="content-wrap catalog"><header className="page-title"><h1>Laboratori</h1><p>Costruisci modelli, osserva i risultati e salva il tuo lavoro.</p></header><LabCards/></div>
-          : route.page === 'esercizi' ? <Workbook chapters={chapters} study={study}/>
-          : route.page === 'informazioni' ? <About/>
+          : route.page==='glossario'? <Suspense fallback={<p className="content-wrap">Apertura del glossario…</p>}><Glossary key={route.key} chapters={chapters} initial={route.params.get('q')??''}/></Suspense>
+          : route.page === 'formulario' ? <Suspense fallback={<p className="content-wrap">Apertura del formulario…</p>}><FormulaLibrary chapters={chapters}/></Suspense>
+          : route.page==='pratica' && !route.id ? <Suspense fallback={<p className="content-wrap">Apertura delle serie…</p>}><PracticeLibrary key={route.key} families={families} chapters={chapters} params={route.params} study={study}/></Suspense>
+          : series && practiceChapter && Number.isInteger(number) && number>=1 && number<=series.size ? <Suspense fallback={<p className="content-wrap">Apertura dell’esercizio…</p>}><PracticeReader key={route.key} family={series} n={number} chapter={practiceChapter} showSolution={route.params.get('soluzione')==='1'} study={study} update={update}/></Suspense>
+          : route.page==='scheda' ? <Suspense fallback={<p className="content-wrap">Apertura delle schede…</p>}><Worksheet key={route.key} chapters={chapters} families={families} params={route.params}/></Suspense>
+          : route.page==='quaderno' ? <Suspense fallback={<p className="content-wrap">Apertura del quaderno…</p>}><NotebookPage chapters={chapters} families={families}/></Suspense>
+          : route.page === 'esercizi' ? <Workbook chapters={chapters} study={study} families={families}/>
+          : route.page === 'informazioni' ? <About article={route.id}/>
           : route.page === 'preferiti' ? <ChapterList title="Preferiti" entries={chapters.filter((entry) => study.bookmarks.includes(entry.id))} study={study}/>
           : route.page === 'progetti' ? <Projects/>
           : <div className="content-wrap catalog"><h1>Pagina non disponibile</h1><a className="text-link" href="#/indice">Vai all’indice <Icon name="right" size={17}/></a></div>}

@@ -55,15 +55,27 @@ Calcola prima parentesi e potenze, poi prodotti e divisioni, infine somme e sott
 
 Somma $5/6$ e $7/15$ e stabilisci fra quali interi consecutivi cade il risultato.
 
+#### Suggerimento
+
+Cerca un numero che sia multiplo sia di $6$ sia di $15$. Prima di fare il calcolo esatto, confronta $7/15$ con ciò che manca a $5/6$ per arrivare a uno.
+
 #### Soluzione
 
 Il minimo comune multiplo fra $6$ e $15$ è $30$. Portiamo entrambe le frazioni al denominatore comune: $5/6=25/30$ e $7/15=14/30$. Il risultato è $39/30=13/10$. Poiché $10<13<20$, la somma è fra $1$ e $2$.
 
 ![Venticinque trentesimi più quattordici trentesimi. Dopo l’intero restano nove celle su trenta.](/figures/lettura-frazioni.svg)
 
+#### Verifica
+
+Poiché $7/15>1/6$, la somma supera $5/6+1/6=1$. Poiché ciascuna frazione è minore di uno, la somma resta sotto due.
+
 ### Esercizio 2. Prezzo iniziale
 
 Un prezzo scende del $15\%$ e poi aumenta del $10\%$. Dopo le due variazioni è $187$ euro. Trova il prezzo prima delle variazioni.
+
+#### Suggerimento
+
+Rappresenta ogni variazione con un fattore. Il secondo fattore si applica al prezzo già scontato.
 
 #### Soluzione
 
@@ -71,18 +83,38 @@ Se $P$ è il prezzo iniziale, dopo lo sconto vale $0{,}85P$. L'aumento si applic
 
 ![I tre prezzi sulla stessa scala. L’aumento si applica alla seconda barra.](/figures/lettura-prezzo.svg)
 
+#### Verifica
+
+La differenza fra $200$ e $187$ è $13$ euro. È il $6{,}5\%$ di $200$, coerente con il fattore complessivo $1-0{,}065=0{,}935$.
+
 ### Esercizio 3. Scala e unità
 
 Una pianta usa la scala $1:250$. Un tratto misura $4{,}8$ cm sul foglio. Quanto misura nella realtà in metri?
+
+#### Suggerimento
+
+Mantieni la stessa unità ai due lati della scala, poi converti la misura reale in metri.
 
 #### Soluzione
 
 Un centimetro sulla pianta rappresenta $250$ cm reali. Perciò $4{,}8\cdot250=1200$ cm. Ogni metro contiene $100$ cm, quindi il tratto misura $1200/100=12$ m.
 
+#### Verifica
+
+Tornando dalla realtà alla pianta, $12$ m valgono $1200$ cm e la divisione per $250$ dà esattamente $4{,}8$ cm.
+
 ### Esercizio 4. Prima il prodotto
 
 Calcola $-2/3+(5/6)(3/5)$ come frazione ridotta.
 
+#### Suggerimento
+
+Calcola il prodotto prima della somma. Nel prodotto puoi semplificare il $5$ comune ai due fattori.
+
 #### Soluzione
 
 Il prodotto vale $15/30=1/2$. Trasformiamo $-2/3$ in $-4/6$ e $1/2$ in $3/6$. La somma è $-1/6$. Il segno è coerente con il fatto che stiamo sommando un mezzo a un numero più piccolo di $-1/2$.
+
+#### Verifica
+
+Se il risultato è $-1/6$, togliere il primo addendo restituisce $-1/6+2/3=1/2$, proprio il prodotto dei due fattori.

@@ -1,4 +1,9 @@
-import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import {notebookEntries,type Attempt} from './lib/notebook';
+import checks from '../content/controlli.json';
+import Navigation from './practice/Navigation';
+import {exportNotes} from './practice/notes';
+import type {FamilyInfo} from './practice/types';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Check, FileText, Layers3, Network, NotebookPen, Route } from 'lucide-react';
 import { areas, chapterPath, chapterSections, type Chapter } from './lib/catalog';
 import { type StudyState } from './lib/projects';
@@ -110,11 +115,16 @@ export function StudyPaths({ chapters, study }: { chapters: Chapter[]; study: St
   );
 }
 
-export function Workbook({ chapters, study }: { chapters: Chapter[]; study: StudyState }) {
+export function Workbook({ chapters, study, families }: { chapters: Chapter[]; study: StudyState;families:FamilyInfo[] }) {
   const [area, setArea] = useState('');
   const [query, setQuery] = useState('');
   const [review, setReview] = useState('tutti');
   const [illustrated, setIllustrated] = useState(false);
+  const [numeric,setNumeric]=useState(false);
+  const [notesOnly,setNotesOnly]=useState(false);
+  const [book,setBook]=useState(new Map<string,Attempt>());
+  const [bookIssue,setBookIssue]=useState(false);
+  useEffect(()=>{let active=true;notebookEntries().then(entries=>{if(active)setBook(entries);}).catch(()=>{if(active)setBookIssue(true);});return ()=>{active=false;};},[]);
   const [page, setPage] = useState(0);
   const all = useMemo(
     () =>
@@ -141,7 +151,7 @@ export function Workbook({ chapters, study }: { chapters: Chapter[]; study: Stud
   const found = all.filter(
     (e) =>
       (!area || e.chapter.area === area) &&
-      (!illustrated || e.visual) &&
+      (!illustrated || e.visual) && (!numeric || Object.hasOwn(checks,e.key)) && (!notesOnly || book.has(e.key)) &&
       (review === 'tutti' || reviewed.has(e.key) === (review === 'ripassati')) &&
       words.every((w) =>
         normalize(e.title + ' ' + e.chapter.title + ' ' + e.chapter.aliases.join(' ')).includes(w),
@@ -154,10 +164,10 @@ export function Workbook({ chapters, study }: { chapters: Chapter[]; study: Stud
       <header className="page-title">
         <h1>Eserciziario</h1>
         <p>
-          Scegli un problema. Puoi tentare la soluzione nel capitolo, aprire lo svolgimento e segnare ciò
-          che hai ripassato.
+          {all.length} problemi dei capitoli e {families.reduce((sum,f)=>sum+f.size,0).toLocaleString('it-IT')} varianti in {families.length} serie. Qui trovi i problemi che accompagnano la teoria. Le serie offrono altra pratica sul metodo scelto.
         </p>
       </header>
+      <Navigation page="capitoli"/><p className="study-guide-links"><a className="text-link" href="#/informazioni/prove-di-sintesi">Prove di sintesi per materia →</a><a className="text-link" href="#/informazioni/guida-studio">Guida allo studio e alla correzione →</a></p>
       <div className="work-filters">
         <label>
           Cerca un esercizio
@@ -213,11 +223,17 @@ export function Workbook({ chapters, study }: { chapters: Chapter[]; study: Stud
           />
           Soluzione illustrata
         </label>
+        <label className="work-check"><input type="checkbox" checked={numeric} onChange={e=>{setNumeric(e.target.checked);setPage(0);}}/>Controllo numerico</label>
+        <label className="work-check"><input type="checkbox" checked={notesOnly} onChange={e=>{setNotesOnly(e.target.checked);setPage(0);}}/>Con i miei tentativi</label>
       </div>
       <p className="result-count" role="status">
         {found.length} {found.length === 1 ? 'esercizio' : 'esercizi'}
         {found.length > 20 && ' · Pagina ' + (current + 1) + ' di ' + (last + 1)}
       </p>
+      {bookIssue && <p role="status">Quaderno locale non disponibile.</p>}
+      {book.size>0 && <button className="button secondary export-notes" onClick={()=>{
+        exportNotes(book,chapters,families);
+      }}>Esporta i miei tentativi (.txt)</button>}
       <div className="work-results">
         {found.slice(current * 20, current * 20 + 20).map((e) => (
           <a href={chapterPath(e.chapter.id, e.anchor)} key={e.key}>
@@ -251,7 +267,7 @@ const documents = [
   ['Testi e figure · CC BY 4.0', 'licenze/LICENSE-CONTENUTI.txt'],
   ['Licenze delle dipendenze', 'third-party-notices.txt'],
 ] as const;
-export function About() {
+export function About({article}: {article?:string}) {
   const [file, setFile] = useState('');
   const currentRequest = useRef(0);
   const [body, setBody] = useState('');
@@ -283,10 +299,12 @@ export function About() {
           universitari citati nei capitoli hanno guidato la scelta degli argomenti. Le spiegazioni, le
           figure didattiche e gli esercizi sono originali.
         </p>
+        <h2>Collana in PDF</h2>
+        <p>Ogni materia ha un volume di teoria e un eserciziario con le serie risolte. Dopo aver scaricato e aperto l’archivio puoi leggere i PDF offline.</p>
+        <p><a className="text-link" href={'https://github.com/danielegabrovec/matematica-applicata/releases/download/v'+version+'/Matematica-Applicata-'+version+'-Volumi-PDF.zip'} target="_blank" rel="noreferrer">Scarica i 22 volumi da GitHub</a></p>
         <h2>Il tuo spazio di studio</h2>
         <p>
-          Preferiti, ripasso e progetti sono salvati in questo profilo sul dispositivo. Puoi esportare i
-          progetti dal laboratorio. I collegamenti alle fonti esterne richiedono Internet.
+          Preferiti, appunti, ripasso e progetti sono salvati in questo profilo sul dispositivo. Puoi esportare il quaderno dall’eserciziario e i progetti dal laboratorio. I collegamenti alle fonti esterne richiedono Internet.
         </p>
         <h2>Condizioni di riuso</h2>
         <p>
@@ -309,7 +327,7 @@ export function About() {
           </div>
         )}
         <Suspense fallback={<p>Caricamento degli indici…</p>}>
-          <EditorialSources />
+          <EditorialSources active={article}/>
         </Suspense>
         <p>
           <a

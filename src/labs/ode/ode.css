@@ -1,0 +1,25 @@
+.ode-lab { display: grid; gap: 1rem; min-width: 0; }
+.ode-lab > .lab-panel { min-width: 0; }
+.ode-lab h2 { font-size: 1.2rem; }
+.ode-presets { display: flex; align-items: end; gap: .6rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.ode-inputs { display: grid; gap: .6rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.ode-lab .field { min-width: 0; }
+.ode-lab .field input, .ode-lab .field select {
+  width: 100%;
+  min-width: 0;
+  padding: .45rem .65rem;
+  border: 1px solid #a9bab2;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.ode-plot-scroll { max-width: 100%; overflow-x: auto; }
+.ode-plot-scroll > svg { width: 100%; min-width: 450px; max-height: 340px; display: block; }
+.ode-plot-scroll:focus-visible, .ode-scroll:focus-visible { outline: 2px solid #176751; outline-offset: 2px; }
+.ode-plot button, .ode-lab details { margin: .8rem 0; }
+.ode-lab table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.ode-lab caption { text-align: left; font-weight: 650; }
+.ode-lab td, .ode-lab th { text-align: left; border-bottom: 1px solid #d3ded8; padding: .38rem .6rem; }
+.ode-lab thead { background: #edf4ef; }
+.ode-scroll { max-height: 320px; overflow: auto; }
+.ode-lab details summary { font-weight: 650; color: #175b48; }

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-labelledby="titolo descrizione">
+  <title id="titolo">Passaggio in avanti e gradiente</title>
+  <desc id="descrizione">Il valore x pari a 2 entra nella rete. Le due somme interne e tanh valgono zero e la probabilità vale un mezzo. La derivata si propaga a sinistra.</desc>
+  <rect x="0" y="0" width="820" height="350" fill="#eef4fc" rx="20" stroke="none"/>
+  <rect x="14" y="14" width="792" height="322" fill="#fff" rx="15" stroke="#dbe8f3"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="42" y="52" fill="#143250" font-size="24" font-weight="740" text-anchor="start">Passaggio in avanti e gradiente</text>
+    <defs><marker id="avanti" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#2052ba"/></marker><marker id="indietro" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9Z" fill="#b34822"/></marker></defs>
+    <text x="53" y="86" fill="#2052ba" font-size="16" font-weight="710" text-anchor="start">Passaggio in avanti</text>
+    <path d="M185 149L197 149" fill="none" stroke="#2052ba" stroke-width="2.4" stroke-linecap="round"  marker-end="url(#avanti)"/>
+    <path d="M330 149L342 149" fill="none" stroke="#2052ba" stroke-width="2.4" stroke-linecap="round"  marker-end="url(#avanti)"/>
+    <path d="M475 149L487 149" fill="none" stroke="#2052ba" stroke-width="2.4" stroke-linecap="round"  marker-end="url(#avanti)"/>
+    <path d="M620 149L632 149" fill="none" stroke="#2052ba" stroke-width="2.4" stroke-linecap="round"  marker-end="url(#avanti)"/>
+    <rect x="54" y="111" width="131" height="78" fill="#edf3fc" rx="9" stroke="#dce8f2"/>
+    <text x="119.5" y="138" fill="#567187" font-size="14" font-weight="650" text-anchor="middle">Ingresso</text>
+    <text x="119.5" y="165" fill="#143250" font-size="15" font-weight="720" text-anchor="middle">x = 2</text>
+    <rect x="199" y="111" width="131" height="78" fill="#e9f5f0" rx="9" stroke="#dce8f2"/>
+    <text x="264.5" y="138" fill="#567187" font-size="14" font-weight="650" text-anchor="middle">Somma nascosta</text>
+    <text x="264.5" y="165" fill="#143250" font-size="15" font-weight="720" text-anchor="middle">s = 0</text>
+    <rect x="344" y="111" width="131" height="78" fill="#edf3fc" rx="9" stroke="#dce8f2"/>
+    <text x="409.5" y="138" fill="#567187" font-size="14" font-weight="650" text-anchor="middle">Attivazione</text>
+    <text x="409.5" y="165" fill="#143250" font-size="15" font-weight="720" text-anchor="middle">a = tanh 0 = 0</text>
+    <rect x="489" y="111" width="131" height="78" fill="#e9f5f0" rx="9" stroke="#dce8f2"/>
+    <text x="554.5" y="138" fill="#567187" font-size="14" font-weight="650" text-anchor="middle">Score</text>
+    <text x="554.5" y="165" fill="#143250" font-size="15" font-weight="720" text-anchor="middle">z = 0</text>
+    <rect x="634" y="111" width="131" height="78" fill="#edf3fc" rx="9" stroke="#dce8f2"/>
+    <text x="699.5" y="138" fill="#567187" font-size="14" font-weight="650" text-anchor="middle">Probabilità</text>
+    <text x="699.5" y="165" fill="#143250" font-size="15" font-weight="720" text-anchor="middle">p = 1/2</text>
+    <path d="M699 192V215H267" fill="none" stroke="#b34822" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#indietro)"/>
+    <text x="53" y="218" fill="#b34822" font-size="16" font-weight="710" text-anchor="start">Gradiente</text>
+    <text x="263" y="246" fill="#b34822" font-size="16" font-weight="730" text-anchor="middle">δs = −3/2</text>
+    <text x="554" y="246" fill="#b34822" font-size="16" font-weight="730" text-anchor="middle">δz = −1/2</text>
+    <rect x="54" y="270" width="712" height="42" fill="#f7faff" rx="8" stroke="#dce8f2"/>
+    <text x="409" y="296" fill="#143250" font-size="15" font-weight="640" text-anchor="middle">∂L/∂u = −3   ·   ∂L/∂c = −3/2   ·   ∂L/∂v = 0   ·   ∂L/∂b = −1/2</text>
+  </g>
+</svg>

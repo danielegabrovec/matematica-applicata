@@ -41,14 +41,30 @@ Per osservare la carica dell'esercizio 2, traccia `5*(1-exp(-x))` interpretando 
 
 Con $V_s=9$ V, $R_1=2$ kΩ e $R_2=1$ kΩ, calcola corrente e uscita.
 
+#### Suggerimento
+
+Disegna la maglia e osserva quante correnti indipendenti possono attraversare le due resistenze in serie.
+
 #### Soluzione
 
 La resistenza totale è $3$ kΩ e la corrente comune è $9/3000=3$ mA. La tensione ai capi di $R_2$ è $1000\cdot0{,}003=3$ V. L'altra caduta è $6$ V e la loro somma verifica i $9$ V della sorgente.
+
+#### Verifica
+
+Le cadute sono 6 V e 3 V. La somma è la tensione di alimentazione e in entrambe le resistenze scorre la stessa corrente.
 
 ### Esercizio 2. Punto di un transitorio
 
 Con $R=10$ kΩ, $C=100$ µF, $V_s=5$ V e $v(0)=0$, trova $v(1\,\mathrm s)$.
 
+#### Suggerimento
+
+Trova il prodotto tra resistenza e capacità, poi esprimi il tempo come multiplo di questa costante.
+
 #### Soluzione
 
 Convertendo le unità, $RC=10^4\cdot10^{-4}\,\mathrm s=1\,\mathrm s$. Quindi $v(1)=5(1-e^{-1})$ V, circa $3{,}16$ V. È circa il $63{,}2\%$ della tensione finale.
+
+#### Verifica
+
+Dopo una costante di tempo resta ancora il 36,8% della distanza dal valore finale. Confronta 5−3,16 V con questa previsione.

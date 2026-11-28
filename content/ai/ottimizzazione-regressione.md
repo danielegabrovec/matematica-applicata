@@ -36,14 +36,30 @@ La regressione ridge aggiunge una penalità $\lambda\|w\|^2/2$ con $\lambda>0$. 
 
 Stima $w$ nel modello $\widehat y=wx$ dai dati $(1,2),(2,3)$.
 
+#### Suggerimento
+
+Scrivi l'errore quadratico rispetto all'unico coefficiente $w$. Deriva anche l'argomento $2w-3$ del secondo quadrato.
+
 #### Soluzione
 
 $L(w)=((w-2)^2+(2w-3)^2)/2$, quindi $L'(w)=5w-8$. Il punto stazionario è $w=8/5$ e la derivata seconda è positiva, perciò è il minimo unico. I residui previsione meno realtà sono $-2/5$ e $1/5$. La combinazione pesata $1(-2/5)+2(1/5)$ è zero.
+
+#### Verifica
+
+Con $w=8/5$ la perdita vale $1/10$. Per qualunque incremento $\varepsilon$, sviluppando i due quadrati si ottiene $L(8/5+\varepsilon)=1/10+5\varepsilon^2/2$.
 
 ### Esercizio 2. Passo e aumento della perdita
 
 Per $L(w)=2(w-3)^2$ parti da $w_0=0$. Calcola un passo con $\eta=1/4$ e con $\eta=1$.
 
+#### Suggerimento
+
+Usa il medesimo gradiente in $w_0$ per entrambi i passi, poi valuta la perdita alla nuova posizione.
+
 #### Soluzione
 
 Il gradiente in zero è $-12$. Con $\eta=1/4$ otteniamo $w_1=3$ e perdita zero. Con $\eta=1$ otteniamo $w_1=12$ e perdita $162$, superiore ai $18$ iniziali. Il fattore d'errore $1-4\eta=-3$ ha modulo maggiore di uno.
+
+#### Verifica
+
+Il primo passo annulla la distanza da $3$. Il secondo triplica la distanza iniziale, quindi la perdita diventa nove volte $18$, uguale a $162$.

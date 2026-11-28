@@ -36,24 +36,48 @@ Il residuo è ortogonale ai precedenti perché i $q_i$ sono ortonormali. È non 
 
 Ortonormalizza $b_1=(2,0)$ e $b_2=(3,2)$.
 
+#### Suggerimento
+
+Prima normalizza $b_1$. Poi sottrai a $b_2$ soltanto la sua componente lungo la prima direzione unitaria.
+
 #### Soluzione
 
 Normalizziamo $b_1$ in $q_1=(1,0)$. La proiezione di $b_2$ su $q_1$ è $3q_1=(3,0)$. Il residuo è $(0,2)$, di norma due. Normalizzandolo otteniamo $q_2=(0,1)$. I due versori hanno prodotto scalare zero e generano il piano.
 
 ![La proiezione orizzontale di tre due è tre zero. Il residuo verticale zero due diventa il secondo versore dopo la normalizzazione.](/figures/fond-ortogonalita-gram-schmidt.svg)
 
+#### Verifica
+
+I due versori ricostruiscono i dati come $b_1=2q_1$ e $b_2=3q_1+2q_2$. I coefficienti corrispondenti formano un triangolare superiore, come deve accadere in una fattorizzazione QR.
+
 ### Esercizio 2. Quel vettore è nel nucleo?
 
 Per $A=\begin{pmatrix}1&2&1\\0&1&1\end{pmatrix}$, trova una base del nucleo.
+
+#### Suggerimento
+
+Risolvi le due equazioni omogenee e scegli come parametro una variabile che resta libera.
 
 #### Soluzione
 
 La seconda equazione dà $x_2=-x_3$. La prima diventa $x_1-2x_3+x_3=0$, quindi $x_1=x_3$. Il nucleo è generato da $(1,-1,1)$. I prodotti scalari con le due righe sono $1-2+1=0$ e $-1+1=0$, coerenti con il complemento ortogonale.
 
+#### Verifica
+
+La prima e la seconda colonna sono indipendenti, quindi il rango è due. Con tre incognite il nucleo ha dimensione uno e il vettore trovato, essendo un elemento non nullo del nucleo, lo genera.
+
 ### Esercizio 3. La misura migliore lungo una colonna
 
 Stima il parametro $u$ che approssima $(5,2,1)$ con $u(1,1,1)$.
 
+#### Suggerimento
+
+Trova il coefficiente della proiezione di $(5,2,1)$ sulla retta generata da $(1,1,1)$.
+
 #### Soluzione
 
 Il coefficiente della proiezione è il rapporto $(5+2+1)/(1+1+1)=8/3$. Il residuo è $(7/3,-2/3,-5/3)$ e la somma delle componenti è zero. Il residuo è quindi ortogonale alla colonna. Ogni ulteriore spostamento lungo la colonna aggiunge il suo quadrato alla distanza per Pitagora.
+
+#### Verifica
+
+Espandendo direttamente la somma degli errori quadratici otteniamo $3u^2-16u+30=3(u-8/3)^2+26/3$. Questa forma canonica mostra lo stesso minimo.

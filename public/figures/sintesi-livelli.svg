@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 698 430" role="img" aria-labelledby="title description">
+  <title id="title">Curve di livello e tangente</title>
+  <desc id="description">Tre ellissi centrate nell’origine rappresentano le quote 2, 8 e 18. Il punto P (2,1) appartiene all’ellisse 8, toccata dalla retta tratteggiata di pendenza −1/2.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; fill: #263953; }
+    .tick { font-size: 14px; fill: #4e6180; }
+    .axis { font-size: 15px; font-weight: 600; }
+    .label { font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="698" height="430" rx="12" fill="#ffffff" />
+  <rect x="56.00" y="42.00" width="576.60" height="325.50" fill="#f9fbff" stroke="#dce5f1" stroke-width="1" />
+  <line x1="93.20" y1="367.50" x2="93.20" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="217.20" y1="367.50" x2="217.20" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="465.20" y1="367.50" x2="465.20" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="589.20" y1="367.50" x2="589.20" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="330.30" x2="632.60" y2="330.30" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="268.30" x2="632.60" y2="268.30" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="144.30" x2="632.60" y2="144.30" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="82.30" x2="632.60" y2="82.30" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="206.30" x2="632.60" y2="206.30" stroke="#8196b4" stroke-width="1.4" />
+  <line x1="341.20" y1="367.50" x2="341.20" y2="42.00" stroke="#8196b4" stroke-width="1.4" />
+  <ellipse cx="341.20" cy="206.30" rx="87.68" ry="43.84" fill="none" stroke="#91aad8" stroke-width="1.7" />
+  <ellipse cx="341.20" cy="206.30" rx="175.36" ry="87.68" fill="none" stroke="#2162d4" stroke-width="3" />
+  <ellipse cx="341.20" cy="206.30" rx="263.04" ry="131.52" fill="none" stroke="#91aad8" stroke-width="1.7" />
+  <line x1="353.60" y1="88.50" x2="589.20" y2="206.30" stroke="#128577" stroke-width="2.5" stroke-dasharray="7 5" />
+  <circle cx="465.20" cy="144.30" r="4.2" fill="#2162d4" stroke="#ffffff" stroke-width="1.2" />
+  <text x="474.20" y="133.30" text-anchor="start" class="label">P</text>
+  <text x="285.40" y="165.30" text-anchor="start" class="label">2</text>
+  <text x="206.20" y="136.30" text-anchor="start" class="label">8</text>
+  <text x="141.20" y="105.30" text-anchor="start" class="label">18</text>
+  <text x="93.20" y="391.50" text-anchor="middle" class="tick">−4</text>
+  <text x="217.20" y="391.50" text-anchor="middle" class="tick">−2</text>
+  <text x="341.20" y="391.50" text-anchor="middle" class="tick">0</text>
+  <text x="465.20" y="391.50" text-anchor="middle" class="tick">2</text>
+  <text x="589.20" y="391.50" text-anchor="middle" class="tick">4</text>
+  <text x="47.00" y="335.30" text-anchor="end" class="tick">−2</text>
+  <text x="47.00" y="273.30" text-anchor="end" class="tick">−1</text>
+  <text x="47.00" y="149.30" text-anchor="end" class="tick">1</text>
+  <text x="47.00" y="87.30" text-anchor="end" class="tick">2</text>
+  <text x="632.60" y="414.50" text-anchor="end" class="axis">x</text>
+  <text x="56.00" y="27.00" text-anchor="start" class="axis">y</text>
+</svg>

@@ -16,7 +16,10 @@ export const labs = [
   { id: 'graph', title: 'Grafici 2D e 3D', description: 'Traccia funzioni, superfici e curve di livello.', icon: 'activity', color: 'blue' },
   { id: 'geometry', title: 'Geometria dinamica', description: 'Costruisci figure nel piano e nello spazio.', icon: 'triangle', color: 'teal' },
   { id: 'calculator', title: 'Calcolo e dati', description: 'Calcola, risolvi sistemi e analizza dati.', icon: 'calculator', color: 'violet' },
+  { id: 'ode', title: 'Equazioni differenziali', description: 'Confronta Eulero, Heun e Runge–Kutta al variare del passo.', icon: 'waves', color: 'violet' },
   { id: 'circuit', title: 'Circuiti digitali', description: 'Collega porte logiche e misura i segnali.', icon: 'cpu', color: 'blue' },
+  { id: 'algorithms', title: 'Algoritmi su grafi', description: 'Confronta visite e cammini minimi passo per passo.', icon: 'network', color: 'teal' },
+  { id: 'cpu', title: 'Processore passo per passo', description: 'Segui un programma tra istruzioni, registri e memoria.', icon: 'cpu', color: 'violet' },
   { id: 'robot', title: 'Robotica 3D', description: 'Configura un braccio e studiane il moto.', icon: 'bot', color: 'teal' },
 ] as const;
 export type AreaId = typeof areas[number]['id'];

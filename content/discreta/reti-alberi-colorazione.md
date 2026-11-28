@@ -38,24 +38,48 @@ In una colorazione propria due vertici adiacenti ricevono colori diversi. Per as
 
 Siano $AB=1$, $BC=2$, $AC=3$, $BD=4$, $CD=5$ e $AD=8$. Applica Kruskal. Indica l'arco scartato prima di ottenere l'albero e confronta il cammino da $A$ a $C$ nell'albero con quello del grafo.
 
+#### Suggerimento
+
+Ordina gli archi per peso. Prima di scegliere ciascun arco, verifica se i suoi estremi sono in componenti distinte.
+
 #### Soluzione
 
 Si aggiungono $AB$ e $BC$. A quel punto $A,B,C$ sono nella stessa componente. $AC$ produrrebbe un ciclo e si scarta. $BD$ collega $D$, finora isolato, perciò si aggiunge. Il costo è $1+2+4=7$. Nell'albero da $A$ a $C$ si percorre $A$–$B$–$C$ con costo $3$. Nel grafo l'arco diretto costa anch'esso $3$. Le due scelte ottimizzano criteri diversi, benché il costo del cammino coincida in questo caso.
 
 ![Quattro stazioni con archi AB 1, BC 2 e BD 4 selezionati e AC 3 scartato perché forma un ciclo](/figures/dig-kruskal-rete.svg)
 
+#### Verifica
+
+Tre archi su quattro nodi bastano perché gli archi scelti connettono tutti i vertici. $A,B,C$ formano già una componente al momento di esaminare $AC$.
+
 ### Esercizio 2. Disegnare senza ripassare gli archi
 
 Un grafo consiste nel quadrato $ABCD$ con diagonale $AC$. Esiste un circuito euleriano? Se esiste un percorso aperto, indicane uno.
+
+#### Suggerimento
+
+Conta quante volte ciascun vertice compare come estremo. In un percorso euleriano aperto solo i due estremi possono avere grado dispari.
 
 #### Soluzione
 
 I vertici $A$ e $C$ hanno grado $3$, mentre $B$ e $D$ hanno grado $2$. Non esiste un circuito euleriano. Esiste un percorso che parte in uno dei due vertici dispari e finisce nell'altro. Per esempio $A$–$B$–$C$–$D$–$A$–$C$ percorre i quattro lati e la diagonale una volta ciascuno.
 
+#### Verifica
+
+Spunta i cinque archi lungo $A,B,C,D,A,C$. Si usano i quattro lati una volta e la diagonale una volta. Inizio e fine sono precisamente i due vertici dispari.
+
 ### Esercizio 3. Due fasce orarie
 
 I conflitti fra attività sono $AB$, $BC$, $CD$, $DA$, $CE$. Assegna due fasce a tutte le attività. Che cosa cambia aggiungendo il vincolo $AC$?
 
+#### Suggerimento
+
+Assegna il secondo orario ai vicini di $A$ e propaga i vincoli. Con l'arco extra controlla se si forma un ciclo dispari.
+
 #### Soluzione
 
 Metti $A$ nella prima fascia. I vicini $B$ e $D$ vanno nella seconda. Da $B$ e $D$ si deduce che $C$ va nella prima. Da $C$ si deduce che $E$ va nella seconda. I cinque archi iniziali sono rispettati. Il nuovo arco $AC$ unisce i due elementi della prima fascia e crea il triangolo $ABC$. Un ciclo di tre vertici richiede tre fasce. Lasciare $C$ nella terza e mantenere le altre assegnazioni rispetta tutti i vincoli.
+
+#### Verifica
+
+Nella prima assegnazione, i lati $AB,BC,CD,DA$ alternano le due fasce e anche $CE$ le distingue. Dopo l'aggiunta, nel triangolo $ABC$ tutte le coppie sono in conflitto.

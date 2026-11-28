@@ -1,6 +1,6 @@
 import { compileExpression } from '../../lib/expression'
 import { analyzeData, simulate } from './data'
-import type { Simulation } from './data'
+import type { HistogramBin, Simulation } from './data'
 import { lu, qr, readMatrix, solveSystem, svd } from './matrix'
 import type { Matrix } from './matrix'
 import { derivative, findZeros, integrate } from './numerical'
@@ -11,7 +11,13 @@ import { convertUnits } from './units'
 
 export type Cell = string | number | null
 export type ResultsTable = { title: string; columns: string[]; rows: Cell[][] }
-export type Series = { title: string; xLabel: string; yLabel: string; points: [number, number][]; line?: [number, number][] }
+export type Series = {
+  title: string; description?: string; xLabel: string; yLabel: string;
+  points: [number, number][]; line?: [number, number][];
+  pointLabel?: string; lineLabel?: string; zeroReference?: boolean;
+}
+export type Histogram = { title: string; description: string; xLabel: string; yLabel: string; bins: HistogramBin[] }
+export type Chart = Series | Histogram
 export type Result = {
   headline: Cell
   label: string
@@ -20,6 +26,8 @@ export type Result = {
   tables?: ResultsTable[]
   matrices?: [string, Matrix][]
   plot?: Series
+  additionalPlots?: Chart[]
+  columnNames?: string[]
   note?: string
   raw?: unknown
 }
@@ -179,30 +187,80 @@ function calculateStats(form: CalculatorForm): Result {
   const { regression } = output
   const measures = ['Campioni', 'Media', 'Varianza campionaria', 'Deviazione standard', 'Minimo', 'Primo quartile', 'Mediana', 'Terzo quartile', 'Massimo']
   const keys = ['n', 'mean', 'variance', 'deviation', 'min', 'q1', 'median', 'q3', 'max'] as const
-  const columns = ['Misura', output.xName, ...(output.y ? [output.yName] : [])]
+  const columns = ['Misura', output.xName, ...(output.yName ? [output.yName] : [])]
+  const firstSummary = output.x ?? output.y
   const result: Result = {
-    headline: regression?.slope ?? output.x.mean, label: regression ? 'Pendenza retta OLS' : 'Media di ' + output.xName,
-    method: 'Varianza con divisore n−1, quartili per interpolazione lineare e regressione ai minimi quadrati sulle coppie complete.',
-    metrics: [['Righe totali', output.count], ['X mancanti o non numeriche', output.invalidX]],
-    tables: [{ title: 'Statistiche per colonna', columns, rows: measures.map((label, i) => [label, output.x[keys[i]], ...(output.y ? [output.y[keys[i]]] : [])]) }],
-    raw: output,
+    headline: regression?.slope ?? firstSummary?.mean ?? 'Nessun valore numerico',
+    label: regression ? 'Pendenza retta OLS' : firstSummary ? 'Media di ' + (output.x ? output.xName : output.yName) : 'Esito della lettura',
+    method: 'Statistiche sulle celle numeriche di ciascuna colonna. La regressione usa solo righe in cui x e y sono entrambi numerici.',
+    metrics: [['Righe dati', output.count], ['X vuote', output.missingX], ['X non numeriche', output.nonNumericX]],
+    tables: [{
+      title: 'Statistiche per colonna', columns, rows: measures.map((label, i) => [
+        label, output.x?.[keys[i]] ?? (keys[i] === 'n' ? 0 : null),
+        ...(output.yName ? [output.y?.[keys[i]] ?? (keys[i] === 'n' ? 0 : null)] : []),
+      ]),
+    }],
+    additionalPlots: [], columnNames: output.headers, raw: output,
   }
-  if (output.yName) result.metrics?.push(['Y mancanti o non numeriche', output.invalidY], ['Coppie complete', output.paired])
-  if (regression) {
-    const points = regression.series.map(({ x, y }): [number, number] => [x, y])
-    const sorted = [...regression.series].sort((a, b) => a.x - b.x)
-    const first = sorted[0]
-    const last = sorted[sorted.length - 1]
-    result.plot = {
-      title: 'Diagramma di dispersione e retta stimata', xLabel: output.xName, yLabel: output.yName,
-      points, line: [[first.x, first.predicted], [last.x, last.predicted]],
+  if (output.yName) {
+    result.metrics?.push(['Y vuote', output.missingY], ['Y non numeriche', output.nonNumericY], ['Coppie complete', output.paired])
+    if (output.paired > 0) {
+      result.plot = {
+        title: 'Diagramma di dispersione', xLabel: output.xName, yLabel: output.yName,
+        description: output.paired + ' coppie complete su ' + output.count + ' righe.',
+        points: output.pairs.map(({ x, y }) => [x, y]), pointLabel: 'Osservazioni',
+      }
     }
+  }
+  if (regression) {
+    const first = regression.series.reduce((best, point) => point.x < best.x ? point : best)
+    const last = regression.series.reduce((best, point) => point.x > best.x ? point : best)
+    if (result.plot) {
+      result.plot.title = 'Dispersione e retta dei minimi quadrati'
+      result.plot.description += ' La retta mostra il valore medio stimato nel campo osservato. La pendenza misura la variazione stimata di y per unità di x.'
+      result.plot.line = [[first.x, first.predicted], [last.x, last.predicted]]
+      result.plot.lineLabel = 'Retta stimata'
+    }
+    result.additionalPlots?.push({
+      title: 'Residui rispetto ai valori stimati', xLabel: 'Stima di ' + output.yName, yLabel: 'Residuo (osservato − stimato)',
+      description: 'Un residuo positivo indica una sottostima. Una curva o una dispersione crescente suggeriscono di esaminare il modello.',
+      points: regression.series.map(({ predicted, residual }) => [predicted, residual]),
+      pointLabel: 'Residui', zeroReference: true,
+    })
     result.metrics?.push(['Intercetta', regression.intercept], ['Correlazione di Pearson', regression.correlation], ['R²', regression.rSquared], ['RMSE', regression.rmse])
     result.tables?.push({
       title: 'Osservazioni e residui', columns: ['Riga dati', output.xName, output.yName, 'Valore stimato', 'Residuo'],
       rows: regression.series.map(({ row, x, y, predicted, residual }) => [row, x, y, predicted, residual]),
     })
-  } else if (output.yName) result.note = 'Per stimare una pendenza servono almeno due coppie numeriche con valori distinti di x.'
+    if (regression.correlation === null) result.note = 'Y è costante nelle coppie complete. La retta è orizzontale e Pearson e R² non sono definiti.'
+  } else if (output.yName) {
+    result.note = output.paired < 2
+      ? 'Servono almeno due coppie numeriche complete per stimare la retta. Le distribuzioni usano i valori disponibili per colonna.'
+      : 'X è costante nelle coppie complete. I punti restano visibili e la pendenza è indeterminata.'
+    if (output.paired > 0) result.tables?.push({
+      title: 'Coppie osservate', columns: ['Riga dati', output.xName, output.yName],
+      rows: output.pairs.map(({ row, x, y }) => [row, x, y]),
+    })
+  }
+  if (!firstSummary) result.note = 'Le colonne selezionate contengono solo celle vuote o testo. Scegli una colonna con numeri oppure correggi i dati.'
+  const distributions = [
+    { name: output.xName, statistics: output.x, bins: output.binsX },
+    ...(output.yName !== output.xName ? [{ name: output.yName, statistics: output.y, bins: output.binsY }] : []),
+  ]
+  for (const { name, statistics, bins } of distributions) {
+    if (!statistics) continue
+    const constant = statistics.min === statistics.max
+    result.additionalPlots?.push({
+      title: 'Distribuzione di ' + name, xLabel: name, yLabel: 'Frequenza assoluta', bins,
+      description: constant
+        ? statistics.n + ' valori tutti uguali a ' + displayNumber(statistics.min) + '. Una sola barra concentra tutte le osservazioni.'
+        : statistics.n + ' valori numerici. Ogni barra conta le osservazioni nel proprio intervallo. L’ultimo intervallo include il massimo.',
+    })
+    result.tables?.push({
+      title: 'Frequenze di ' + name, columns: ['Limite inferiore', 'Limite superiore', 'Conteggio'],
+      rows: bins.map(({ lower, upper, count }) => [lower, upper, count]),
+    })
+  }
   return result
 }
 
@@ -219,7 +277,7 @@ function calculateSimulation(form: CalculatorForm): Result {
       ['Valore teorico', output.reference], ['Errore standard stimato', output.standardError], ['Estremo inferiore (95%)', output.interval[0]],
       ['Estremo superiore (95%)', output.interval[1]], ['Prove', output.count], ['Seme', output.seed],
     ],
-    plot: { title: 'Evoluzione della stima', xLabel: 'Numero di prove', yLabel: target, points: [],
+    plot: { title: 'Evoluzione della stima', xLabel: 'Numero di prove', yLabel: target, points: [], lineLabel: 'Stima cumulativa',
       line: output.checkpoints.map(({ trials, estimate }) => [trials, estimate]) },
     tables: [{ title: 'Frequenze osservate', columns: ['Esito', 'Conteggio', 'Frequenza'],
       rows: output.outcomes.map((count, index) => [labels[index], count, count / output.count]) },

@@ -64,25 +64,48 @@ Apri il modello dei due registri in cascata. Nella temporizzazione espandi «Seq
 
 Due flip-flop partono con $Q_1=Q_2=0$. Il primo campiona l'ingresso $x$ e il secondo campiona $Q_1$. Calcola la traccia per $x=1,0,1,1$.
 
+#### Suggerimento
+
+Prima del fronte fotografa entrambi i registri. Usa quella fotografia per scrivere la riga successiva.
+
 #### Soluzione
 
 Al primo fronte $Q_1$ prende $1$, ma $Q_2$ legge il vecchio $Q_1=0$. Al secondo fronte la coppia è $(0,1)$, al terzo $(1,0)$ e al quarto $(1,1)$. Il secondo segnale è una copia dell'ingresso ritardata di un fronte ulteriore. Nel diagramma gli scalini sono disegnati subito dopo ciascun fronte, come in un modello ideale.
 
 ![Temporizzazione a gradini per ingresso x e due registri in cascata con gli stati da tick zero a quattro](/figures/dig-clock-cascata.svg)
 
+#### Verifica
+
+La colonna di uscita del secondo registro deve essere la colonna del primo traslata di un fronte.
+
 ### Esercizio 2. Un periodo insufficiente
 
 Un registro ha $t_{\mathrm{cq,max}}=1.2$ ns e $t_{\mathrm{cq,min}}=0.4$ ns. Il percorso combinatorio ha estremi $0.3$ ns e $4.5$ ns. Il registro ricevente richiede setup $1.0$ ns e hold $0.9$ ns. Controlla il periodo $6$ ns e la condizione di hold.
+
+#### Suggerimento
+
+Disegna su due righe il percorso massimo per il setup e quello minimo per l’hold. Solo il primo comprende il periodo tra due fronti.
 
 #### Soluzione
 
 Per il setup servono $1.2+4.5+1.0=6.7$ ns, quindi $6$ ns sono insufficienti. Per l'hold il margine è $0.4+0.3-0.9=-0.2$ ns. Aumentare il periodo a $7$ ns può risolvere il primo problema in questo modello. Per risolvere il secondo occorre aumentare di almeno $0.2$ ns il ritardo minimo considerato o modificare il progetto del cammino.
 
+#### Verifica
+
+Il vincolo di setup richiede almeno 6,7 ns. Portare il periodo a questo valore lascia ancora da recuperare 0,2 ns sul percorso minimo.
+
 ### Esercizio 3. Verificare il rientro da un codice libero
 
 Per il rilevatore di due uno consecutivi, supponi di iniziare nello stato riservato $11$ e di leggere $1,1,1$. Trova le tre uscite dopo i fronti e spiega il ruolo della riga riservata.
+
+#### Suggerimento
+
+Parti dal codice riservato e tratta il primo fronte separatamente. Solo dopo il recupero usa la tabella di funzionamento ordinaria.
 
 #### Soluzione
 
 Dallo stato riservato il primo ingresso riporta a $00$ e l'uscita vale $0$. Il secondo uno porta a $01$, ancora con uscita $0$. Il terzo porta a $10$, con uscita $1$. La riga di recupero rende deterministico il ritorno da un codice inatteso e ritarda l'accensione fino a quando la macchina ha registrato due uno validi.
 
+#### Verifica
+
+Segui tre fronti con ingresso alto. I codici di arrivo devono essere nell’ordine 00, 01 e 10.

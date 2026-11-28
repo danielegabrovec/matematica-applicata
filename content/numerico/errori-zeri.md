@@ -34,16 +34,32 @@ Newton consente passi più rapidi vicino a una radice semplice. Intersecando l'a
 
 Per $f(x)=x^2-2$ su $[1,2]$, trova l'intervallo dopo due dimezzamenti.
 
+#### Suggerimento
+
+Dopo ogni medio conserva l'unica metà con estremi di segno opposto. Puoi confrontare i quadrati con $2$ usando frazioni.
+
 #### Soluzione
 
 $f(1)<0$ e $f(2)>0$. Il primo medio $3/2$ dà $9/4-2=1/4>0$, quindi resta $[1,3/2]$. Il nuovo medio $5/4$ dà $25/16-2=-7/16<0$. L'intervallo finale è $[5/4,3/2]$, largo $1/4$.
 
 ![Due bisezioni preservano la radice e riducono la larghezza dell’intervallo da uno a un quarto.](/figures/lettura-bisezione.svg)
 
+#### Verifica
+
+Gli estremi finali danno $-7/16$ e $1/4$ e la loro distanza è un quarto dell'ampiezza iniziale, come richiesto da due dimezzamenti.
+
 ### Esercizio 2. Un passo di Newton
 
 Da $x_0=3/2$, esegui un passo con $f(x)=x^2-2$ e confronta i residui.
 
+#### Suggerimento
+
+Per la tangente servono sia $f(x_0)$ sia $f'(x_0)=2x_0$. Sottrai il loro rapporto al punto iniziale.
+
 #### Soluzione
 
 $f(x_0)=1/4$ e $f'(x_0)=3$, quindi $x_1=3/2-1/12=17/12$. Il nuovo residuo è $(17/12)^2-2=289/144-288/144=1/144$, inferiore al precedente.
+
+#### Verifica
+
+Sviluppando il quadrato di $x_0-d$, con $d=f(x_0)/(2x_0)$, i primi termini si cancellano e rimane $d^2=1/144$.

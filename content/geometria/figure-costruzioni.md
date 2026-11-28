@@ -36,14 +36,32 @@ Colloca $A=(0,0)$ e $B=(5,0)$. Per costruire un triangolo con $AC=4$ e $BC=3$, a
 
 Fissa $AB=5$. Esiste un triangolo di lati $AC=2$, $BC=2$ e $AB$?
 
+#### Suggerimento
+
+Confronta la distanza fra i due centri con la somma dei raggi. Immagina di spostarti da $A$ a $B$ passando per un possibile $C$.
+
 #### Soluzione
 
 Se un punto $C$ soddisfacesse le due condizioni, la disuguaglianza triangolare imporrebbe $AB\le AC+CB=4$. Poiché $5>4$, tale punto non esiste. Le due circonferenze di raggio $2$ con centri a distanza $5$ sono disgiunte.
+
+#### Verifica
+
+Un punto equidistante da $A$ e $B$ starebbe sull'asse del segmento. Anche il punto più vicino ai centri su quell'asse, il punto medio, dista $5/2$ da entrambi. È già oltre il raggio due.
+
+![Due circonferenze di raggio due hanno centri a distanza cinque. Fra i due punti più vicini resta una distanza uno.](/figures/rev-fond-circonferenze-disgiunte.svg)
 
 ### Esercizio 2. Ingrandire un cilindro
 
 Un cilindro ha raggio $2$ cm e altezza $5$ cm. Trova il volume e quello di una copia in scala $3:1$.
 
+#### Suggerimento
+
+Se il raggio triplica, di quale fattore cambia l'area della base? Scala anche la distanza fra le basi.
+
 #### Soluzione
 
 L'area di base è $4\pi$ cm², quindi il volume è $20\pi$ cm³. Nella copia le misure diventano $6$ e $15$ cm, così il volume vale $\pi\cdot36\cdot15=540\pi$ cm³. Il rapporto $540/20=27=3^3$ verifica la legge di scala.
+
+#### Verifica
+
+Una fetta della copia, alla quota corrispondente, ha area nove volte maggiore. Le quote percorrono un'altezza tre volte maggiore, quindi il volume si moltiplica per $9\cdot3=27$.

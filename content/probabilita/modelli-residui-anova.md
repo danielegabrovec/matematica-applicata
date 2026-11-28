@@ -57,22 +57,46 @@ Con osservazioni $(0,2),(1,3),(2,7)$, $\overline x=1$ e $\overline y=4$. Il nume
 
 Una retta $\widehat y=1+2x$ è usata sui punti $(1,2),(2,5),(3,8),(4,10)$. Calcola i residui e spiega il loro andamento.
 
+#### Suggerimento
+
+Per ogni riga calcola la previsione alla sua ascissa. Usa sempre la convenzione osservazione meno previsione.
+
 #### Soluzione
 
 I valori previsti sono $3,5,7,9$. Sottraendoli agli osservati si ottiene $-1,0,1,1$. La retta sovrastima al primo punto e sottostima ai due più grandi. La somma dei quadrati degli scarti è $1+0+1+1=3$. Il passaggio da residui negativi a positivi suggerisce di verificare un errore sistematico nella pendenza. Servono altri dati per distinguere tendenza e fluttuazione.
+
+#### Verifica
+
+Aggiungendo a $3,5,7,9$ i residui trovati si ricostruiscono $2,5,8,10$. La somma dei residui è $1$: la retta era assegnata, non stimata su queste righe.
 
 ### Esercizio 2. Due metodi e due esiti
 
 Un gruppo dà $30$ esiti positivi e $10$ negativi. L’altro dà $20$ positivi e $40$ negativi. Calcola il chi-quadrato di Pearson e confrontalo con $3{,}841$ al $5\%$.
 
+#### Suggerimento
+
+Calcola i marginali e ricostruisci prima la tabella degli attesi sotto indipendenza. Usa l'atteso anche nel denominatore di ogni termine.
+
 #### Soluzione
 
 I totali di riga sono $40$ e $60$, quelli di colonna entrambi $50$, con $N=100$. Gli attesi sono $(20,20)$ e $(30,30)$. Ogni scarto ha modulo $10$, quindi $\chi^2=100/20+100/20+100/30+100/30=50/3\approx16{,}667$. I gradi di libertà sono $(2-1)(2-1)=1$. Il valore supera $3{,}841$, quindi si rifiuta l’indipendenza se è valido il disegno campionario. Nel primo gruppo la proporzione positiva è $30/40$ contro $20/60$ nel secondo.
+
+#### Verifica
+
+Gli attesi preservano entrambi i totali di riga e colonna. Il primo gruppo ha più positivi di quanto atteso, il secondo ne ha altrettanti in meno.
 
 ### Esercizio 3. Tre livelli di trattamento
 
 I dati sono $A=(1,2,3)$, $B=(4,5,6)$ e $C=(7,8,9)$. Calcola $F$ e confronta col valore critico $5{,}143$.
 
+#### Suggerimento
+
+Separa gli scarti delle medie di gruppo dalla media globale dagli scarti delle singole osservazioni rispetto alle medie di gruppo.
+
 #### Soluzione
 
 Le medie sono $2,5,8$, la media generale $5$. Tra gruppi si ottiene $SS_B=3(2-5)^2+3(5-5)^2+3(8-5)^2=54$. Dentro ogni gruppo gli scarti sono $-1,0,1$, con somma dei quadrati $2$. Pertanto $SS_W=6$. I gradi di libertà sono $2$ e $6$, quindi $F=(54/2)/(6/6)=27$. Il valore supera $5{,}143$ e dà evidenza contro l’uguaglianza simultanea delle medie nelle ipotesi del modello.
+
+#### Verifica
+
+Direttamente rispetto alla media globale $5$, la somma degli scarti quadrati dei numeri da $1$ a $9$ vale $60$. È uguale a $54+6$ della scomposizione.

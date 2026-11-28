@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="414" viewBox="0 0 860 414" role="img" aria-labelledby="title description">
+  <title id="title">Dalle componenti fortemente connesse al grafo condensato</title>
+  <desc id="description">Nel grafo originale A, B e C formano un ciclo, D ed E si raggiungono a vicenda, F è senza uscite. Gli unici archi fra componenti sono C verso D ed E verso F. Nel condensato le tre componenti diventano una catena.</desc>
+  <defs>
+    <marker id="scc-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l9 4.5L0 9z" fill="#234da1"/></marker>
+    <marker id="scc-bridge" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l10 5-10 5z" fill="#12244a"/></marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="412" rx="20" fill="#f9fbff" stroke="#c4d2ea" stroke-width="2"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="31" y="42" font-size="24" font-weight="730" fill="#10264e">Comprimere un grafo diretto</text>
+    <text x="31" y="72" font-size="16" fill="#344d73">Grafo originale. Ogni contorno racchiude una componente.</text>
+    <g font-size="16" font-weight="700" fill="#10264e" text-anchor="middle">
+      <rect x="32" y="91" width="272" height="173" rx="13" fill="#e9f0ff" stroke="#a6bde8"/>
+      <rect x="350" y="91" width="254" height="173" rx="13" fill="#e8f6f1" stroke="#9ac9ba"/>
+      <rect x="653" y="91" width="175" height="173" rx="13" fill="#f5edf9" stroke="#cdb3dd"/>
+      <text x="168" y="119">Componente X</text>
+      <text x="477" y="119">Componente Y</text>
+      <text x="741" y="119">Componente Z</text>
+    </g>
+    <g fill="none" stroke="#234da1" stroke-width="2.5" marker-end="url(#scc-arrow)">
+      <path d="M114 159L218 159"/>
+      <path d="M226.06310812258772 172.29997221961366L185.1774256590241 208.7050319474443"/>
+      <path d="M152.97365129011794 210.80118018726577L111.28030101636436 174.17864278464438"/>
+      <path d="M434 181Q477 142 520 181"/>
+      <path d="M519 202Q477 239 434 202"/>
+    </g>
+    <g fill="none" stroke="#12244a" stroke-width="3" marker-end="url(#scc-bridge)">
+      <path d="M188 227C285 245 338 240 396 204"/>
+      <path d="M558 191H718"/>
+    </g>
+    <g text-anchor="middle" fill="#12244a" font-size="18" font-weight="700" stroke="#234da1" stroke-width="2">
+      <circle cx="94" cy="159" r="20" fill="#fff"/><text x="94" y="165" stroke="none">A</text>
+      <circle cx="241" cy="159" r="20" fill="#fff"/><text x="241" y="165" stroke="none">B</text>
+      <circle cx="168" cy="224" r="20" fill="#fff"/><text x="168" y="230" stroke="none">C</text>
+      <circle cx="414" cy="191" r="20" fill="#fff"/><text x="414" y="197" stroke="none">D</text>
+      <circle cx="538" cy="191" r="20" fill="#fff"/><text x="538" y="197" stroke="none">E</text>
+      <circle cx="742" cy="191" r="20" fill="#fff"/><text x="742" y="197" stroke="none">F</text>
+    </g>
+    <text x="32" y="304" font-size="17" font-weight="680" fill="#10264e">Grafo condensato</text>
+    <g fill="none" stroke="#12244a" stroke-width="3" marker-end="url(#scc-bridge)">
+      <path d="M235 357H408"/>
+      <path d="M545 357H685"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="700" fill="#10264e">
+      <rect x="101" y="334" width="134" height="46" rx="10" fill="#e9f0ff" stroke="#a6bde8"/><text x="168" y="363">X = {A, B, C}</text>
+      <rect x="412" y="334" width="132" height="46" rx="10" fill="#e8f6f1" stroke="#9ac9ba"/><text x="478" y="363">Y = {D, E}</text>
+      <rect x="689" y="334" width="104" height="46" rx="10" fill="#f5edf9" stroke="#cdb3dd"/><text x="741" y="363">Z = {F}</text>
+    </g>
+  </g>
+</svg>

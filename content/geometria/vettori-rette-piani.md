@@ -34,14 +34,30 @@ Una sfera è il luogo $\|X-C\|^2=r^2$. Un ellissoide con assi coincidenti con qu
 
 Interseca $P(t)=(1,0,2)+t(1,2,-1)$ con $x+y+z=6$.
 
+#### Suggerimento
+
+Inserisci nel piano le tre coordinate della retta, lasciando $t$ come unica incognita.
+
 #### Soluzione
 
 Le coordinate danno $1+t+2t+2-t=3+2t$. Quindi $t=3/2$ e il punto è $(5/2,3,1/2)$. La somma è $6$, e il vettore direzione ha prodotto $2$ con la normale $(1,1,1)$, quindi l'intersezione è unica.
+
+#### Verifica
+
+Lungo la retta, il numeratore della distanza con segno dal piano è $3+2t-6$. È negativo in $t=1$, positivo in $t=2$ e varia linearmente. Incrocia quindi lo zero una sola volta, nei due tempi indicati.
 
 ### Esercizio 2. Tre punti e una normale
 
 Trova un piano per $(1,0,0)$, $(0,1,0)$ e $(0,0,1)$.
 
+#### Suggerimento
+
+Prendi uno dei punti come riferimento. Costruisci due vettori che arrivano agli altri e cerca una normale comune.
+
 #### Soluzione
 
 Dal primo punto, i due spostamenti sono $(-1,1,0)$ e $(-1,0,1)$. Il prodotto vettoriale è $(1,1,1)$, non nullo: i tre punti non sono allineati. Imponendo il passaggio per il primo si ottiene $x+y+z=1$. Sostituendo gli altri due si verifica l'appartenenza.
+
+#### Verifica
+
+Tutte le combinazioni affini $a(1,0,0)+b(0,1,0)+(1-a-b)(0,0,1)$ hanno coordinate che sommano a uno. Inversamente, ogni punto la cui somma è uno ha proprio questa forma. Si ottiene lo stesso piano senza il prodotto vettoriale.

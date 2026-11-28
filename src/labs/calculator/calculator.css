@@ -105,8 +105,10 @@
 .calc-note { padding: .65rem .72rem; border-left: 3px solid #7093d8; margin: .85rem 0; background: #f3f7fd; color: #34517a; font-size: .88rem; line-height: 1.46; }
 .calc-chart { margin: 1rem 0; min-width: 0; }
 .calc-chart figcaption { margin: 0 0 .49rem; font-size: .91rem; color: var(--calc-ink); }
-.calc-chart .muted { font-size: .82rem; }
-.calc-chart svg[role="img"] { display: block; width: 100%; height: auto; border: 1px solid #e0e9f6; border-radius: .55rem; margin-bottom: .5rem; }
+.calc-chart .muted { font-size: .88rem; margin: .3rem 0 0; }
+.calc-chart-scroll { overflow-x: auto; max-width: 100%; border: 1px solid #e0e9f6; border-radius: .55rem; margin-bottom: .45rem; }
+.calc-chart-scroll:focus-visible { outline: 2px solid var(--calc-blue); outline-offset: 2px; }
+.calc-chart svg[role="img"] { display: block; width: 100%; min-width: 465px; height: auto; }
 .calc-result-table { margin: .95rem 0; min-width: 0; }
 .calc-table-header { display: flex; gap: .55rem; align-items: center; justify-content: space-between; }
 .calc-table-header h4 { margin: .3rem 0 .55rem; font-size: .94rem; color: var(--calc-ink); }

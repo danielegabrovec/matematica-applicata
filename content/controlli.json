@@ -1,0 +1,583 @@
+{
+  "numeri-proporzioni/esercizio-1-somma-e-confronto": {
+    "prompt": "Qual è la somma delle due frazioni?",
+    "value": "13/10",
+    "retry": "Usa un denominatore divisibile sia per 6 sia per 15."
+  },
+  "numeri-proporzioni/esercizio-2-prezzo-iniziale": {
+    "prompt": "Qual era il prezzo iniziale in euro?",
+    "value": "200",
+    "retry": "Ricostruisci il prezzo a ritroso dividendo per ciascun fattore."
+  },
+  "numeri-proporzioni/esercizio-3-scala-e-unita": {
+    "prompt": "Quanti metri misura il tratto reale?",
+    "value": "12",
+    "retry": "Il fattore di scala restituisce centimetri. Converti in metri alla fine."
+  },
+  "numeri-proporzioni/esercizio-4-prima-il-prodotto": {
+    "prompt": "Dopo aver calcolato il prodotto, quanto vale l’intera espressione?",
+    "value": "-1/6",
+    "retry": "Esegui prima la moltiplicazione. Controlla il segno della differenza."
+  },
+  "decimali-scale/esercizio-1-sette-ottavi-di-metro": {
+    "prompt": "Qual è la lunghezza in centimetri?",
+    "value": "87.5",
+    "retry": "Un metro equivale a cento centimetri."
+  },
+  "decimali-scale/esercizio-2-ritrovare-una-frazione": {
+    "prompt": "Quale frazione rappresenta il numero periodico?",
+    "value": "1/6",
+    "retry": "Sottrai 10x da 100x per eliminare la parte periodica."
+  },
+  "decimali-scale/esercizio-3-una-pompa-a-portata-costante": {
+    "prompt": "Quanti litri trasferisce la pompa in due minuti?",
+    "value": "48",
+    "retry": "Prima rendi omogenee le unità di tempo."
+  },
+  "decimali-scale/esercizio-4-area-su-una-planimetria": {
+    "prompt": "Qual è l’area reale in metri quadrati?",
+    "value": "24",
+    "retry": "La scala agisce su entrambi i lati."
+  },
+  "funzioni-parabola/esercizio-1-costruire-da-un-punto": {
+    "prompt": "Quale valore di p rende 4 una radice?",
+    "value": "-8",
+    "retry": "Inserisci l’ascissa 4 nel polinomio e imponi ordinata zero."
+  },
+  "funzioni-parabola/esercizio-3-parabola-su-intervallo": {
+    "prompt": "Qual è il massimo su questo intervallo?",
+    "value": "5",
+    "retry": "Confronta gli estremi del dominio con il valore nel vertice."
+  },
+  "figure-costruzioni/esercizio-2-ingrandire-un-cilindro": {
+    "prompt": "Per quale fattore cresce il volume?",
+    "value": "27",
+    "retry": "Il fattore lineare compare tre volte nel volume."
+  },
+  "rette-luoghi-piano/esercizio-1-intersezioni-a-mano-e-nel-laboratorio": {
+    "prompt": "Qual è l’ascissa positiva di intersezione?",
+    "value": "4",
+    "retry": "Sostituisci la quota della retta nell’equazione del cerchio."
+  },
+  "successioni-limiti/esercizio-1-ricucire-un-punto": {
+    "prompt": "Quale valore rende continua la funzione nel punto escluso?",
+    "value": "4",
+    "retry": "Semplifica fuori dal punto e poi calcola il limite."
+  },
+  "integrali-serie/esercizio-1-integrale-e-area": {
+    "prompt": "Quanto misura l’area geometrica totale?",
+    "value": "5/2",
+    "retry": "La parte sotto l’asse contribuisce positivamente all’area."
+  },
+  "integrali-serie/esercizio-2-coda-di-una-serie": {
+    "prompt": "Qual è la somma della coda geometrica?",
+    "value": "1/4",
+    "retry": "Parti dal primo termine della coda, non da quello dell’intera serie."
+  },
+  "integrali-serie/esercizio-3-integrale-su-un-intervallo-illimitato": {
+    "prompt": "Qual è il valore dell’integrale improprio?",
+    "value": "1",
+    "retry": "Lavora prima con un estremo finito, poi passa al limite."
+  },
+  "matrici-gauss/esercizio-1-classificare-un-sistema-parametrico": {
+    "prompt": "Per quale valore di k il sistema ha infinite soluzioni?",
+    "value": "2",
+    "retry": "Osserva quando il secondo pivot sparisce insieme al termine noto ridotto."
+  },
+  "spazi-map-proiezioni/esercizio-1-coordinate-oblique": {
+    "prompt": "Qual è il coefficiente del primo vettore di base?",
+    "value": "3",
+    "retry": "Scrivi le due equazioni sulle componenti e sommale."
+  },
+  "ortogonalita-gram-schmidt/esercizio-3-la-misura-migliore-lungo-una-colonna": {
+    "prompt": "Qual è il coefficiente della proiezione?",
+    "value": "8/3",
+    "retry": "Imponi che il residuo abbia prodotto scalare nullo con la colonna."
+  },
+  "induzione-combinatoria/esercizio-2-un-gruppo-con-vincolo": {
+    "prompt": "Quante terne rispettano il vincolo?",
+    "value": "25",
+    "retry": "Sottrai dal totale le terne che evitano entrambe le persone."
+  },
+  "induzione-combinatoria/esercizio-3-ultima-cifra": {
+    "prompt": "Qual è l’ultima cifra?",
+    "value": "3",
+    "retry": "Cerca una potenza che sia congruente a 1 modulo 10."
+  },
+  "grafi-algoritmi/esercizio-1-cammino-piu-breve-in-quale-senso": {
+    "prompt": "Qual è il peso minimo da A a B?",
+    "value": "5",
+    "retry": "Confronta il costo del percorso diretto con la somma dei due archi via C."
+  },
+  "superfici-gradiente/esercizio-2-ottimo-lungo-una-retta": {
+    "prompt": "Quanto vale il minimo vincolato?",
+    "value": "8",
+    "retry": "Sostituisci il vincolo e completa il quadrato."
+  },
+  "integrali-campi/esercizio-1-volume-sul-disco": {
+    "prompt": "Qual è il rapporto tra il volume cercato e π?",
+    "value": "1/2",
+    "retry": "Scrivi l’elemento di area in polari includendo il raggio."
+  },
+  "eventi-bayes/esercizio-1-osservare-una-somma": {
+    "prompt": "Sapendo che la somma è 7, qual è la probabilità che il primo dado mostri 1?",
+    "value": "1/6",
+    "retry": "Conta soltanto le coppie ordinate con la somma osservata."
+  },
+  "eventi-bayes/esercizio-2-guasto-segnalato": {
+    "prompt": "Qual è la probabilità di guasto dopo la segnalazione?",
+    "value": "4/13",
+    "retry": "Il denominatore comprende tutti i segnali, compresi i falsi positivi."
+  },
+  "variabili-distribuzioni/esercizio-1-al-piu-un-errore": {
+    "prompt": "Qual è la probabilità di al più un errore?",
+    "value": "0.8192",
+    "retry": "Somma le probabilità di zero e di un errore."
+  },
+  "errori-zeri/esercizio-1-due-passi-di-bisezione": {
+    "prompt": "Quanto è largo l’intervallo dopo i due passi?",
+    "value": "1/4",
+    "retry": "Ogni bisezione dimezza la larghezza precedente."
+  },
+  "errori-zeri/esercizio-2-un-passo-di-newton": {
+    "prompt": "Qual è la nuova ascissa dopo un passo di Newton?",
+    "value": "17/12",
+    "retry": "Sottrai al punto iniziale il rapporto tra funzione e derivata."
+  },
+  "interpolazione-simulazione/esercizio-1-trapezi-contro-valore-esatto": {
+    "prompt": "Qual è la stima con la regola dei trapezi?",
+    "value": "3",
+    "retry": "Gli estremi della griglia hanno peso dimezzato."
+  },
+  "segnali-fourier/esercizio-2-due-frequenze-indistinguibili": {
+    "prompt": "Qual è la frequenza alias positiva in hertz?",
+    "value": "3",
+    "retry": "Trova la frequenza equivalente nella banda da zero a metà della frequenza di campionamento."
+  },
+  "binario-booleano/esercizio-1-gli-stessi-bit-due-valori": {
+    "prompt": "Quanto vale 1101 in complemento a due a quattro bit?",
+    "value": "-3",
+    "retry": "Assegna al bit più significativo il peso −8."
+  },
+  "binario-booleano/esercizio-2-somma-e-riporto": {
+    "prompt": "Qual è il bit di riporto in uscita?",
+    "value": "1",
+    "retry": "Scrivi la somma dei tre bit come numero binario su due posizioni."
+  },
+  "stato-clock/esercizio-2-frequenza-nominale": {
+    "prompt": "Qual è la frequenza massima nominale in MHz?",
+    "value": "100",
+    "retry": "Somma i ritardi e converti il periodo in secondi prima di invertirlo."
+  },
+  "architettura-calcolatori/esercizio-2-tag-indice-e-offset": {
+    "prompt": "Quanti bit servono per l’indice?",
+    "value": "6",
+    "retry": "Dividi la capacità per la dimensione della linea prima di calcolare il logaritmo."
+  },
+  "circuiti-analogici/esercizio-2-punto-di-un-transitorio": {
+    "prompt": "Qual è la tensione dopo un secondo, in volt? Puoi arrotondare ai centesimi.",
+    "value": "3.1606028",
+    "retry": "Il tempo trascorso è pari a una costante RC.",
+    "tolerance": 0.005
+  },
+  "memoria-cache-parallelismo/esercizio-3-sei-volte-piu-veloce": {
+    "prompt": "Quanto vale lo speedup con otto esecutori?",
+    "value": "10/3",
+    "retry": "Solo la parte parallela si divide per otto."
+  },
+  "ottimizzazione-regressione/esercizio-1-una-retta-per-l-origine": {
+    "prompt": "Quale valore del peso minimizza la perdita?",
+    "value": "8/5",
+    "retry": "Poni uguale a zero la derivata rispetto al peso."
+  },
+  "classificazione-backprop/esercizio-2-tre-misure-di-qualita": {
+    "prompt": "Quanto vale il richiamo?",
+    "value": "3/5",
+    "retry": "Il denominatore del richiamo conta tutti i positivi reali."
+  },
+  "entropia-codici/esercizio-1-dal-registro-al-flusso-di-bit": {
+    "prompt": "Quanto vale la lunghezza media in bit per simbolo?",
+    "value": "7/4",
+    "retry": "Pesa ogni profondità con la probabilità della foglia."
+  },
+  "pianificazione-configurazioni/esercizio-3-una-durata-condivisa": {
+    "prompt": "Qual è la durata minima condivisa in secondi?",
+    "value": "9/2",
+    "retry": "Calcola un limite per ciascun giunto e conserva il più restrittivo."
+  },
+  "traiettorie-controllo-stima/esercizio-1-a-meta-traiettoria": {
+    "prompt": "Qual è la velocità a metà traiettoria, in rad/s?",
+    "value": "3/4",
+    "retry": "Per derivare rispetto al tempo includi il fattore 1/T."
+  },
+  "traiettorie-controllo-stima/esercizio-2-correggere-una-previsione": {
+    "prompt": "Qual è la posizione stimata in metri dopo la correzione?",
+    "value": "12.4",
+    "retry": "Applica il guadagno alla differenza fra misura e previsione."
+  },
+  "disequazioni-razionali/esercizio-2-confrontare-due-frazioni": {
+    "prompt": "Per quale valore di x i due membri sono uguali?",
+    "value": "3",
+    "retry": "Porta le frazioni allo stesso denominatore e risolvi l’uguaglianza del numeratore."
+  },
+  "prove-triangoli-simili/esercizio-2-una-parallela-riduce-l-area": {
+    "prompt": "Qual è il rapporto fra l’area di APQ e l’area di ABC?",
+    "value": "9/25",
+    "retry": "Il fattore di similitudine agisce su due dimensioni dell’area."
+  },
+  "divisione-ruffini/esercizio-1-quoziente-e-resto-separati": {
+    "prompt": "Quanto vale il resto della divisione?",
+    "value": "6",
+    "retry": "Usa il teorema del resto nel punto che annulla x+1."
+  },
+  "sostituzioni-integrali/esercizio-2-un-arco-da-un-integrale": {
+    "prompt": "Qual è il rapporto tra il valore dell’integrale e π?",
+    "value": "1/6",
+    "retry": "La sostituzione trasforma il valore dell’integrale in un angolo. Leggi gli estremi in radianti."
+  },
+  "studio-funzione-razionale/esercizio-2-quante-intersezioni-a-una-quota-positiva": {
+    "prompt": "Qual è la minore delle due ascisse di intersezione?",
+    "value": "3/2",
+    "retry": "Risolvi nella variabile t=x−1, poi torna ad x."
+  },
+  "cambi-variabili-multipli/esercizio-2-un-parallelogramma-da-un-rettangolo": {
+    "prompt": "Quanto vale l’integrale sul parallelogramma?",
+    "value": "4",
+    "retry": "Scrivi x+y in funzione di u e v e includi il valore assoluto del determinante jacobiano."
+  },
+  "minimi-quadrati-residui/esercizio-1-una-retta-con-intercetta-e-pendenza": {
+    "prompt": "Quanto vale la pendenza m della retta di regressione?",
+    "value": "3/2",
+    "retry": "Centra le ascisse sottraendo la loro media prima di calcolare i prodotti."
+  },
+  "autospazi-molteplicita/esercizio-2-una-direzione-propria-invece-di-due": {
+    "prompt": "Qual è la dimensione dell’autospazio per λ=2?",
+    "value": "1",
+    "retry": "Conta le incognite libere nel sistema (A−2I)v=0."
+  },
+  "dipendenze-cammini-negativi/esercizio-2-rilassare-su-un-grafo-aciclico": {
+    "prompt": "Qual è il costo minimo da S a T?",
+    "value": "3",
+    "retry": "Elabora Y prima di X. Il peso negativo migliora il valore di X."
+  },
+  "catene-markov/esercizio-3-due-esiti-finali": {
+    "prompt": "Qual è la probabilità finale di successo?",
+    "value": "2/3",
+    "retry": "Dopo un ritorno in T la probabilità di successo è quella da calcolare."
+  },
+  "cpu-traccia-memoria/esercizio-1-una-somma-con-segno": {
+    "prompt": "Quale intero viene scritto all’indirizzo 12?",
+    "value": "5",
+    "retry": "Segui l’accumulatore sommando le tre parole, inclusa quella modificata."
+  },
+  "insiemi-intervalli/esercizio-1-leggere-una-condizione-doppia": {
+    "prompt": "Quanti dei quattro numeri elencati appartengono all’intervallo?",
+    "value": "2",
+    "retry": "La disuguaglianza è stretta a sinistra e include l’estremo destro."
+  },
+  "potenze-polinomi/esercizio-3-dividere-nel-piano-complesso": {
+    "prompt": "Qual è il coefficiente b nella forma a+bi?",
+    "value": "2",
+    "retry": "Moltiplica per il coniugato del denominatore e separa la parte immaginaria."
+  },
+  "equazioni-disequazioni/esercizio-2-equazione-con-radicale": {
+    "prompt": "Qual è la soluzione reale dell’equazione?",
+    "value": "4",
+    "retry": "Impone prima che x−1 sia non negativo, poi controlla i candidati ottenuti elevando al quadrato."
+  },
+  "trigonometria-esponenziali/esercizio-2-periodo-e-primo-massimo": {
+    "prompt": "Quanto vale il periodo di h?",
+    "value": "6",
+    "retry": "L’argomento del seno aumenta di 2π in un periodo."
+  },
+  "equazioni-parametriche/esercizio-2-due-punti-alla-stessa-distanza": {
+    "prompt": "Qual è la più grande soluzione dell’uguaglianza?",
+    "value": "5",
+    "retry": "La distanza 3 da 2 si realizza su entrambi i lati."
+  },
+  "complessi-forma-polare/esercizio-3-potenza-senza-sviluppare-il-binomio": {
+    "prompt": "Qual è il coefficiente della parte immaginaria di (1+i)⁶?",
+    "value": "-8",
+    "retry": "Eleva il modulo alla sesta potenza e moltiplica l’argomento per sei."
+  },
+  "modelli-progressioni/esercizio-1-una-somma-con-cinque-prelievi": {
+    "prompt": "Quante unità si registrano in totale nei primi cinque giorni?",
+    "value": "310",
+    "retry": "La somma contiene cinque termini, il primo vale 10 e la ragione è 2."
+  },
+  "verifica-fondamenti/esercizio-1-due-tariffe-sullo-stesso-piano": {
+    "prompt": "Per quante unità le tariffe coincidono?",
+    "value": "40",
+    "retry": "Uguaglia quota fissa più costo a consumo per i due piani."
+  },
+  "prova-esame-integrata/esercizio-2-ricavare-una-velocita-da-due-misure": {
+    "prompt": "Quanto vale il coefficiente b del termine cubico?",
+    "value": "-1",
+    "retry": "Dividi la seconda equazione per quattro e sottrai la prima."
+  },
+  "vettori-rette-piani/esercizio-1-attraversare-un-piano": {
+    "prompt": "A quale valore del parametro t avviene l’intersezione?",
+    "value": "3/2",
+    "retry": "Inserisci le tre componenti della retta in x+y+z=6."
+  },
+  "trigonometria-triangoli/esercizio-2-il-caso-ambiguo": {
+    "prompt": "Quanti triangoli soddisfano i dati?",
+    "value": "2",
+    "retry": "Considera per l’angolo B sia l’angolo acuto sia il suo supplementare e controlla la somma con A."
+  },
+  "trasformazioni-quadriche/esercizio-1-ruotare-attorno-a-un-perno": {
+    "prompt": "Qual è l’ordinata del punto ruotato?",
+    "value": "5",
+    "retry": "Prima sottrai il centro. Una rotazione antioraria di un quarto di giro manda il vettore (x,y) in (−y,x)."
+  },
+  "reali-completezza/esercizio-1-un-bordo-senza-massimo": {
+    "prompt": "Quanto vale il supremo dell’insieme?",
+    "value": "2",
+    "retry": "Cerca il più piccolo maggiorante, che può trovarsi fuori dall’insieme."
+  },
+  "derivate-taylor/esercizio-2-classificare-i-punti-stazionari": {
+    "prompt": "Qual è il valore della funzione nel massimo locale?",
+    "value": "2",
+    "retry": "Determina quale zero della derivata separa un tratto crescente da uno decrescente."
+  },
+  "limiti-metodi/esercizio-1-razionalizzare-e-conservare-il-foro": {
+    "prompt": "Quanto vale il limite?",
+    "value": "1/6",
+    "retry": "Moltiplica per il coniugato del numeratore, semplifica e passa al limite."
+  },
+  "teoremi-derivate/esercizio-1-cercare-il-punto-di-rolle": {
+    "prompt": "Quanto vale l’ascissa che soddisfa la conclusione di Rolle?",
+    "value": "2",
+    "retry": "Deriva il prodotto e trova lo zero della derivata interno all’intervallo."
+  },
+  "tecniche-integrali/esercizio-2-generare-un-volume-con-dischi": {
+    "prompt": "Quanto vale il rapporto fra il volume e π?",
+    "value": "8",
+    "retry": "Integra il quadrato del raggio del disco tra 0 e 4."
+  },
+  "criteri-serie/esercizio-1-scegliere-il-confronto": {
+    "prompt": "Qual è la somma della serie?",
+    "value": "1",
+    "retry": "Scomponi il termine in 1/n−1/(n+1) e fai cancellare i termini intermedi."
+  },
+  "autovalori-svd/esercizio-1-elevare-una-trasformazione-a-potenza": {
+    "prompt": "Quanto vale l’autovalore più grande?",
+    "value": "3",
+    "retry": "Applica la matrice al vettore (1,1) e leggi il fattore di scala."
+  },
+  "determinanti-inverse/esercizio-2-misurare-una-deformazione": {
+    "prompt": "Quanto vale l’area dell’immagine del quadrato unitario?",
+    "value": "3",
+    "retry": "L’area si moltiplica per il valore assoluto del determinante."
+  },
+  "mappe-cambi-base/esercizio-1-combinare-due-direzioni": {
+    "prompt": "Qual è la prima coordinata di v nella base B?",
+    "value": "3",
+    "retry": "La somma e la differenza delle due componenti isolano le coordinate di base."
+  },
+  "forme-quadratiche/esercizio-2-gli-assi-di-una-conica-ruotata": {
+    "prompt": "Quanto misura il semiasse più lungo?",
+    "value": "2",
+    "retry": "Nelle direzioni proprie il semiasse si ottiene dividendo 8 per l’autovalore e prendendo la radice."
+  },
+  "logica-dimostrazioni/esercizio-3-verificare-la-conversa-e-negare-il-vincolo": {
+    "prompt": "Qual è il più piccolo intero positivo che rende falsa la conversa?",
+    "value": "6",
+    "retry": "Cerca il primo multiplo positivo di 6 che non è divisibile per 12."
+  },
+  "relazioni-ordini-reticoli/esercizio-2-incontro-e-giunzione-fra-divisori": {
+    "prompt": "Quanto vale l’incontro di 4 e 6?",
+    "value": "2",
+    "retry": "Cerca il massimo per divisibilità tra i divisori comuni."
+  },
+  "euclide-congruenze/esercizio-1-risalire-dai-resti": {
+    "prompt": "Quanto vale il massimo comune divisore?",
+    "value": "6",
+    "retry": "L’ultimo resto positivo dell’algoritmo di Euclide fornisce il MCD."
+  },
+  "ricorrenze-progettazione-algoritmi/esercizio-2-una-moneta-in-piu": {
+    "prompt": "Qual è il numero minimo di gettoni per ottenere 8?",
+    "value": "2",
+    "retry": "Un unico gettone non basta. Cerca una coppia di tagli che dà 8."
+  },
+  "reti-alberi-colorazione/esercizio-1-collegare-quattro-stazioni": {
+    "prompt": "Quanto vale il peso totale dell’albero minimo?",
+    "value": "7",
+    "retry": "Somma i pesi dei primi tre archi accettati, escludendo quelli che creano un ciclo."
+  },
+  "automi-linguaggi/esercizio-2-due-condizioni-simultanee": {
+    "prompt": "Quante coppie di stati contiene l’automa prodotto?",
+    "value": "6",
+    "retry": "Moltiplica i due numeri di stati degli automi di partenza."
+  },
+  "equazioni-dinamica/esercizio-2-oscillazioni": {
+    "prompt": "Quanto vale la pulsazione dell’oscillazione?",
+    "value": "3",
+    "retry": "L’equazione caratteristica ha radici immaginarie con modulo pari alla radice di 9."
+  },
+  "serie-funzioni/esercizio-2-raggio-ed-estremi": {
+    "prompt": "Quanto vale il raggio di convergenza?",
+    "value": "1",
+    "retry": "All’interno dell’intervallo confronta con una serie geometrica e tratta separatamente gli estremi."
+  },
+  "curve-parametriche/esercizio-1-mezza-circonferenza": {
+    "prompt": "Quanto vale il rapporto fra la lunghezza del percorso e π?",
+    "value": "3",
+    "retry": "La velocità ha modulo costante. Moltiplicalo per la durata del percorso."
+  },
+  "implicita-ottimi/esercizio-1-una-tangente-senza-isolare-y": {
+    "prompt": "Quanto vale la pendenza della tangente?",
+    "value": "-3/4",
+    "retry": "Deriva x²+y²=1 rispetto a x tenendo conto di y come funzione di x."
+  },
+  "potenziali-green-stokes/esercizio-2-due-modi-di-calcolare-una-circolazione": {
+    "prompt": "Quanto vale la circolazione antioraria sul rettangolo?",
+    "value": "2",
+    "retry": "La differenza delle derivate richiesta da Green vale uno. Calcola l’area del rettangolo."
+  },
+  "sistemi-laplace/esercizio-2-una-trasformata-con-dato-iniziale": {
+    "prompt": "A quale valore tende y(t) per t che cresce senza limite?",
+    "value": "2",
+    "retry": "Trova la soluzione costante di equilibrio oppure elimina il termine esponenziale decadente."
+  },
+  "statistica-inferenza/esercizio-1-un-valore-estremo": {
+    "prompt": "Quanto vale la media dei cinque dati?",
+    "value": "6",
+    "retry": "Somma tutti i dati e dividi per cinque."
+  },
+  "campionamento-leggi-limite/esercizio-2-quante-repliche-servono": {
+    "prompt": "Qual è il numero minimo di letture?",
+    "value": "64",
+    "retry": "Imponi 2,4 diviso la radice della numerosità al più uguale a 0,3."
+  },
+  "intervalli-test-ipotesi/esercizio-3-confrontare-due-tassi-sperimentali": {
+    "prompt": "Quanto vale la proporzione aggregata sotto l’ipotesi nulla?",
+    "value": "49/100",
+    "retry": "Somma tutti i successi e dividi per il totale dei due gruppi."
+  },
+  "modelli-residui-anova/esercizio-1-seguire-il-segno-del-residuo": {
+    "prompt": "Quanto vale il residuo del punto con x=4?",
+    "value": "1",
+    "retry": "Sottrai dalla y osservata la previsione calcolata nel punto x=4."
+  },
+  "fattorizzazioni-stabilita/esercizio-1-due-sostituzioni": {
+    "prompt": "Quanto vale la seconda componente della soluzione?",
+    "value": "1",
+    "retry": "Elimina la prima incognita sottraendo dalla seconda equazione il doppio della prima."
+  },
+  "ottimizzazione-monte-carlo/esercizio-2-costo-per-guadagnare-precisione": {
+    "prompt": "Quanti campioni servono per l’errore standard richiesto?",
+    "value": "3600",
+    "retry": "Ridurre l’errore standard di un fattore tre richiede nove volte i campioni alla stessa varianza."
+  },
+  "differenze-quadratura-adattiva/esercizio-2-derivata-per-estrapolazione": {
+    "prompt": "Quanto vale la stima estrapolata?",
+    "value": "1",
+    "retry": "Dimezzare il passo divide l’errore quadratico per quattro. Usa due stime per cancellare quel termine."
+  },
+  "ode-impliciti-runge-kutta/esercizio-1-due-pendenze": {
+    "prompt": "Quanto vale y dopo un passo di Heun?",
+    "value": "7/4",
+    "retry": "Usa la previsione esplicita per calcolare la seconda pendenza e fai la media delle due."
+  },
+  "convoluzione-dft-filtri/esercizio-2-una-componente-costante": {
+    "prompt": "Quanto vale la componente X[0] della DFT?",
+    "value": "8",
+    "retry": "Alla frequenza zero tutti i fattori complessi valgono uno."
+  },
+  "sintesi-combinatoria/esercizio-3-lo-stesso-sommatore-in-due-rappresentazioni": {
+    "prompt": "Quanto vale il riporto uscente dai quattro bit?",
+    "value": "1",
+    "retry": "Calcola la somma su cinque bit e guarda quello più significativo."
+  },
+  "progetto-fsm-hdl/esercizio-2-un-periodo-insufficiente": {
+    "prompt": "Qual è il periodo minimo imposto dal setup, in nanosecondi?",
+    "value": "67/10",
+    "retry": "Somma i due ritardi massimi e il tempo di setup."
+  },
+  "istruzioni-riscv-pipeline/esercizio-3-quando-la-pipeline-vince": {
+    "prompt": "Quanti cicli richiede il secondo processore?",
+    "value": "37",
+    "retry": "Aggiungi a un ciclo per istruzione lo svuotamento della pipeline e i cicli di attesa."
+  },
+  "livelli-logici-implementazione/esercizio-1-soglie-compatibili": {
+    "prompt": "Qual è il margine per il livello basso, in volt?",
+    "value": "45/100",
+    "retry": "Sottrai la tensione di uscita bassa massima dalla soglia di ingresso bassa."
+  },
+  "indirizzi-stack-io/esercizio-1-quattro-byte": {
+    "prompt": "Qual è il valore little-endian, espresso in decimale?",
+    "value": "305419896",
+    "retry": "Il byte 78 occupa gli otto bit meno significativi. Riscrivi la parola esadecimale e converti in decimale."
+  },
+  "pca-dimensioni/esercizio-2-ricostruire-una-proiezione": {
+    "prompt": "Qual è la prima componente del punto ricostruito?",
+    "value": "2",
+    "retry": "Proietta sul vettore unitario e poi moltiplica il coefficiente per la prima componente della direzione."
+  },
+  "verosimiglianza-miscele/esercizio-1-massa-dei-dati-e-prior": {
+    "prompt": "Qual è il valore MAP della probabilità di successo?",
+    "value": "7/10",
+    "retry": "Alla verosimiglianza moltiplica la densità della prior e cerca il massimo del logaritmo del risultato."
+  },
+  "margini-svm-kernel/esercizio-1-distanza-e-segno": {
+    "prompt": "Quanto vale la distanza con segno, prima di applicare l’etichetta?",
+    "value": "8/5",
+    "retry": "Dividi il punteggio per la norma della normale (3,4)."
+  },
+  "valutazione-generalizzazione/esercizio-2-un-evento-diventa-raro": {
+    "prompt": "Quanto vale la precisione con la prevalenza indicata?",
+    "value": "18/67",
+    "retry": "Nel denominatore somma la probabilità di un vero positivo e di un falso positivo."
+  },
+  "riferimenti-rigidi/esercizio-2-controllo-del-determinante": {
+    "prompt": "Quanto vale il determinante della matrice?",
+    "value": "-1",
+    "retry": "Moltiplica gli elementi sulla diagonale."
+  },
+  "cinematica-jacobiano/esercizio-2-direzione-persa": {
+    "prompt": "Quanto vale il rango del Jacobiano?",
+    "value": "1",
+    "retry": "Osserva se le due colonne sono indipendenti nella configurazione allineata."
+  },
+  "dinamica-manipolatori/esercizio-2-forza-verticale-alla-punta": {
+    "prompt": "Quanto vale la coppia equivalente, in N·m?",
+    "value": "6",
+    "retry": "Fai il prodotto scalare tra la derivata della posizione rispetto al giunto e la forza."
+  },
+  "fusione-sensori-kalman/esercizio-2-un-sensore-meno-preciso": {
+    "prompt": "Quanto vale la nuova varianza?",
+    "value": "3/4",
+    "retry": "Sottrai il guadagno da uno e moltiplica per la varianza della previsione."
+  },
+  "equazioni-irrazionali/esercizio-1-intersezione-da-verificare": {
+    "prompt": "Qual è l’ascissa dell’intersezione valida?",
+    "value": "3",
+    "retry": "Controlla il segno richiesto dalla radice prima di accettare i candidati."
+  },
+  "codici-hamming/esercizio-1-un-bit-da-localizzare": {
+    "prompt": "Quale posizione indica la sindrome?",
+    "value": "6",
+    "retry": "Moltiplica ciascun esito per il peso del gruppo corrispondente."
+  },
+  "quadratura-gaussiana/esercizio-1-un-cubo-traslato": {
+    "prompt": "Qual è il valore esatto dell’integrale?",
+    "value": "28/3",
+    "retry": "Dopo aver sommato i due campioni, moltiplica per la semilunghezza."
+  },
+  "diffusione-griglia/esercizio-1-raffreddare-un-picco": {
+    "prompt": "Qual è il massimo interno dopo il secondo passo?",
+    "value": "4.5",
+    "retry": "Ricalcola il centro usando contemporaneamente i valori 3, 6 e 3."
+  },
+  "attenzione-softmax/esercizio-1-una-lettura-causale": {
+    "prompt": "Qual è l’uscita con la maschera causale?",
+    "value": "4",
+    "retry": "Rinormalizza usando soltanto le prime due posizioni."
+  },
+  "raggiungibilita-osservabilita/esercizio-1-portare-il-carrello-a-riposo": {
+    "prompt": "Quanto vale il secondo comando?",
+    "value": "-5",
+    "retry": "Il secondo comando deve cancellare la velocità acquisita al primo passo."
+  }
+}

@@ -33,14 +33,30 @@ Una serie di potenze $\sum_n a_n(x-a)^n$ converge assolutamente per $|x-a|<R$ e 
 
 Mostra che $x^n$ converge uniformemente a zero su $[0,0{,}9]$.
 
+#### Suggerimento
+
+Per avere una stima uniforme, usa il valore consentito più grande di $x$ e ottieni un limite che non dipende dal punto scelto.
+
 #### Soluzione
 
 Per ogni $x$ dell'intervallo, $0\le x^n\le(0{,}9)^n$. Scegliamo $N$ con $(0{,}9)^N<\varepsilon$, che esiste perché la base è minore di uno. La stessa soglia vale per tutti gli $x$ e tutti gli $n\ge N$.
+
+#### Verifica
+
+Il massimo dello scarto sull'intero intervallo è $(0{,}9)^n$, perché per ogni $n\ge1$ la potenza cresce con $x$ su $[0,0{,}9]$. Questo massimo tende a zero, certificando che la soglia vale anche nel punto peggiore.
 
 ### Esercizio 2. Raggio ed estremi
 
 Determina dove converge $\sum_{n=1}^\infty x^n/n$.
 
+#### Suggerimento
+
+Per $|x|\ne1$ confronta il rapporto dei moduli consecutivi con uno. Gli estremi richiedono due criteri separati.
+
 #### Soluzione
 
 Il rapporto tra i moduli di termini consecutivi tende a $|x|$ per $x\ne0$. Converge assolutamente se $|x|<1$ e diverge se $|x|>1$. In $x=1$ otteniamo la serie armonica, che diverge. In $x=-1$ abbiamo una serie alternata con moduli $1/n$ decrescenti a zero, quindi converge. L'intervallo completo è $[-1,1)$.
+
+#### Verifica
+
+All'interno, $|x|^n/n\le|x|^n$ e la geometrica converge. Se $|x|=1+r$ con $r>0$, lo sviluppo binomiale dà $|x|^n/n\ge(n-1)r^2/2$ per $n\ge2$. Quindi fuori dall'intervallo il termine non tende a zero.

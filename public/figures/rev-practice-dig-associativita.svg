@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="412" viewBox="0 0 860 412" role="img" aria-labelledby="title description">
+  <title id="title">Conflitti e riuso alla stessa capacità di cache</title>
+  <desc id="description">Gli indirizzi 0, 32, 0, 32, 8, 40, 8, 40 causano otto miss nella cache diretta e quattro nella cache a due vie. I blocchi 0 e 4 si contendono un insieme e i blocchi 1 e 5 l'altro. A due vie convivono.</desc>
+  <rect x="1" y="1" width="858" height="410" rx="20" fill="#f9fbff" stroke="#c4d2ea" stroke-width="2"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="32" y="43" font-size="24" font-weight="730" fill="#10264e">Una traccia, due organizzazioni della cache</text>
+    <text x="32" y="72" font-size="17" fill="#344d73">Quattro linee da 8 byte in ciascuna cache, inizialmente vuote.</text>
+    <g font-size="16" font-weight="680" fill="#10264e">
+      <text x="34" y="116">Indirizzo in byte</text>
+      <text x="34" y="159">Numero di blocco</text>
+      <text x="34" y="211">Cache diretta</text>
+      <text x="34" y="265">Cache a due vie</text>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="650" fill="#10264e">
+      <text x="238" y="116">0</text><text x="238" y="159">0</text>
+      <text x="311" y="116">32</text><text x="311" y="159">4</text>
+      <text x="384" y="116">0</text><text x="384" y="159">0</text>
+      <text x="457" y="116">32</text><text x="457" y="159">4</text>
+      <text x="530" y="116">8</text><text x="530" y="159">1</text>
+      <text x="603" y="116">40</text><text x="603" y="159">5</text>
+      <text x="676" y="116">8</text><text x="676" y="159">1</text>
+      <text x="749" y="116">40</text><text x="749" y="159">5</text>
+      <path d="M33 176H827M33 231H827M33 285H827" stroke="#c4d2ea" fill="none"/>
+      <rect x="206" y="187" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="238" y="211" fill="#733019">Miss</text>
+      <rect x="279" y="187" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="311" y="211" fill="#733019">Miss</text>
+      <rect x="352" y="187" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="384" y="211" fill="#733019">Miss</text>
+      <rect x="425" y="187" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="457" y="211" fill="#733019">Miss</text>
+      <rect x="498" y="187" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="530" y="211" fill="#733019">Miss</text>
+      <rect x="571" y="187" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="603" y="211" fill="#733019">Miss</text>
+      <rect x="644" y="187" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="676" y="211" fill="#733019">Miss</text>
+      <rect x="717" y="187" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="749" y="211" fill="#733019">Miss</text>
+      <rect x="206" y="241" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="238" y="265" fill="#733019">Miss</text>
+      <rect x="279" y="241" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="311" y="265" fill="#733019">Miss</text>
+      <rect x="352" y="241" width="64" height="37" rx="8" fill="#def3e9"/><text x="384" y="265" fill="#15563d">Hit</text>
+      <rect x="425" y="241" width="64" height="37" rx="8" fill="#def3e9"/><text x="457" y="265" fill="#15563d">Hit</text>
+      <rect x="498" y="241" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="530" y="265" fill="#733019">Miss</text>
+      <rect x="571" y="241" width="64" height="37" rx="8" fill="#f8e9dc"/><text x="603" y="265" fill="#733019">Miss</text>
+      <rect x="644" y="241" width="64" height="37" rx="8" fill="#def3e9"/><text x="676" y="265" fill="#15563d">Hit</text>
+      <rect x="717" y="241" width="64" height="37" rx="8" fill="#def3e9"/><text x="749" y="265" fill="#15563d">Hit</text>
+    </g>
+    <g font-size="17" fill="#10264e">
+      <rect x="33" y="309" width="382" height="74" rx="11" fill="#edf2fe" stroke="#c3d2ed"/>
+      <rect x="436" y="309" width="391" height="74" rx="11" fill="#edf2fe" stroke="#c3d2ed"/>
+      <text x="54" y="337" font-weight="700">Linee finali della cache diretta</text>
+      <text x="54" y="361">Insieme 0 → blocco 4 · insieme 1 → blocco 5</text>
+      <text x="457" y="337" font-weight="700">Linee finali della cache a due vie</text>
+      <text x="457" y="361">Insieme 0 → {0, 4} · insieme 1 → {1, 5}</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 426 381" role="img" aria-labelledby="title description">
+  <title id="title">Proiezioni candidate e residui</title>
+  <desc id="description">Sulla retta y uguale a x si vedono p (1,1) e q (1,5;1,5). I due tratti collegano ciascuno al dato b (2,1). Il tratto da q è perpendicolare alla retta.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; fill: #263953; }
+    .tick { font-size: 14px; fill: #4e6180; }
+    .axis { font-size: 15px; font-weight: 600; }
+    .label { font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="426" height="381" rx="12" fill="#ffffff" />
+  <rect x="56.00" y="42.00" width="305.10" height="276.85" fill="#f9fbff" stroke="#dce5f1" stroke-width="1" />
+  <line x1="169.00" y1="318.85" x2="169.00" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="225.50" y1="318.85" x2="225.50" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="282.00" y1="318.85" x2="282.00" y2="42.00" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="205.85" x2="361.10" y2="205.85" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="149.35" x2="361.10" y2="149.35" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="92.85" x2="361.10" y2="92.85" stroke="#e0e8f4" stroke-width="1" />
+  <line x1="56.00" y1="318.85" x2="361.10" y2="318.85" stroke="#8196b4" stroke-width="1.4" />
+  <line x1="56.00" y1="318.85" x2="56.00" y2="42.00" stroke="#8196b4" stroke-width="1.4" />
+  <line x1="56.00" y1="318.85" x2="298.95" y2="75.90" stroke="#2162d4" stroke-width="3" />
+  <line x1="169.00" y1="205.85" x2="282.00" y2="205.85" stroke="#ac4b17" stroke-width="2.6" stroke-dasharray="7 4" />
+  <line x1="225.50" y1="149.35" x2="282.00" y2="205.85" stroke="#128577" stroke-width="2.6" />
+  <polyline points="235.67,139.18 245.84,149.35 235.67,159.52" fill="none" stroke="#128577" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="169.00" cy="205.85" r="4.2" fill="#ac4b17" stroke="#ffffff" stroke-width="1.2" />
+  <text x="153.00" y="224.85" text-anchor="start" class="label">p</text>
+  <circle cx="225.50" cy="149.35" r="4.2" fill="#128577" stroke="#ffffff" stroke-width="1.2" />
+  <text x="207.50" y="141.35" text-anchor="start" class="label">q</text>
+  <circle cx="282.00" cy="205.85" r="4.2" fill="#214894" stroke="#ffffff" stroke-width="1.2" />
+  <text x="291.00" y="223.85" text-anchor="start" class="label">b</text>
+  <text x="56.00" y="342.85" text-anchor="middle" class="tick">0</text>
+  <text x="169.00" y="342.85" text-anchor="middle" class="tick">1</text>
+  <text x="225.50" y="342.85" text-anchor="middle" class="tick">1,5</text>
+  <text x="282.00" y="342.85" text-anchor="middle" class="tick">2</text>
+  <text x="47.00" y="210.85" text-anchor="end" class="tick">1</text>
+  <text x="47.00" y="154.35" text-anchor="end" class="tick">1,5</text>
+  <text x="47.00" y="97.85" text-anchor="end" class="tick">2</text>
+  <text x="361.10" y="365.85" text-anchor="end" class="axis">prima coordinata</text>
+  <text x="56.00" y="27.00" text-anchor="start" class="axis">seconda coordinata</text>
+</svg>

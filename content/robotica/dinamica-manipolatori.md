@@ -55,22 +55,46 @@ Con $m=2$ kg, $\ell=0{,}5$ m, $g=9{,}81$ m/s², per mantenere fermo il carico a 
 
 Sia $m=1$ kg, $\ell=0{,}5$ m, $g=10$ m/s², $b=0{,}1$ N·m·s/rad. All’istante in cui $q=\pi/6$, $\dot q=1$ rad/s e $\tau=3$ N·m, calcola l’accelerazione.
 
+#### Suggerimento
+
+Calcola separatamente le coppie di gravità e attrito al tempo indicato. Sottrai entrambe dalla coppia comandata prima di dividere per l'inerzia.
+
 #### Soluzione
 
 L’inerzia del modello vale $m\ell^2=0{,}25$ kg·m². La coppia gravitazionale sul lato sinistro è $mg\ell\sin q=2{,}5$ N·m e il termine viscoso è $0{,}1$ N·m. Rimane per l’inerzia $3-2{,}5-0{,}1=0{,}4$ N·m. Dividendo otteniamo $\ddot q=1{,}6$ rad/s². Poiché $\tau\dot q-b\dot q^2=2{,}9$ W, in quell’istante cresce anche l’energia meccanica totale.
+
+#### Verifica
+
+Sostituendo $\ddot q=1{,}6$, il bilancio dà $0{,}25\cdot1{,}6+2{,}5+0{,}1=3$. Il termine d'inerzia ha il segno della coppia residua positiva.
 
 ### Esercizio 2. Forza verticale alla punta
 
 In un secondo riferimento un braccio ha punta $x(q)=(2\cos q,2\sin q)$ m. A $q=\pi/3$ subisce forza $F=(0,6)$ N. Trova la coppia equivalente.
 
+#### Suggerimento
+
+Per la coppia conta la componente della forza lungo il moto istantaneo della punta. Calcola la derivata delle coordinate rispetto al giunto.
+
 #### Soluzione
 
 La derivata rispetto al giunto è $J=(-2\sin q,2\cos q)^\top=(-\sqrt3,1)^\top$ m/rad. Il prodotto trasposto con la forza dà $6$ N·m nel verso positivo. Come controllo, la distanza orizzontale punta–giunto è $2\cos(\pi/3)=1$ m, quindi il momento della forza verticale è ancora $6$ N·m.
+
+#### Verifica
+
+Se $\dot q=1/2$ rad/s la velocità verticale vale $1/2$ m/s. La potenza cartesiana è $3$ W, uguale a $6$ N·m per la stessa velocità di giunto.
 
 ### Esercizio 3. Effetto della lunghezza
 
 Nel modello libero senza attrito, vicino all’equilibrio inferiore si raddoppia la lunghezza del braccio da $1$ m a $2$ m. Come cambia il periodo approssimato?
 
+#### Suggerimento
+
+Vicino all'equilibrio il termine di gravità è proporzionale all'angolo. Identifica il quadrato della pulsazione del modello lineare.
+
 #### Soluzione
 
 Dalla linearizzazione si ha $\ddot q+(g/\ell)q=0$, quindi il periodo è $2\pi\sqrt{\ell/g}$. Raddoppiando $\ell$ il periodo è moltiplicato per $\sqrt2$. Per $g=9{,}81$ m/s² i periodi sono circa $2{,}01$ s e $2{,}84$ s. Il risultato vale per oscillazioni piccole attorno alla verticale inferiore.
+
+#### Verifica
+
+Raddoppiare $\ell$ dimezza $\omega^2$. Poiché $T\omega=2\pi$, il periodo deve moltiplicarsi per $\sqrt2$, coerentemente con il rapporto $2{,}84/2{,}01$.

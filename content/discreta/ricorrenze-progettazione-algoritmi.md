@@ -42,24 +42,48 @@ Ogni soluzione ottima contiene un ultimo gettone $c$. Tolto quel gettone, il res
 
 Sia $T(1)=1$ e $T(n)=2T(n/2)+1$ per potenze di due $n$. Trova la formula esatta e giustificala contando i nodi dell'albero.
 
+#### Suggerimento
+
+Conta nodi interni e foglie separatamente. Con $n=8$, dividi finché raggiungi sottoproblemi di dimensione $1$.
+
 #### Soluzione
 
 Alla profondità $j$ ci sono $2^j$ nodi. Con $n=2^k$, le foglie sono $n$ e i nodi interni sono $1+2+\cdots+2^{k-1}=2^k-1=n-1$. Ogni nodo interno contribuisce un'unità e ogni foglia contribuisce $T(1)=1$. Quindi $T(n)=2n-1$. Per $n=8$ la somma è $1+2+4+8=15$, come mostra la figura.
 
 ![Albero di ricorsione per n uguale a otto con uno, due, quattro e otto contributi nei quattro livelli](/figures/dig-albero-costi.svg)
 
+#### Verifica
+
+Sostituendo la formula nella ricorrenza ottieni $2(2(n/2)-1)+1=2n-1$. Il caso base dà $2\cdot1-1=1$.
+
 ### Esercizio 2. Una moneta in più
 
 Per i gettoni da $1,4,5$, trova il minimo numero di gettoni per sommare $8$ e scrivi i valori intermedi da $D[0]$ a $D[8]$.
+
+#### Suggerimento
+
+Per ogni somma calcola il minimo fra gli stati ottenuti togliendo $1$, $4$ oppure $5$ quando possibile.
 
 #### Soluzione
 
 Applichiamo la ricorrenza con i nuovi tagli. Per le somme $0,1,2,3,4,5$ i valori sono $0,1,2,3,1,1$. Per $6$ scegliamo per esempio $5+1$, quindi il valore è $2$. Per $7$ qualunque coppia di tagli vale $2$, $5$, $6$, $8$, $9$ o $10$. Tre gettoni bastano con $5+1+1$. Infine per $8$ si possono usare $4+4$, e un solo gettone non può bastare. La tabella termina con $D[6]=2$, $D[7]=3$, $D[8]=2$.
 
+#### Verifica
+
+La ricostruzione da $8$ passa per $D[4]=1$ usando una moneta da $4$. Una coppia non può produrre $7$: le somme delle coppie sono $2,5,6,8,9,10$.
+
 ### Esercizio 3. Ricerca in una lista con duplicati
 
 Vuoi trovare l'indice della prima occorrenza di un numero $x$ in una lista ordinata. Se l'elemento centrale vale $x$, è corretto terminare subito? Costruisci un invariante che permetta di trovare l'indice richiesto.
 
+#### Suggerimento
+
+Mantieni un candidato a sinistra anche quando hai già trovato il valore esatto. Prova a cercare il primo indice con valore almeno $x$.
+
 #### Soluzione
 
 Con la lista $[1,3,3,3,8]$, il centro è in indice $2$ usando indici da zero, ma la prima occorrenza è in indice $1$. Si può cercare il primo indice con valore maggiore o uguale a $x$. In un intervallo semiaperto $[l,r)$ tutti gli indici prima di $l$ hanno un valore minore di $x$, e tutti quelli da $r$ in poi hanno un valore almeno $x$. Se il centro è minore di $x$, aggiorna $l$ al centro più uno. In caso contrario, aggiorna $r$ al centro. Quando $l=r$, tale indice è il primo candidato. Se coincide con la lunghezza della lista o il valore è diverso da $x$, il numero è assente. L'intervallo si dimezza e il costo resta $O(\log n)$.
+
+#### Verifica
+
+Per $x=3$ nella lista dell'esempio, confronta prima l'indice $2$, poi $1$ e infine $0$. Si chiude l'intervallo con $l=r=1$. Per $x=9$, si arriva invece all'indice $5$, oltre gli elementi presenti.

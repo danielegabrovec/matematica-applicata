@@ -1,3 +1,8 @@
+import glossary from '../content/glossario.json';
+import {buildPractice} from './practice';
+import cards from '../content/formulario.json';
+import controls from '../content/controlli.json';
+import { readAnswer } from '../src/lib/answers';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import katex from 'katex';
@@ -40,6 +45,7 @@ for (const area of areas) {
       const exercises = sections.flatMap((section) => section.exercises ?? []);
       if (sections.length < 3 || !exercises.length || exercises.some((exercise) => !exercise.solution || !exercise.statement))
         throw new Error('Servono teoria e ogni esercizio deve avere testo e soluzione');
+      if (!draft && exercises.some(exercise => !exercise.hint || !exercise.verification)) throw new Error('Ogni esercizio richiede suggerimento e verifica');
       if (new Set(exercises.map((exercise) => exercise.id)).size !== exercises.length) throw new Error('ID degli esercizi duplicati');
       if (metadata.preset && !metadata.lab) throw new Error('Il preset richiede un laboratorio');
       for (const formula of formulasOf(markdown)) katex.renderToString(formula.trim(), { throwOnError: true, strict: 'error' });
@@ -66,6 +72,21 @@ for (const chapter of chapters) {
       issues.push(chapter.id + ' — riferimento non valido ' + destination + (anchor ? '/' + anchor : ''));
   }
   if (cyclic(chapter.id, new Set())) issues.push(chapter.id + ' — ciclo nei prerequisiti');
+}
+const referenceSchema = z.object({id, title:text, chapter:id, section:id, tex:text, meaning:text, conditions:text, example:text, aliases:text});
+const exerciseKeys = new Set(chapters.flatMap(ch => chapterSections(ch.markdown).flatMap(sec => (sec.exercises ?? []).map(ex => ch.id+'/'+ex.id))));
+if (new Set(cards.map(card => card.id)).size !== cards.length) issues.push('ID duplicato nel formulario');
+for (const card of cards) {
+  try {
+    referenceSchema.parse(card);
+    const ch = byId.get(card.chapter);
+    if ((!draft || ch) && !chapterSections(ch?.markdown ?? '').some(section => section.id === card.section)) throw Error('Sezione mancante');
+    katex.renderToString(card.tex, {throwOnError:true, strict:'error'});
+  } catch(error) { issues.push('Formulario '+card.id+' — '+String(error)); }
+}
+for (const [key, check] of Object.entries(controls)) {
+  const ok = z.object({prompt:text, value:text, retry:text, tolerance:z.number().positive().optional()}).safeParse(check);
+  if (!ok.success || !readAnswer(check.value) || (!draft && !exerciseKeys.has(key))) issues.push('Controllo numerico non valido — '+key);
 }
 if (issues.length) {
   for (const issue of issues) console.error(issue);
@@ -109,6 +130,30 @@ for (const chapter of chapters) {
     }
   }
 }
+for (const card of cards) {
+  const chapter = byId.get(card.chapter);
+  if (!chapter) continue;
+  const common = {href:chapterPath(chapter.id, card.section), title:card.title, aliases:card.aliases+' '+card.tex,
+    area:chapter.area, context:'Formulario · '+chapter.title};
+  documents.push({...common,id:'formula/'+card.id,type:'Formula',body:card.tex+' '+card.conditions,preview:card.conditions},
+    {...common,id:'definizione/'+card.id,type:'Definizione',body:card.meaning,preview:card.meaning});
+}
+const headings = new Set<string>();
+for(const item of glossary){
+  const chapter=byId.get(item.chapter);
+  if(!chapter||!item.term.trim()||!item.example.trim()||!item.definition.trim()||headings.has(item.term))throw Error('Voce di glossario non valida: '+item.term);
+  headings.add(item.term);
+  documents.push({id:'glossario/'+item.term,href:'#/glossario?q='+encodeURIComponent(item.term),area:chapter.area,
+    type:'Definizione',context:'Glossario',aliases:chapter.aliases.join(' '),title:item.term,body:item.definition,preview:item.definition});
+}
+const validatedFormula = new Set<string>();
+buildPractice(chapters, documents, body => {
+  for (const raw of formulasOf(body)){
+    const tex=raw.trim();
+    if(validatedFormula.has(tex))continue;
+    katex.renderToString(tex,{throwOnError:true,strict:'error'});validatedFormula.add(tex);
+  }
+}, draft);
 const index = newSearch();
 index.addAll(documents);
 mkdirSync('src/generated', { recursive: true });

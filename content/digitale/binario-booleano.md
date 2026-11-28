@@ -36,16 +36,32 @@ Apri il sommatore completo e consulta la tabella di verità. Per ciascuna riga s
 
 Interpreta $1101_2$ a quattro bit prima senza segno e poi in complemento a due.
 
+#### Suggerimento
+
+Scrivi i pesi delle quattro posizioni. In complemento a due il peso del bit più significativo cambia segno.
+
 #### Soluzione
 
 Senza segno, il valore è $8+4+1=13$. In complemento a due il primo peso è $-8$, dunque $-8+4+1=-3$. Per conferma, in quattro bit $3=0011_2$, invertire e aggiungere uno dà $1100_2+1=1101_2$.
 
 ![Sotto ogni bit è riportato il suo peso. Cambia il peso del bit più significativo.](/figures/lettura-pesi-bit.svg)
 
+#### Verifica
+
+Aggiungi al valore con segno il modulo 16. Ritrovi 13, la lettura senza segno degli stessi quattro bit.
+
 ### Esercizio 2. Somma e riporto
 
 Per $A=1$, $B=0$, $C=1$ trova i due bit in uscita da un sommatore completo.
 
+#### Suggerimento
+
+Somma in base dieci i due ingressi e il riporto entrante. Separa la cifra delle unità dal peso due.
+
 #### Soluzione
 
 Ci sono due ingressi a uno. La somma numerica è $2=10_2$, così somma a bassa posizione $S=0$ e riporto $C_{\rm out}=1$. La regola $\oplus$ dà $1\oplus0\oplus1=0$.
+
+#### Verifica
+
+Ricostruisci il totale come due volte il riporto uscente più il bit di somma. Deve valere 2.

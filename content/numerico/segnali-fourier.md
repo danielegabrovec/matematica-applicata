@@ -39,14 +39,30 @@ Campionare a frequenza $f_s$ osserva $x(n/f_s)$. Sinusoidi le cui frequenze diff
 
 Calcola la convoluzione di $x=[1,2]$ con $h=[1,-1]$, con tutti gli altri campioni nulli.
 
+#### Suggerimento
+
+Scrivi l'uscita come differenza tra il campione corrente e il precedente, contando anche il campione dopo la fine di $x$.
+
 #### Soluzione
 
 Ai tre indici utili otteniamo $1\cdot1=1$, $2\cdot1+1\cdot(-1)=1$, e $2\cdot(-1)=-2$. La risposta è $[1,1,-2]$. La somma dei valori è zero, coerente con $\sum h[n]=0$.
+
+#### Verifica
+
+La somma $1+1-2=0$ coincide con $\sum_n x[n]$ moltiplicata per il guadagno a frequenza zero del filtro, pari a $1-1=0$.
 
 ### Esercizio 2. Due frequenze indistinguibili
 
 Campiona $\cos(2\pi\cdot7t)$ a $10$ Hz e trova una frequenza minore di $5$ Hz con gli stessi campioni.
 
+#### Suggerimento
+
+Sostituisci $t=n/10$ e cerca un argomento equivalente modulo $2\pi$ per ogni intero $n$.
+
 #### Soluzione
 
 Per $t=n/10$ l'argomento è $2\pi\cdot7n/10=2\pi n-2\pi\cdot3n/10$. Il coseno è periodico di $2\pi$ e pari, quindi coincide con quello di un segnale a $3$ Hz. La distanza dalla frequenza di campionamento determina l'alias.
+
+#### Verifica
+
+Per $n=1$ le due fasi sono $1{,}4\pi$ e $0{,}6\pi$. La loro somma è $2\pi$, dunque il coseno coincide.

@@ -50,22 +50,46 @@ In un modello di sensore, ogni lettura indipendente ha media $12$ e deviazione s
 
 Le probabilità di $(0,0),(0,1),(1,0),(1,1)$ sono $0{,}4,0{,}1,0{,}2,0{,}3$. Calcola la covarianza e la varianza di $X+Y$.
 
+#### Suggerimento
+
+Somma righe e colonne per trovare le marginali. Il prodotto $XY$ vale uno solo nell'ultimo esito.
+
 #### Soluzione
 
 $P(X=1)=0{,}2+0{,}3=0{,}5$, $P(Y=1)=0{,}1+0{,}3=0{,}4$, $E[XY]=0{,}3$. La covarianza è $0{,}3-0{,}5\cdot0{,}4=0{,}1$. Le due varianze di Bernoulli valgono $0{,}25$ e $0{,}24$, così la varianza della somma vale $0{,}25+0{,}24+2(0{,}1)=0{,}69$. La distribuzione di $X+Y$ dà una verifica: la probabilità dei valori zero, uno e due è $0{,}4,0{,}3,0{,}3$ e $1{,}5-0{,}9^2=0{,}69$.
+
+#### Verifica
+
+Calcola la legge di $X+Y$ sommando le celle con lo stesso totale. Da questa legge ottieni $E[(X+Y)^2]=1{,}5$ e $E[X+Y]=0{,}9$, quindi varianza $0{,}69$.
 
 ### Esercizio 2. Quante repliche servono
 
 Una media indipendente deve avere errore standard al più $0{,}3$. La deviazione standard delle singole letture è $2{,}4$. Quante letture servono?
 
+#### Suggerimento
+
+Isola $\sqrt n$ nella disuguaglianza sull'errore standard; arrotonda l'eventuale soglia per eccesso.
+
 #### Soluzione
 
 La condizione $2{,}4/\sqrt n\le0{,}3$ equivale a $\sqrt n\ge8$, cioè $n\ge64$. Al valore minimo l’errore standard è esattamente $0{,}3$. Per letture positivamente correlate occorre stimare anche le covarianze e rivedere il calcolo.
+
+#### Verifica
+
+Con $63$ letture, $2{,}4/\sqrt{63}$ supera $0{,}3$. Con $64$ letture la uguaglia, verificando che il numero trovato è minimo.
 
 ### Esercizio 3. Variare il disegno
 
 Una popolazione di $N=100$ record ha deviazione standard $10$. Confronta l’errore standard della media di $n=25$ record estratti con e senza reinserimento.
 
+#### Suggerimento
+
+Calcola prima l'errore standard indipendente. Applica la correzione per popolazione finita solo al disegno senza reinserimento.
+
 #### Soluzione
 
 Con reinserimento le estrazioni sono indipendenti e l’errore standard è $10/5=2$. Senza reinserimento si moltiplica per $\sqrt{75/99}\approx0{,}8704$ e si ottiene circa $1{,}74$. L’estrazione senza reinserimento copre una parte nota della popolazione e riduce l’incertezza.
+
+#### Verifica
+
+Il fattore $\sqrt{(100-25)/(100-1)}$ è fra zero e uno. Se il campione passasse all'intera popolazione, lo stesso fattore annullerebbe l'errore di campionamento.

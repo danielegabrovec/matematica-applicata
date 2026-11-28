@@ -66,22 +66,46 @@ Ogni simbolo termina in una foglia: leggendo i nove bit in ordine si ritrovano $
 
 Per la sorgente dell'esercizio precedente, calcola la cross-entropia rispetto a $q_i=1/4$ e la divergenza corrispondente.
 
+#### Suggerimento
+
+Tutti i simboli del modello uniforme hanno lo stesso costo. Usa le probabilità vere come pesi e confronta la media con l'entropia della sorgente.
+
 #### Soluzione
 
 Il modello uniforme assegna costo $-\log_2(1/4)=2$ a ogni simbolo. Poiché le probabilità vere sommano a uno, il costo medio vale $2$. Le probabilità vere sono potenze di due e i costi ideali coincidono con le profondità ottenute nell'albero. Si ha $H(p)=1{,}75$. La differenza è $0{,}25$ bit per simbolo. Su una sequenza di $400$ simboli estratti con queste probabilità l'eccesso di lunghezza **atteso** è $100$ bit.
+
+#### Verifica
+
+Calcola $D(p\Vert q)$ direttamente: il rapporto $p_i/q_i$ è $2,1,1/2,1/2$ e i logaritmi pesati sommano a $1/2-1/8-1/8=1/4$ bit.
 
 ### Esercizio 3. Due previsioni ugualmente accurate
 
 Su due osservazioni le classi vere sono prima $1$ e poi $0$. Il modello M assegna alla classe $1$ probabilità $0{,}8$ e $0{,}4$. Il modello N assegna $0{,}6$ e $0{,}1$. Con soglia $0{,}5$ confronta accuratezza e perdita logaritmica media.
 
+#### Suggerimento
+
+Per l'etichetta zero la probabilità della classe vera è il complemento di quella assegnata all'uno. Somma poi i due costi di ogni modello.
+
 #### Soluzione
 
 Entrambi predicono correttamente entrambe le classi. Per la perdita si prende la probabilità della classe che si è verificata. M assegna alle classi vere $0{,}8$ e $0{,}6$, N assegna $0{,}6$ e $0{,}9$. Le perdite sono $-\log_2(0{,}48)/2\approx0{,}529$ e $-\log_2(0{,}54)/2\approx0{,}444$ bit. N paga meno in media. Il miglioramento sulla seconda osservazione compensa il peggioramento sulla prima.
+
+#### Verifica
+
+Per un campione di due osservazioni la perdita è $-\log_2$ della media geometrica delle due probabilità corrette. Poiché $0{,}54>0{,}48$, N ha perdita minore.
 
 ### Esercizio 4. Un codice ambiguo
 
 Un progettista propone $A=0$, $B=01$, $C=1$. Trova una stringa ambigua e spiega perché la sola distinzione fra le tre parole non garantisce una decodifica unica.
 
+#### Suggerimento
+
+Cerca una parola che inizi con una parola più corta. Verifica se ciò che resta è a sua volta una parola del codice.
+
 #### Soluzione
 
 La stringa $01$ può rappresentare il singolo simbolo $B$ oppure la coppia $AC$. Quando si incontra il primo zero, fermarsi o continuare porta a due interpretazioni entrambe valide. Nel codice prefisso dell'esempio guidato il decodificatore si ferma soltanto in una foglia e nessuna foglia si trova sul cammino verso un'altra.
+
+#### Verifica
+
+Anche la stringa $0101$ ammette due decodifiche: $BB$ e $ACAC$. Scrivendo entrambe le codifiche si ottengono gli stessi quattro bit.

@@ -7,6 +7,7 @@ import { IconTile } from './ui';
 const files = import.meta.glob<{ default: ComponentType<LabProps> }>('./labs/*/*Lab.tsx');
 const paths: Record<LabId, string> = {
   graph: './labs/graph/GraphLab.tsx', geometry: './labs/geometry/GeometryLab.tsx', calculator: './labs/calculator/CalculatorLab.tsx',
+  ode: './labs/ode/OdeLab.tsx', algorithms: './labs/algorithms/AlgorithmsLab.tsx', cpu: './labs/cpu/CpuLab.tsx',
   circuit: './labs/circuit/CircuitLab.tsx', robot: './labs/robot/RobotLab.tsx',
 };
 export const labComponents = Object.fromEntries(Object.entries(paths).map(([kind, path]) => [kind, files[path] ? lazy(files[path]) : null])) as Record<LabId, ReturnType<typeof lazy<ComponentType<LabProps>>> | null>;

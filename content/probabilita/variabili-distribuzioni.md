@@ -34,14 +34,30 @@ In una catena di Markov la distribuzione dello stato successivo dipende dallo st
 
 Quattro tentativi indipendenti hanno probabilità d'errore $0{,}2$. Trova la probabilità di al più un errore.
 
+#### Suggerimento
+
+«Al più uno» include i casi zero e uno. Nel secondo caso conta anche tutte le possibili posizioni del singolo errore.
+
 #### Soluzione
 
 Sommiamo le probabilità di zero e di uno. La prima è $0{,}8^4=0{,}4096$. Per uno, scegliamo una posizione su quattro, quindi $4\cdot0{,}2\cdot0{,}8^3=0{,}4096$. Il totale è $0{,}8192$.
+
+#### Verifica
+
+Il complemento ha probabilità $6(0{,}2)^2(0{,}8)^2+4(0{,}2)^3(0{,}8)+(0{,}2)^4=0{,}1808$. Aggiungendolo al risultato si ottiene uno.
 
 ### Esercizio 2. Misure uniformi
 
 Una misura è uniforme su $[2,8]$. Trova $P(X>5)$ e $E[X]$.
 
+#### Suggerimento
+
+Confronta la lunghezza della parte a destra di $5$ con quella dell'intero intervallo. Per l'attesa, pensa al centro di simmetria.
+
 #### Soluzione
 
 La densità è $1/6$ sul segmento, così la coda da $5$ a $8$ ha area $3/6=1/2$. Per simmetria l'attesa è il punto medio $5$. Integrando si verifica $\int_2^8 x/6\,dx=(64-4)/12=5$.
+
+#### Verifica
+
+La trasformazione $Y=10-X$ scambia le due metà dell'intervallo e ha la stessa distribuzione di $X$. Ne seguono $P(X>5)=1/2$ ed $E[X]=10-E[X]$.

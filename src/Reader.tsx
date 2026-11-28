@@ -1,4 +1,4 @@
-import { Bookmark, Check, ExternalLink, FlaskConical, List, PanelRightClose, PanelRightOpen, Maximize2, X, NotebookPen } from 'lucide-react';
+import { Printer, Bookmark, Check, ExternalLink, FlaskConical, List, PanelRightClose, PanelRightOpen, Maximize2, X, NotebookPen } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -8,6 +8,7 @@ import { areas, areaPath, chapterPath, chapterSections, labPath, type Chapter, t
 import type { StudyState } from './lib/projects';
 import { Icon } from './ui';
 import LessonWidget from './LessonWidget';
+import ExerciseNotebook from './ExerciseNotebook';
 
 function LessonFigure({ src, alt }: { src: string; alt: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -28,12 +29,13 @@ export function Markdown({ children }: { children: string }) {
     components={{ img: ({ src, alt }) => typeof src === 'string' ? <LessonFigure src={src} alt={alt || 'Figura didattica'}/> : null, a: ({ children, href }) => <a href={href} target={href?.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{children}</a> }}
   >{children}</ReactMarkdown>;
 }
-function ExerciseBlock({ exercise, reviewed, onReview }: { exercise: Exercise; reviewed: boolean; onReview: () => void }) {
+function ExerciseBlock({ entry, exercise, reviewed, onReview }: { entry:string; exercise: Exercise; reviewed: boolean; onReview: () => void }) {
   return <div className="exercise" id={exercise.id}>
     <h3>{exercise.title}</h3>
     <Markdown>{exercise.statement}</Markdown>
-    {exercise.hint && <details><summary>Suggerimento</summary><Markdown>{exercise.hint}</Markdown></details>}
-    <details className="worked-solution"><summary>Mostra la soluzione</summary><Markdown>{exercise.solution}</Markdown>
+    <ExerciseNotebook entry={entry}/>
+    {exercise.hint && <details><summary>Suggerimento</summary><h4 className="print-only">Suggerimento</h4><Markdown>{exercise.hint}</Markdown></details>}
+    <details className="worked-solution"><summary>Mostra la soluzione</summary><h4 className="print-only">Soluzione</h4><Markdown>{exercise.solution}</Markdown>
       {exercise.verification && <><h4>Verifica</h4><Markdown>{exercise.verification}</Markdown></>}
       <button type="button" className="review-exercise" aria-pressed={reviewed} onClick={onReview}><Check size={15}/>{reviewed ? 'Ripassato' : 'Segna come ripassato'}</button>
     </details>
@@ -51,6 +53,27 @@ export default function Reader({ chapter, chapters, study, update, anchor, openS
   const completed = study.completed.includes(chapter.id);
   const bookmarked = study.bookmarks.includes(chapter.id);
   const [outline, setOutline] = useState(true);
+  const [printSolutions, setPrintSolutions] = useState(false);
+  const printRoot = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let previous: Array<[HTMLDetailsElement,boolean]> = [];
+    const prepare = () => {
+      if (previous.length) return;
+      const parts = printRoot.current?.querySelectorAll<HTMLDetailsElement>('.exercise details:not(.exercise-notebook),.chapter-sources');
+      previous = Array.from(parts ?? [], part => [part, part.open]);
+      for (const [part] of previous) part.open = part.classList.contains('chapter-sources') || printSolutions;
+    };
+    const restore = () => { for (const [part,open] of previous) part.open = open; previous = []; };
+    window.addEventListener('beforeprint',prepare);
+    window.addEventListener('afterprint',restore);
+    return () => {window.removeEventListener('beforeprint',prepare);window.removeEventListener('afterprint',restore);restore();};
+  },[printSolutions]);
+  async function printChapter() {
+    const illustrations = printRoot.current?.querySelectorAll<HTMLImageElement>('.lesson-figure > button img');
+    await Promise.all(Array.from(illustrations ?? [], image => { image.loading='eager'; return image.decode().catch(()=>{}); }));
+    await document.fonts.ready;
+    window.print();
+  }
   const [visibleSection,setVisibleSection] = useState(sections[0]?.id);
   useEffect(() => {
     const elements = sections.map(s => document.getElementById(s.id)).filter((el): el is HTMLElement => el !== null);
@@ -81,14 +104,14 @@ export default function Reader({ chapter, chapters, study, update, anchor, openS
   function toggle(field: 'completed' | 'bookmarks') {
     update((state) => ({ ...state, [field]: state[field].includes(chapter.id) ? state[field].filter((id) => id !== chapter.id) : [...state[field], chapter.id] }));
   }
-  return <div className={'content-wrap reader-layout' + (!outline ? ' reader-single' : '')}>
+  return <div ref={printRoot} className={'content-wrap reader-layout' + (!outline ? ' reader-single' : '')}>
     <div className="reader-main">
       <header className="reader-head">
         <div className="reader-tools"><a className="text-link" href={areaPath(chapter.area)}><Icon name="left" size={16}/>{area.short}</a>
           <div><select className="reading-size" value={study.textSize ?? 'normale'} aria-label="Dimensione del testo" onChange={e=>{const textSize=e.target.value as StudyState['textSize']; update(saved=>({...saved,textSize}));}}><option value="normale">Testo normale</option><option value="grande">Testo grande</option><option value="ampio">Testo molto grande</option></select><button className="icon-button" type="button" aria-pressed={bookmarked} aria-label={bookmarked ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'} onClick={() => toggle('bookmarks')}><Bookmark size={19} fill={bookmarked ? 'currentColor' : 'none'}/></button>
             <button className="icon-button outline-toggle" type="button" aria-label={outline ? 'Nascondi indice del capitolo' : 'Mostra indice del capitolo'} onClick={() => setOutline(!outline)}>{outline ? <PanelRightClose size={19}/> : <PanelRightOpen size={19}/>}</button></div>
         </div>
-        <h1>{chapter.title}</h1>
+        <p className="print-only">Matematica Applicata · Daniele Gabrvoec · CC BY 4.0</p><h1>{chapter.title}</h1>
         <p>{chapter.summary}</p>
         <div className="reader-meta"><span>Capitolo {position + 1} di {sameArea.length}</span>{exerciseSection && <a className="text-link" href={chapterPath(chapter.id,exerciseSection.id)}><NotebookPen size={15}/>{exercises.length} esercizi</a>}{completed && <span><Check size={16}/> Completato</span>}</div>
       </header>
@@ -100,15 +123,17 @@ export default function Reader({ chapter, chapters, study, update, anchor, openS
           {chapter.lab && widgetSection === section.id && <LessonWidget chapter={chapter}/>}
           {section.exercises?.map(exercise => {
             const key = chapter.id + '/' + exercise.id;
-            return <ExerciseBlock key={key} exercise={exercise} reviewed={study.reviewed?.includes(key) ?? false} onReview={() => update(saved=>{
+            return <ExerciseBlock key={key} entry={key} exercise={exercise} reviewed={study.reviewed?.includes(key) ?? false} onReview={() => update(saved=>{
               const reviewed = saved.reviewed ?? [];
               return {...saved, reviewed: reviewed.includes(key) ? reviewed.filter(id=>id!==key) : [...reviewed,key]};
             })}/>;
           })}
         </section>)}
         {chapter.lab && !widgetSection && <LessonWidget chapter={chapter}/>}
-        <details className="chapter-sources"><summary>Fonti e letture</summary><ul>{chapter.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={13} aria-label="Link esterno"/></a></li>)}</ul></details>
+        <details className="chapter-sources"><summary>Fonti e letture</summary><h2 className="print-only">Fonti e letture</h2><ul>{chapter.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={13} aria-label="Link esterno"/></a></li>)}</ul></details>
       </article>
+      <div className="chapter-practice-link"><NotebookPen size={19}/><div><strong>Allenati su questo capitolo</strong><p>Prova altre consegne, cambia i dati o prepara una scheda da stampare.</p></div><a className="button secondary" href={'#/pratica?capitolo='+chapter.id}>Apri le serie</a></div>
+      <div className="chapter-print"><button className="button secondary" type="button" onClick={()=>void printChapter()}><Printer size={16}/> Stampa capitolo</button><label><input type="checkbox" checked={printSolutions} onChange={e=>setPrintSolutions(e.target.checked)}/> Includi suggerimenti e soluzioni</label></div>
       <footer className="chapter-footer">
         <button className={'button ' + (completed ? 'secondary' : 'primary')} type="button" onClick={() => toggle('completed')}><Check size={16}/>{completed ? 'Capitolo completato' : 'Segna come completato'}</button>
         <div className="chapter-pagination">

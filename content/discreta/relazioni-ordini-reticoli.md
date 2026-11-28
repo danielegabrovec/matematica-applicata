@@ -53,13 +53,25 @@ Questo metodo funziona anche a partire da una matrice di adiacenza. Per ogni ver
 
 Su $\{0,1,2,3,4,5,6,7\}$ poni $aRb$ se $3$ divide $a-b$. Dimostra che è un'equivalenza e scrivi la partizione.
 
+#### Suggerimento
+
+Traduci «$3$ divide $a-b$» in $a-b=3k$. Per la transitività somma due uguaglianze.
+
 #### Soluzione
 
 Per riflessività, $a-a=0$ è un multiplo di $3$. Se $a-b=3k$, allora $b-a=-3k$, da cui segue la simmetria. Se $a-b=3k$ e $b-c=3h$, allora $a-c=3(k+h)$, da cui segue la transitività. Le classi corrispondono ai resti $0,1,2$. Sono $\{0,3,6\}$, $\{1,4,7\}$ e $\{2,5\}$. Gli otto elementi compaiono una volta ciascuno.
 
+#### Verifica
+
+Dai blocchi risultano cardinalità $3+3+2=8$. Per esempio $4$ e $7$ stanno nello stesso blocco perché differiscono di $3$, mentre $4$ e $5$ differiscono di $1$.
+
 ### Esercizio 2. Incontro e giunzione fra divisori
 
 Ordina per divisibilità i divisori positivi di $12$. Trova l'incontro e la giunzione di $4$ e $6$. Stabilisci se $3$ e $4$ sono confrontabili.
+
+#### Suggerimento
+
+Elenca prima tutti i divisori di $12$. Per l'incontro cerca i divisori comuni. Per la giunzione cerca i multipli comuni dentro quella lista.
 
 #### Soluzione
 
@@ -67,10 +79,22 @@ I divisori sono $1,2,3,4,6,12$. I minoranti comuni di $4$ e $6$ sono $1$ e $2$. 
 
 ![Diagramma di Hasse dei divisori di 12 con 4 e 6 evidenziati, incontro 2 in basso e giunzione 12 in alto](/figures/dig-hasse-12.svg)
 
+#### Verifica
+
+Controlla che $2$ divida sia $4$ sia $6$ e che ogni divisore comune divida $2$. Controlla anche che entrambi dividano $12$. Nessuna divisione fra $3$ e $4$ è intera.
+
 ### Esercizio 3. Dipendenze e ridondanza
 
 Considera $P\to Q$, $P\to R$, $Q\to S$, $R\to S$ e $P\to S$. Quale arco puoi togliere lasciando invariati i vincoli indiretti? Quali coppie distinte contiene la chiusura transitiva dopo la rimozione?
 
+#### Suggerimento
+
+Prova a eliminare un solo arco e chiediti se puoi raggiungere ancora il suo arrivo dalla sua partenza.
+
 #### Soluzione
 
 Puoi togliere $P\to S$ perché esistono già due cammini dal suo punto di partenza al suo punto di arrivo, attraverso $Q$ e attraverso $R$. La chiusura contiene $(P,Q),(P,R),(Q,S),(R,S),(P,S)$. Le prime quattro coppie sono immediate e l'ultima è recuperata per transitività. Ogni altro cammino finisce in $S$, che non ha archi uscenti.
+
+#### Verifica
+
+Dopo avere tolto $P\to S$, i cammini $P\to Q\to S$ e $P\to R\to S$ sopravvivono. Se invece togli $Q\to S$, da $Q$ non parte più alcun cammino verso $S$.

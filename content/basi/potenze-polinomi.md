@@ -56,30 +56,62 @@ Sviluppando l'ultimo prodotto ritroviamo $6x^2+7x-3$. Se i fattori interi non em
 
 Semplifica $(x^2-4)/(x^2+x-6)$ registrando il dominio.
 
+#### Suggerimento
+
+Scomponi prima il denominatore e annota gli zeri. Solo dopo confronta i fattori con quelli del numeratore.
+
 #### Soluzione
 
 Il denominatore si scompone in $(x+3)(x-2)$, quindi $x\ne-3$ e $x\ne2$. Il numeratore è $(x-2)(x+2)$. Sul dominio possiamo cancellare $x-2$ e otteniamo $(x+2)/(x+3)$. In particolare a $x=2$ la forma ridotta avrebbe un valore, mentre la forma di partenza resta indefinita.
+
+#### Verifica
+
+A $x=0$ entrambe le forme valgono $2/3$. Invece a $x=2$ la forma iniziale richiede $0/0$, anche se la ridotta darebbe un valore. Conservare questo punto escluso è parte della risposta.
 
 ### Esercizio 2. Radice di un quadrato
 
 Calcola $\sqrt{(t-4)^2}$ per $t=1$ e per $t=7$.
 
+#### Suggerimento
+
+Il risultato di una radice quadrata principale è non negativo in entrambi i casi.
+
 #### Soluzione
 
 La radice principale è sempre non negativa: l'espressione è $|t-4|$. Nei due casi otteniamo $|-3|=3$ e $|3|=3$.
+
+#### Verifica
+
+Sia $t=1$ sia $t=7$ distano tre da quattro. In entrambi i casi il numero cercato è non negativo e il suo quadrato vale nove.
 
 ### Esercizio 3. Dividere nel piano complesso
 
 Scrivi $(3+i)/(1-i)$ in forma $a+bi$.
 
+#### Suggerimento
+
+Scegli un fattore che renda reale il denominatore senza cambiare il valore del rapporto.
+
 #### Soluzione
 
 Il coniugato del denominatore è $1+i$. Il numeratore dopo la moltiplicazione è $(3+i)(1+i)=2+4i$ e il denominatore è $(1-i)(1+i)=2$. Il risultato è $1+2i$. Moltiplicando per $1-i$ ritroviamo $3+i$.
+
+#### Verifica
+
+Il modulo del rapporto vale $\sqrt{10}/\sqrt2=\sqrt5$. Il numero $1+2i$ ha proprio modulo $\sqrt{1+4}=\sqrt5$.
 
 ### Esercizio 4. Un quadrato al numeratore
 
 Semplifica $(4x^2-12x+9)/(2x-3)$ nel suo dominio.
 
+#### Suggerimento
+
+Confronta primo e ultimo termine con un quadrato di binomio, poi controlla il termine misto.
+
 #### Soluzione
 
 Il denominatore è nullo in $x=3/2$, quindi escludiamo quel punto. Riconosciamo al numeratore $(2x-3)^2$, perché il termine misto è $-2\cdot2x\cdot3=-12x$. Per $x\ne3/2$, cancelliamo un fattore e otteniamo $2x-3$. In $x=3/2$, la frazione iniziale resta indefinita.
+
+#### Verifica
+
+Nel dominio il prodotto fra la forma ridotta e il denominatore è $(2x-3)^2$, il numeratore iniziale. A $x=3/2$ questo prodotto si annulla e non autorizza a definire la frazione.

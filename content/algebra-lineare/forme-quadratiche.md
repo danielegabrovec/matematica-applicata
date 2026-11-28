@@ -32,13 +32,25 @@ Nelle coordinate principali l'equazione $q(x)=c$ separa i quadrati. Se $c>0$ e t
 
 Scrivi come matrice $q(x,y)=x^2-4xy+y^2$ e classificala.
 
+#### Suggerimento
+
+Il coefficiente del termine misto va diviso fra i due elementi fuori diagonale. Per classificare la forma, cerca direzioni che diano segni diversi.
+
 #### Soluzione
 
 La matrice simmetrica è $\begin{pmatrix}1&-2\\-2&1\end{pmatrix}$. Sulla direzione $(1,1)$ ha autovalore $-1$, su $(1,-1)$ ha autovalore $3$. Di conseguenza la forma è indefinita. Un controllo diretto dà $q(1,1)=-2$ e $q(1,-1)=6$.
 
+#### Verifica
+
+Completando il quadrato troviamo $q(x,y)=(x-2y)^2-3y^2$. Su $x=2y$ la forma è negativa per $y\ne0$, mentre su $y=0$ è positiva per $x\ne0$. La classificazione si può quindi controllare anche senza autovalori.
+
 ### Esercizio 2. Gli assi di una conica ruotata
 
 Trova i semiassi di $3x^2+2xy+3y^2=8$.
+
+#### Suggerimento
+
+Le direzioni $(1,1)$ e $(1,-1)$ diagonalizzano la parte quadratica. Normalizzale prima di leggere le lunghezze.
 
 #### Soluzione
 
@@ -46,10 +58,22 @@ La matrice $\begin{pmatrix}3&1\\1&3\end{pmatrix}$ ha autovalore $4$ sulla diagon
 
 ![L'ellisse ha asse corto lungo la diagonale crescente e asse lungo lungo la diagonale decrescente.](/figures/fond-forme-quadratiche.svg)
 
+#### Verifica
+
+Sulla diagonale crescente $(1,1)$ dà il livello otto e dista $\sqrt2$ dall'origine. Sulla diagonale decrescente $(\sqrt2,-\sqrt2)$ dà ancora il livello otto e dista due. Questi sono gli estremi dei due semiassi indicati.
+
 ### Esercizio 3. Direzione piatta
 
 Spiega perché $q(x,y)=(x-y)^2$ è semidefinita positiva e trova dove si annulla.
 
+#### Suggerimento
+
+Usa la forma del quadrato. Cerca anche un vettore non nullo in cui il quadrato vale zero.
+
 #### Soluzione
 
 È un quadrato e quindi vale almeno zero. Si annulla se e solo se $x=y$, anche quando il vettore è diverso da zero. La matrice $\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ ha autovalori zero e due. Il suo nucleo coincide con la diagonale $x=y$.
+
+#### Verifica
+
+Nelle coordinate ortonormali $u=(x+y)/\sqrt2$ e $v=(x-y)/\sqrt2$, la forma è $2v^2$. Lungo l'asse $u$ è identicamente zero e fuori da quell'asse è positiva.

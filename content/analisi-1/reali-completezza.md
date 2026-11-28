@@ -32,24 +32,48 @@ La limitatezza è essenziale. La successione $a_n=n$ è crescente ma supera ogni
 
 Trova maggioranti, supremo, minimo e massimo di $[1,2)$.
 
+#### Suggerimento
+
+Controlla se il bordo destro appartiene all'insieme. Per escludere un maggiorante più basso, cerca un elemento ammesso ancora più a destra.
+
 #### Soluzione
 
 Ogni $M\ge2$ è un maggiorante. Se $M<2$, allora o $M<1$ e $1$ lo supera, oppure $\tfrac{M+2}{2}$ appartiene a $A$ e supera $M$. Quindi il supremo è $2$. L'insieme ammette minimo $1$, ed è senza massimo perché per ogni $x<2$ il punto $(x+2)/2$ è più grande e resta ammesso.
 
 ![L'intervallo A termina con un punto vuoto in due. L'insieme dei maggioranti comincia in due con un punto pieno.](/figures/fond-reali-completezza.svg)
 
+#### Verifica
+
+La successione $2-1/n$, per $n\ge1$, è tutta nell'intervallo e si avvicina a due. Ogni numero minore di due viene superato. Eppure nessun termine raggiunge due e l'intervallo esclude il punto due.
+
 ### Esercizio 2. Monotonia e limite senza indovinare la soglia
 
 Mostra che $a_n=1-1/(n+1)$ converge per $n\ge0$ e trova il limite.
+
+#### Suggerimento
+
+Guarda come varia il termine sottratto da uno. Per riconoscere il supremo mostra che nessun valore più basso può fare da maggiorante.
 
 #### Soluzione
 
 Poiché il denominatore cresce, $1/(n+1)$ diminuisce e $a_n$ cresce, restando sotto $1$. Ogni $M<1$ viene superato scegliendo $n+1>1/(1-M)$, quindi $1$ è il supremo. Dal teorema di convergenza monotona segue $\lim a_n=1$.
 
+#### Verifica
+
+Si può controllare direttamente la definizione. Per ogni $\varepsilon>0$, se $n+1>1/\varepsilon$ allora $|a_n-1|=1/(n+1)<\varepsilon$. Questo conferma il valore del limite anche senza usare la monotonia.
+
 ### Esercizio 3. Irrazionalità del bordo
 
 Dimostra che nessun razionale positivo ha quadrato $2$.
 
+#### Suggerimento
+
+Scrivi la frazione già ridotta. Dall'uguaglianza dei quadrati, esamina la divisibilità del numeratore e poi quella del denominatore.
+
 #### Soluzione
 
 Supponi $\sqrt2=p/q$ con interi positivi coprimi. Allora $p^2=2q^2$, quindi $p^2$ è pari e $p$ è pari. Scrivi $p=2k$. L'identità diventa $q^2=2k^2$, quindi anche $q$ è pari. Questo contraddice l'ipotesi che $p,q$ siano coprimi.
+
+#### Verifica
+
+La fattorizzazione in primi dà un controllo analogo. Nel quadrato di un intero il fattore due compare con esponente pari. In $2q^2$ l'esponente del due è invece dispari. Perciò l'uguaglianza $p^2=2q^2$ è impossibile.

@@ -7,6 +7,8 @@ order: 7
 prerequisites: ["interpolazione-simulazione","equazioni-dinamica"]
 aliases: ["ODE","Heun","Runge-Kutta","RK4","Eulero implicito","stiff","rigidità","stabilità assoluta"]
 objectives: ["Eseguire un passo di Heun e descrivere RK4","Confrontare stabilità esplicita e implicita","Separare un errore locale da uno accumulato"]
+lab: ode
+preset: stabilita
 sources:
   - title: "Pearson, Timothy Sauer, Numerical Analysis, indice sui metodi per problemi a valori iniziali"
     url: "https://www.pearson.com/en-us/subject-catalog/p/Sauer-Numerical-Analysis-3rd-Edition/P200000006340?view=educator"
@@ -46,28 +48,56 @@ Per $\dot y=-10y$, $y(0)=1$ e $h=0{,}3$, Eulero esplicito ha fattore $-2$ e dopo
 
 ![Confronto sul decadimento. La curva esatta scende verso zero. Eulero esplicito alterna segno e cresce in modulo, mentre Eulero implicito resta fra zero e uno.](/figures/app-ode.svg)
 
+## Laboratorio di stabilità
+
+Apri l’esempio e osserva la soluzione di $y'=-10y$ per $y(0)=1$. Con otto passi da 0 a 2 si ha $h=0.25$. Eulero moltiplica il valore a ogni passo per $1-10h=-1.5$. Il segno oscilla e il modulo cresce mentre il riferimento $e^{-10t}$ scende verso zero. Porta il numero di passi a 16. Il fattore diventa $-0.25$ e ora il modulo diminuisce. Con 40 passi il fattore è $0.5$: osserva che ora anche il segno è conservato. Confronta separatamente gli scarti dei tre metodi al tempo finale e la forma delle traiettorie durante l’intero intervallo.
+
 ## Esercizi
 
 ### Esercizio 1. Due pendenze
 
 Esegui un passo di Heun per $\dot y=t+y$, $y(0)=1$, $h=1/2$. Confronta con Eulero esplicito.
 
+#### Suggerimento
+
+Esegui la previsione di Eulero. Rivaluta $t+y$ al nuovo tempo con il valore previsto e fai la media delle due pendenze.
+
 #### Soluzione
 
 La pendenza iniziale è $k_1=0+1=1$. La previsione esplicita vale $1+(1/2)\cdot1=3/2$. Nel punto previsto $k_2=1/2+3/2=2$. Heun restituisce $1+(1/2)(1+2)/2=7/4$. Eulero restituisce $3/2$. Heun incorpora l’aumento di pendenza osservato durante il passo.
+
+#### Verifica
+
+La soluzione esatta del problema è $2e^t-t-1$. A $t=1/2$ vale circa $1{,}7974$, più vicina alla stima di Heun che a quella di Eulero.
 
 ### Esercizio 2. Un passo di RK4
 
 Con $y'=y$ e $y(0)=1$ esegui un passo RK4 di ampiezza uno e confronta con $e\approx2{,}718282$.
 
+#### Suggerimento
+
+Ogni pendenza coincide con il valore provvisorio di $y$. La seconda e la terza usano mezzo passo e hanno peso doppio.
+
 #### Soluzione
 
 Le pendenze sono $1$, $3/2$, $7/4$ e $11/4$. La media pesata è $(1+3+7/2+11/4)/6=41/24$. Sommando il valore iniziale otteniamo $65/24\approx2{,}708333$. L’errore assoluto è circa $0{,}00995$. La formula coincide qui con i primi cinque termini di Taylor della funzione esponenziale.
+
+#### Verifica
+
+Somma i termini di Taylor di $e^1$ fino a $1/4!$: ottieni la stessa frazione $65/24$. I termini successivi sono positivi.
 
 ### Esercizio 3. Scale molto diverse
 
 Due modi indipendenti hanno $\lambda_1=-1$ e $\lambda_2=-80$. Confronta Eulero esplicito e implicito con $h=0{,}05$. Quale vincolo sul passo viene dal modo veloce?
 
+#### Suggerimento
+
+Calcola $z=h\lambda$ per ciascun modo. Per giudicare il decadimento confronta con uno il modulo dei fattori esplicito e implicito.
+
 #### Soluzione
 
 Il modo lento produce fattori esplicito e implicito $0{,}95$ e $1/1{,}05\approx0{,}95238$. Nel modo veloce $z=-4$, perciò i fattori sono $-3$ e $1/5$. Il modo esplicito diverge e richiede $0<h<2/80=0{,}025$. Quello implicito decade con $0{,}05$, ma il vero fattore veloce $e^{-4}\approx0{,}0183$ mostra che un passo stabile può ancora dare una stima quantitativa imprecisa.
+
+#### Verifica
+
+Con $h=0{,}025$ il modo veloce esplicito ha fattore $-1$ e non decade. La disuguaglianza sul passo deve quindi essere stretta.

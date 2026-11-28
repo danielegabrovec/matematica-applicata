@@ -28,3 +28,5 @@ Lo schema evidenzia fili selezionati, pin senza sorgente e porte lungo i cicli c
 
 L'HDL e i livelli fisici sono trattati come argomenti di studio. La sintesi FPGA, il posizionamento fisico, le simulazioni analogiche SPICE, la verifica temporale con ritardi di libreria e il controllo di un processore RV32I completo richiedono strumenti e modelli dedicati. Il libro introduce le strutture d’ordine, l’aritmetica modulare e i modelli a stati finiti. Gruppi e anelli astratti, crittografia moderna, teoria della calcolabilità avanzata e protocolli completi di coerenza costituiscono approfondimenti specialistici.
 
+
+La sezione sui codici è sviluppata nel [capitolo sulla correzione degli errori](../content/discreta/codici-hamming.md), con matrice di controllo, sindrome e interpretazione della distanza minima. La [traccia del processore](../content/digitale/cpu-traccia-memoria.md) collega invece ISA, invariante e simulazione di un ciclo.

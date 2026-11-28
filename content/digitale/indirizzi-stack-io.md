@@ -34,14 +34,30 @@ Nel polling il programma legge periodicamente uno stato. Con un interrupt, il di
 
 I byte a quattro indirizzi crescenti sono **78 56 34 12** in esadecimale. Quale intero senza segno rappresentano in little-endian e in big-endian?
 
+#### Suggerimento
+
+Isola le quattro coppie di cifre esadecimali. In little endian l’indirizzo più basso contiene il byte di peso minore.
+
 #### Soluzione
 
 In little-endian il primo byte ha peso $2^0$ e l'ultimo ha peso $2^{24}$, quindi l'intero è **0x12345678**. In big-endian il primo è il più significativo e l'intero è **0x78563412**. Cambiano i pesi assegnati agli stessi byte.
+
+#### Verifica
+
+Riassegna ai quattro byte letti i pesi 1, 256, 256² e 256³. La parola ricostruita in esadecimale è 0x12345678.
 
 ### Esercizio 2. Due chiamate annidate
 
 $A$ chiama $B$, che prima di finire chiama $C$. In che ordine si usano gli indirizzi di ritorno?
 
+#### Suggerimento
+
+Segna il punto a cui si deve tornare per ogni chiamata e ordina i ritorni dal più recente.
+
 #### Soluzione
 
 La chiamata da $A$ salva dove riprendere in $A$. La chiamata da $B$ salva dove riprendere in $B$. Quando $C$ finisce, torna all'indirizzo di $B$ salvato per ultimo. Quando $B$ finisce, usa l'indirizzo salvato da $A$. L'ordine segue la struttura a pila.
+
+#### Verifica
+
+Dopo il primo ritorno il controllo è in B, dopo il secondo in A. Ogni frame viene rimosso una sola volta.

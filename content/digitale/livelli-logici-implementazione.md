@@ -42,24 +42,48 @@ Aggiungere ingressi a un'uscita può aumentare la capacità da caricare e render
 
 Una sorgente garantisce $V_{\mathrm{OL,max}}=0.35$ V e $V_{\mathrm{OH,min}}=2.6$ V. Il ricevitore garantisce $V_{\mathrm{IL,max}}=0.8$ V e $V_{\mathrm{IH,min}}=2.0$ V. Calcola i margini. Un disturbo additivo di intensità al più $0.5$ V può portare un livello basso garantito fuori specifica?
 
+#### Suggerimento
+
+Per ogni livello abbina il valore peggiore della sorgente alla soglia corrispondente del ricevitore.
+
 #### Soluzione
 
 Il margine basso è $0.8-0.35=0.45$ V. Il margine alto è $2.6-2.0=0.6$ V. Un disturbo positivo di $0.5$ V può spingere il peggior livello basso a $0.85$ V, oltre $0.8$ V. Nel caso alto, un disturbo di $-0.5$ V lascia almeno $2.1$ V, quindi ancora sopra $2.0$ V. Il disegno separa gli intervalli non garantiti del ricevitore dai margini del collegamento.
 
 ![Soglie a 0,35, 0,8, 2 e 2,6 volt con margini basso 0,45 e alto 0,60 volt](/figures/dig-soglie-cmos.svg)
 
+#### Verifica
+
+Alla soglia bassa il caso estremo arriva a 0,85 V, oltre il limite di 0,8 V. Ripeti per il livello alto sottraendo lo stesso disturbo.
+
 ### Esercizio 2. La via verso massa
 
 In una NAND CMOS a due ingressi, segui lo stato dei rami per $A=1,B=0$. Ripeti per $A=1,B=1$.
+
+#### Suggerimento
+
+Traccia separatamente le due vie, quella verso massa e quella verso l’alimentazione. Una serie conduce solo con entrambi i dispositivi accesi.
 
 #### Soluzione
 
 Con $A=1$ conduce il primo NMOS, ma con $B=0$ il secondo NMOS è interdetto. La serie verso massa resta aperta. Il PMOS comandato da $B$ conduce e l'uscita sale a $1$. Con entrambi gli ingressi alti, entrambi gli NMOS conducono e i PMOS sono interdetti. L'uscita scende a $0$. I due casi rispettano la tabella di NAND.
 
+#### Verifica
+
+Con 10 il ramo verso massa è interrotto. Con 11 è continuo. Le uscite uno e zero coincidono con la tabella NAND.
+
 ### Esercizio 3. Cambiare carico e alimentazione
 
 Una porta commuta con la stessa frequenza e attività di prima. La capacità vista raddoppia e la tensione passa da $1.2$ V a $0.9$ V. Qual è il rapporto di potenza dinamica secondo il modello? Se $R$ restasse uguale, come cambierebbe $t_{50}$?
 
+#### Suggerimento
+
+Scrivi il rapporto fra le due potenze prima di sostituire i dati. Controlla quali grandezze si semplificano.
+
 #### Soluzione
 
 Il rapporto è $2(0.9/1.2)^2=2(0.75)^2=1.125$. Il modello prevede un aumento del $12.5\%$, perché il raddoppio di capacità in questo caso supera il beneficio del quadrato della tensione. Con resistenza immutata il prodotto $RC$ raddoppia e così $t_{50}$. In un dispositivo reale una variazione dell'alimentazione può cambiare la resistenza efficace, quindi l'ultima risposta vale per l'ipotesi formulata.
+
+#### Verifica
+
+Il rapporto di tensione vale 3/4. Moltiplica il suo quadrato per due e confronta con 1. Per il ritardo, raddoppiare C raddoppia RC a R costante.

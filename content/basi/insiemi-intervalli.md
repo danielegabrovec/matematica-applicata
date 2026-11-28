@@ -34,13 +34,25 @@ Per trovare l'intersezione di $[-2,5]$ e $[1,+\infty)$ basta soddisfare entrambe
 
 Esprimi $-3<x\le2$ come intervallo e indica se $-3,0,2,3$ vi appartengono.
 
+#### Suggerimento
+
+Leggi separatamente il confronto da sinistra e quello da destra. Una parentesi quadra corrisponde a un'uguaglianza ammessa.
+
 #### Soluzione
 
 L'intervallo è $(-3,2]$. Il vincolo è stretto in $-3$, quindi quel punto è escluso. Zero è tra gli estremi, e $2$ è ammesso dall'uguaglianza. Il numero $3$ supera il limite superiore.
 
+#### Verifica
+
+Nei punti di confine, $x=-3$ rende falso $-3<x$ e $x=2$ rende vero $x\le2$. Il punto intermedio zero soddisfa entrambi i confronti. Le parentesi devono quindi avere due forme diverse.
+
 ### Esercizio 2. Sovrapporre due segmenti
 
 Siano $A=[-1,3)$ e $B=(1,4]$. Trova $A\cap B$ e $A\cup B$.
+
+#### Suggerimento
+
+Sulla retta, segna gli estremi di entrambi gli intervalli. Per l'intersezione conserva solo ciò che è stato segnato due volte.
 
 #### Soluzione
 
@@ -48,10 +60,22 @@ Per l'intersezione occorre rispettare insieme $-1\le x<3$ e $1<x\le4$. Le condiz
 
 ![Tre rette allineate mostrano gli intervalli A e B e, sotto, il tratto aperto fra uno e tre della loro intersezione.](/figures/fond-insiemi-intervalli.svg)
 
+#### Verifica
+
+I punti $1$ e $3$ sono nella loro unione ma non nell'intersezione. Il punto $1$ appartiene solo ad $A$, il punto $3$ solo a $B$. Il punto $2$ è in entrambi. Queste prove distinguono le parentesi aperte dell'intersezione dai confini inclusi dell'unione.
+
 ### Esercizio 3. Escludere un intervallo chiuso
 
 Trova il complementare di $[-2,2]$ in $\mathbb R$ e spiegalo con il valore assoluto.
 
+#### Suggerimento
+
+Togli dalla retta un segmento con entrambi gli estremi inclusi. Per quali distanze da zero rimane ancora un punto?
+
 #### Soluzione
 
 Fuori da $[-2,2]$ si ha $x<-2$ oppure $x>2$. Nessuno dei due estremi resta incluso. Il complementare è $(-\infty,-2)\cup(2,+\infty)$. Siccome $|x|$ è la distanza di $x$ da zero, la stessa condizione è $|x|>2$.
+
+#### Verifica
+
+I valori $-2,0,2$ appartengono al segmento tolto e danno tutti $|x|\le2$. I valori $-3$ e $3$ restano e hanno distanza tre. Le due condizioni $|x|\le2$ e $|x|>2$ coprono la retta senza sovrapporsi.

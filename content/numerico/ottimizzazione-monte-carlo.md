@@ -36,14 +36,30 @@ Per stimare $\pi$, estrai punti uniformi in $[0,1]^2$. La frazione con $x^2+y^2\
 
 Minimizza $f(x)=(x-3)^2$ su $[0,2]$ e calcola un passo di gradiente proiettato da $x_0=1$ con passo $1/2$.
 
+#### Suggerimento
+
+Calcola il passo senza vincoli. Poi proiettalo sul punto consentito più vicino dell'intervallo.
+
 #### Soluzione
 
 La distanza da $3$ è minima nel punto ammesso più vicino, $x=2$. La derivata in $1$ vale $-4$, quindi il tentativo è $1-(1/2)(-4)=3$. La proiezione lo porta a $2$. In quel punto la derivata è ancora negativa, ma muoversi nel verso di discesa violerebbe il vincolo.
+
+#### Verifica
+
+Ogni spostamento ammissibile da $2$ va verso sinistra. In $2-\varepsilon$, con $0<\varepsilon\le2$, la perdita vale $(1+\varepsilon)^2>1$.
 
 ### Esercizio 2. Costo per guadagnare precisione
 
 Una stima Monte Carlo usa $400$ campioni e mostra errore standard $0{,}06$. Quanti campioni servono per scendere a $0{,}02$, mantenendo la stessa varianza per campione?
 
+#### Suggerimento
+
+Esprimi il rapporto fra i due errori standard in funzione delle radici delle numerosità campionarie.
+
 #### Soluzione
 
 L'errore deve diventare un terzo. Poiché scala come $1/\sqrt n$, la radice di $n$ deve triplicare e $n$ va moltiplicato per nove. Servono $3600$ campioni. L'errore standard descrive la dispersione del procedimento e non impone un valore esatto all'errore di una singola esecuzione.
+
+#### Verifica
+
+Con $3600$ campioni il rapporto è $\sqrt{400/3600}=1/3$, che moltiplicato per $0{,}06$ restituisce $0{,}02$.

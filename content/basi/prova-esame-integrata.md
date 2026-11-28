@@ -29,6 +29,10 @@ Per la parte algebrica, conserva le condizioni di esistenza e sostituisci la sol
 
 L'indicatore è $G(x)=\sqrt{4-x}/(x-1)$. Trova il dominio reale e i valori per cui $G(x)\ge1$.
 
+#### Suggerimento
+
+Interseca la condizione sul radicando con quella sul denominatore. Decidi su quale lato di $1$ la lettura può essere positiva prima di elevare al quadrato.
+
 #### Soluzione
 
 La radice richiede $x\le4$ e il denominatore impone $x\ne1$. Quindi il dominio è $(-\infty,1)\cup(1,4]$. Per $x<1$ il rapporto è negativo, perciò ci concentriamo su $1<x\le4$. Lì il denominatore è positivo e la disequazione diventa $\sqrt{4-x}\ge x-1$. Entrambi i membri sono non negativi e il quadrato è equivalente. Sviluppando si ottiene $x^2-x-3\le0$. Le radici sono $(1-\sqrt{13})/2$ e $(1+\sqrt{13})/2$. Intersecando l'intervallo fra loro con $(1,4]$ troviamo $(1,(1+\sqrt{13})/2]$.
@@ -41,6 +45,10 @@ $x=2$ è ammesso e $G(2)=\sqrt2\ge1$. A $x=3$ la funzione vale $1/2$. All'estrem
 
 Un modello per la velocità è $v(t)=at^2+bt^3$. Le letture sono $v(1)=2$ e $v(2)=4$. Determina i coefficienti e mostra l'unicità.
 
+#### Suggerimento
+
+Sostituisci ciascun istante nel modello per ottenere una riga del sistema. Per l'unicità controlla se le righe sono indipendenti.
+
 #### Soluzione
 
 Le misure danno $a+b=2$ e $4a+8b=4$. La matrice dei coefficienti ha determinante $1\cdot8-4\cdot1=4$, diverso da zero. Sottraendo quattro volte la prima equazione dalla seconda otteniamo $4b=-4$, quindi $b=-1$ e $a=3$. Il modello è $v(t)=t^2(3-t)$.
@@ -52,6 +60,10 @@ Con $(a,b)=(3,-1)$ la prima lettura vale $3-1=2$ e la seconda $12-8=4$. Il resid
 ### Esercizio 3. Massimo e spazio percorso
 
 Usa il modello dell'esercizio 2 su $[0,3]$. Trova il massimo della velocità e lo spazio percorso.
+
+#### Suggerimento
+
+Cerca gli estremi interni con la derivata e controlla anche i due bordi. Per lo spazio, chiediti se la velocità diventa mai negativa.
 
 #### Soluzione
 
@@ -66,6 +78,10 @@ L'area è positiva e minore del rettangolo di altezza $4$ e base $3$. La velocit
 ### Esercizio 4. Per quanto tempo il carrello supera una soglia
 
 Usando lo stesso modello, trova quando $v(t)\ge2$ per $t\in[0,3]$.
+
+#### Suggerimento
+
+Sottrai la soglia. Cerca un punto noto dove la differenza è zero e usalo per ridurre il grado del polinomio.
 
 #### Soluzione
 

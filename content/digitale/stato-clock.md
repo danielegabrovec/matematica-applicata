@@ -32,14 +32,30 @@ I segnali impiegano tempo ad attraversare le porte. Perché il risultato arrivi 
 
 Un contatore a due bit parte da $00$. A ogni fronte con ingresso $e=1$ aumenta di uno modulo $4$, altrimenti conserva il valore. Trova gli stati dopo gli ingressi $1,1,0,1,1$.
 
+#### Suggerimento
+
+Crea una colonna per il valore prima del fronte e una dopo. Quando l’abilitazione vale zero copia il valore precedente.
+
 #### Soluzione
 
 Partendo da zero, i conteggi sono $1,2,2,3,0$. In binario la traccia è $01,10,10,11,00$. L'ultimo incremento viene ridotto modulo $4$ perché il registro ha soltanto due bit.
+
+#### Verifica
+
+Controlla il terzo fronte, che lascia fermo il contatore, e l’ultimo, dove il conteggio a due bit riparte da zero.
 
 ### Esercizio 2. Frequenza nominale
 
 Un percorso ha ritardo in uscita del registro $1$ ns, logica fino a $7$ ns e setup $2$ ns. Trova la frequenza limite in un modello senza ulteriori margini.
 
+#### Suggerimento
+
+Converti i nanosecondi in secondi prima di calcolare il reciproco del periodo.
+
 #### Soluzione
 
 Il periodo minimo è $1+7+2=10$ ns. La frequenza massima nominale è $1/(10^{-8}\,\mathrm s)=10^8$ Hz, cioè $100$ MHz. Il modello considera la condizione di setup del percorso descritto.
+
+#### Verifica
+
+Il prodotto tra 100 milioni di cicli al secondo e 10 miliardesimi di secondo per ciclo vale uno.
